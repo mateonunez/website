@@ -1,6 +1,6 @@
 import type { MDXComponents } from 'mdx/types';
 import type { ComponentProps } from 'react';
-import { Code } from './elements/code';
+import { Code, CodeBlock } from './elements/code';
 import { Collapsible } from './elements/collapsible';
 import { Column } from './elements/column';
 import { Grid, GridItem } from './elements/grid';
@@ -22,7 +22,7 @@ const components: MDXComponents = {
   a: Link,
   img: Image,
   Image: Image,
-  pre: Code,
+  pre: CodeBlock,
   code: Code,
   Column,
   Row,

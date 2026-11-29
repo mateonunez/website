@@ -64,6 +64,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: frontmatter.title,
     description: frontmatter.description,
     keywords: frontmatter.tags,
+    robots: ['localhost', '127.0.0.1', '[::1]'].includes(baseUrl.hostname)
+      ? { index: false, follow: false }
+      : meta.robots,
     alternates: {
       canonical: canonicalUrl,
     },
@@ -78,7 +81,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       siteName: meta.openGraph?.siteName,
       publishedTime: frontmatter.date,
       modifiedTime: frontmatter.updated ?? frontmatter.date,
-      authors: [frontmatter.author.name],
+      authors: [frontmatter.author.url ?? frontmatter.author.name],
       tags: frontmatter.tags,
     } as any,
     twitter: {
