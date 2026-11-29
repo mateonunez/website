@@ -17,7 +17,7 @@ const socialImage = {
   url: new URL('/images/articles/opentimeline/share-card.png', config.baseUrl).href,
   width: 1280,
   height: 640,
-  alt: 'OpenTimeline. A shared timeline for agents and people',
+  alt: 'OpenTimeline. A shared timeline for people and AI agents.',
 };
 
 export const metadata: Metadata = {
@@ -45,7 +45,7 @@ export default function ExampleStory() {
           <Image src="/images/articles/opentimeline/mark.svg" alt="" width={32} height={32} />
           <div>
             <strong>OpenTimeline</strong>
-            <span>A shared timeline for agents and people</span>
+            <span>A shared timeline for people and AI agents.</span>
           </div>
         </div>
         <Link className={styles.back} href={article}>
