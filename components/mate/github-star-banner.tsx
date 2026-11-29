@@ -2,6 +2,7 @@
 
 import { Github, Star, X } from 'lucide-react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import type { JSX } from 'react';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
@@ -10,6 +11,7 @@ import { cn } from '@/lib/utils';
 import { githubStarBannerCookie } from '@/lib/utils/cookies/github-star-banner.cookie';
 
 export function GithubStarBanner(): JSX.Element | null {
+  const pathname = usePathname();
   const [isVisible, setIsVisible] = useState(false);
   const [isAnimatingOut, setIsAnimatingOut] = useState(false);
 
@@ -26,7 +28,7 @@ export function GithubStarBanner(): JSX.Element | null {
     }, 300);
   };
 
-  if (!isVisible) {
+  if (!isVisible || pathname === '/blog/opentimeline/story') {
     return null;
   }
 
