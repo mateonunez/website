@@ -1,16 +1,19 @@
-import type { HTMLAttributes } from 'react';
+import type { ComponentPropsWithoutRef } from 'react';
 import { cn } from '@/lib/utils';
 
-interface CodeProps extends HTMLAttributes<HTMLPreElement | HTMLElement> {
-  className?: string;
+export function CodeBlock({ className, ...props }: ComponentPropsWithoutRef<'pre'>) {
+  return (
+    <pre
+      className={cn(
+        'min-w-0 max-w-full overflow-x-auto whitespace-pre-wrap [overflow-wrap:anywhere]',
+        '[&>code]:bg-transparent [&>code]:p-0 [&>code]:text-inherit',
+        className,
+      )}
+      {...props}
+    />
+  );
 }
 
-export function Code({ className, ...props }: CodeProps) {
-  const isInline = !className?.includes('language-');
-
-  if (isInline) {
-    return <code className={cn('relative font-mono text-sm', className)} {...props} />;
-  }
-
-  return <pre className={cn('overflow-x-auto p-4', 'font-mono text-sm', className)} {...props} />;
+export function Code({ className, ...props }: ComponentPropsWithoutRef<'code'>) {
+  return <code className={cn('relative font-mono text-sm', className)} {...props} />;
 }
