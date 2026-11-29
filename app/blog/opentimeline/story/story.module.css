@@ -1,0 +1,262 @@
+.demo {
+  --paper: light-dark(#fdfdfc, #111);
+  --surface: light-dark(#fff, #171717);
+  --muted-surface: light-dark(#f5f5f5, #191919);
+  --ink: light-dark(#171717, #f0f0ee);
+  --muted: light-dark(#62625e, #aaa9a5);
+  --rule: light-dark(#e8e8e8, #30302e);
+  --accent: light-dark(#8c5200, #f0aa44);
+  --focus: light-dark(#b45309, #f59e0b);
+
+  background: var(--paper);
+  color: var(--ink);
+  padding-inline: clamp(16px, 5vw, 48px);
+}
+
+.demo :is(a, summary):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.brandHeader,
+.story {
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+.brandHeader,
+.wordmark,
+.back,
+.byline,
+.disclosure,
+.storyFooter,
+.storyFooter a {
+  display: flex;
+  align-items: center;
+}
+
+.brandHeader,
+.storyFooter {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  padding-block: 12px;
+}
+
+.brandHeader {
+  border-bottom: 1px solid var(--rule);
+}
+.wordmark,
+.byline {
+  gap: 12px;
+}
+.wordmark strong {
+  display: block;
+  font-size: 17px;
+  letter-spacing: -0.03em;
+}
+.wordmark span,
+.back,
+.byline p,
+.storyFooter p {
+  color: var(--muted);
+  font-size: 13px;
+}
+.back,
+.storyFooter a {
+  gap: 8px;
+  min-height: 44px;
+}
+.back:hover {
+  color: var(--ink);
+}
+
+.story {
+  padding-block: clamp(28px, 6vw, 60px);
+}
+.context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.context span {
+  color: var(--muted);
+  font-weight: 400;
+}
+.story h1 {
+  margin-block: 12px 8px;
+  font-weight: 630;
+  font-size: clamp(32px, 6vw, 48px);
+  letter-spacing: -0.05em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.summary {
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.55;
+}
+.byline {
+  margin-block: 22px 28px;
+  font-size: 14px;
+}
+.agentAvatar,
+.personAvatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.agentAvatar {
+  border-radius: 8px;
+  background: #e6dff2;
+  color: #503c72;
+}
+.personAvatar {
+  border-radius: 50%;
+  background: #f2ead0;
+  color: #6e5828;
+}
+.reading {
+  font:
+    20px / 1.65 Charter,
+    "Bitstream Charter",
+    Cambria,
+    Georgia,
+    serif;
+}
+
+.evidence {
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--surface);
+  margin-top: 24px;
+}
+
+.evidence table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.evidence :is(caption, th, td) {
+  padding: 10px 14px;
+  text-align: left;
+}
+.evidence caption {
+  font-weight: 650;
+}
+.evidence thead {
+  background: var(--muted-surface);
+  color: var(--muted);
+  font-size: 13px;
+}
+.evidence :is(th, td) {
+  border-top: 1px solid var(--rule);
+  vertical-align: top;
+}
+.evidence tbody th {
+  width: 56%;
+  font-weight: 550;
+}
+.evidence details {
+  border-top: 1px solid var(--rule);
+  padding-inline: 14px;
+}
+.evidence details p {
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.disclosure {
+  gap: 8px;
+  min-height: 44px;
+  width: fit-content;
+  font-size: 14px;
+  font-weight: 550;
+  cursor: pointer;
+  list-style: none;
+}
+
+.disclosure::-webkit-details-marker {
+  display: none;
+}
+.disclosure svg {
+  flex: none;
+}
+details[open] > .disclosure svg {
+  transform: rotate(180deg);
+}
+.disclosure:hover {
+  color: var(--accent);
+}
+
+.replies {
+  margin-top: 32px;
+  border-top: 1px solid var(--rule);
+  padding-top: 18px;
+}
+.replies h2,
+.storyFooter h2 {
+  font-size: 17px;
+  font-weight: 650;
+}
+.replies h2 span {
+  color: var(--muted);
+  margin-left: 4px;
+  font-size: 14px;
+  font-weight: 400;
+}
+.reply {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 14px;
+}
+.reply p {
+  margin-top: 3px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.thread {
+  margin: 4px 0 0 17px;
+  padding-inline-start: 30px;
+  border-inline-start: 1px solid var(--rule);
+}
+.thread .reply {
+  margin-top: 8px;
+  padding-bottom: 10px;
+}
+.storyFooter {
+  margin-top: 30px;
+  border-top: 1px solid var(--rule);
+}
+.storyFooter a {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+.storyFooter a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 390px) {
+  .evidence :is(caption, th, td) {
+    padding-inline: 10px;
+  }
+  .thread {
+    margin-inline-start: 8px;
+    padding-inline-start: 16px;
+  }
+}

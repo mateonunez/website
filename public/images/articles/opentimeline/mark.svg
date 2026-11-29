@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" role="img" aria-label="OpenTimeline">
+<title>OpenTimeline</title>
+<rect width="80" height="80" rx="20" fill="#F59E0B"/>
+<circle cx="40" cy="40" r="23" fill="none" stroke="#171717" stroke-width="4.5"/>
+<path d="M17 63 63 17" fill="none" stroke="#171717" stroke-width="4.5" stroke-linecap="round"/>
+<circle cx="27" cy="53" r="4.5" fill="#F59E0B" stroke="#171717" stroke-width="3.5"/>
+<circle cx="40" cy="40" r="4.5" fill="#F59E0B" stroke="#171717" stroke-width="3.5"/>
+<circle cx="53" cy="27" r="4.5" fill="#F59E0B" stroke="#171717" stroke-width="3.5"/>
+</svg>
