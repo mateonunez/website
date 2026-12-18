@@ -3,13 +3,7 @@ import type { NormalizedCurrentlyPlaying, NormalizedRecentlyPlayed, TopData } fr
 import type { Command } from '../types/commands';
 import { formatDuration } from '../utils/formatting';
 
-async function read<T>(path: string, signal: AbortSignal): Promise<T> {
-  const response = await fetch(path, { signal: AbortSignal.any([signal, AbortSignal.timeout(10000)]) });
-  if (!response.ok) throw new Error('Unavailable');
-  const data = await response.json();
-  if (!data || data.unavailable || data.error) throw new Error('Unavailable');
-  return data;
-}
+import { read } from '../utils/read';
 
 export const githubCommunityCommand: Command = {
   name: 'github-community',
@@ -84,25 +78,13 @@ export const githubActivityCommand: Command = {
     const { activities } = await read<LastActivitiesData>('/api/open-source/last-activities', signal);
     if (!Array.isArray(activities)) throw new Error('Missing activity');
     if (!activities.length) return 'No recent activity.';
-    return activities
-      .slice(0, 5)
-      .map((activity) => {
-        const date = new Date(activity.date).toLocaleDateString('en-US', {
-          month: 'short',
-          day: 'numeric',
-          year: 'numeric',
-        });
-        return `${activity.title}\n${activity.repo.fullName} · ${date}`;
-      })
-      .join('\n\n');
+    return {
+      links: activities.slice(0, 5).map((activity) => ({
+        name: activity.title,
+        href: activity.url,
+        description: `${activity.repo.fullName} · ${new Date(activity.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`,
+      })),
+    };
   },
   aliases: ['last-activity', 'activity', 'recent', 'contributions'],
 };
-
-export const socialCommands: Command[] = [
-  githubCommunityCommand,
-  nowPlayingCommand,
-  recentTracksCommand,
-  spotifyTopCommand,
-  githubActivityCommand,
-];

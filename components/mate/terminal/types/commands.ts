@@ -1,24 +1,24 @@
-export interface Command {
+export interface CommandLink {
   name: string;
-  description: string;
-  // A null result clears the session output and cancels pending requests.
-  handler: (signal: AbortSignal) => Promise<CommandOutput> | CommandOutput | null;
-  aliases?: string[];
+  href: string;
+  description?: string;
+  lang?: string;
 }
 
-export interface CommandGroup {
+export interface CommandRowData {
   name: string;
-  commands: Command[];
+  description: string;
 }
 
 export type CommandOutput =
   | string
-  | { links: { name: string; href: string; description?: string }[] }
-  | { commands: Command[] };
+  | { links: CommandLink[]; hint?: string }
+  | { commands: CommandRowData[]; hint?: string };
 
-export interface CommandRegistry {
-  groups: CommandGroup[];
-  registerGroup(name: string, commands: Command[]): void;
-  getAllCommands(): Command[];
-  getCommandMap(): Map<string, Command>;
-}
+export type Command = CommandRowData & {
+  aliases?: string[];
+  queryExamples?: CommandRowData[];
+} & (
+    | { action: 'clear' | 'exit' | 'help' }
+    | { handler: (signal: AbortSignal, query: string) => Promise<CommandOutput> | CommandOutput }
+  );

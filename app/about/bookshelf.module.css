@@ -76,6 +76,11 @@
   width: var(--length);
   margin-left: var(--offset, 0);
 }
+.spine:target {
+  outline: 2px solid var(--amber-500);
+  outline-offset: 3px;
+  scroll-margin-block: 35vh;
+}
 .spine {
   display: block;
   width: 100%;

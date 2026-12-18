@@ -29,6 +29,8 @@ export const getAllArticles = cache(async (): Promise<Article[]> => {
     .sort((a, b) => (a.frontmatter.date > b.frontmatter.date ? -1 : 1));
 });
 
+export const getArchive = async () => (await getAllArticles()).filter(({ frontmatter }) => !frontmatter.translated);
+
 export const getLastArticle = cache(async (): Promise<Article> => {
   const [lastArticle] = await getAllArticles();
   return lastArticle;

@@ -84,7 +84,7 @@ export default function TerminalWrapper() {
           className={styles.window}
         >
           <Dialog.Title className="sr-only">Terminal</Dialog.Title>
-          <Terminal />
+          <Terminal close={() => setOpen(false)} />
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

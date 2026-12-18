@@ -46,6 +46,7 @@ export function TerminalInput({ ref, value, matches, onChange, onKeyDown, run }:
           id="terminal-command"
           type="text"
           name="terminal-command"
+          maxLength={200}
           aria-label="Terminal command"
           className="flex-1 h-11 bg-transparent border-none outline-none text-white caret-[var(--amber-500)] min-w-0 text-base placeholder:text-stone-400"
           placeholder="Type a command…"

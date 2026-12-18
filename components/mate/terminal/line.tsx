@@ -29,14 +29,16 @@ export function CommandRow({ name, description, run }: { name: string; descripti
 
 function plainText(output: CommandOutput) {
   if (typeof output === 'string') return output;
-  if ('commands' in output) return output.commands.map((c) => `${c.name}  ${c.description}`).join('\n');
-  return output.links
-    .map((link) =>
-      [link.name, link.description, link.href && new URL(link.href, window.location.origin).href]
-        .filter(Boolean)
-        .join('  '),
-    )
-    .join('\n');
+  const lines =
+    'commands' in output
+      ? output.commands.map((c) => `${c.name}  ${c.description}`)
+      : output.links.map((link) =>
+          [link.name, link.description, link.href && new URL(link.href, window.location.origin).href]
+            .filter(Boolean)
+            .join('  '),
+        );
+  if (output.hint) lines.unshift(output.hint);
+  return lines.join('\n');
 }
 
 function CopyOutput({ output }: { output: CommandOutput }) {
@@ -64,7 +66,7 @@ function CopyOutput({ output }: { output: CommandOutput }) {
   );
 }
 
-function Output({ output, run }: { output: CommandOutput; run: RunCommand }) {
+function Output({ output, run, close }: { output: CommandOutput; run: RunCommand; close: () => void }) {
   if (typeof output === 'string')
     return (
       <p className="whitespace-pre-wrap [overflow-wrap:anywhere] font-mono text-sm leading-6">
@@ -96,7 +98,7 @@ function Output({ output, run }: { output: CommandOutput; run: RunCommand }) {
     );
   return (
     <div className="-mx-2">
-      {output.links.map(({ name, href, description }, index) => {
+      {output.links.map(({ name, href, description, lang }, index) => {
         const external = href?.startsWith('https://');
         if (!external && !/^\/(?![/\\])/.test(href))
           return (
@@ -108,12 +110,17 @@ function Output({ output, run }: { output: CommandOutput; run: RunCommand }) {
           <a
             key={index}
             href={href}
+            onClick={(event) => {
+              if (!external && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) close();
+            }}
             target={external ? '_blank' : undefined}
             rel={external ? 'noopener noreferrer' : undefined}
             className="flex [overflow-wrap:anywhere] items-center justify-between gap-4 rounded-lg min-h-11 px-2 py-2 hover:bg-white/5"
           >
             <span>
-              <span className="font-medium text-[var(--amber-400)]">{name}</span>
+              <span lang={lang} className="font-medium text-[var(--amber-400)]">
+                {name}
+              </span>
               {description && <span className="block text-stone-300 text-sm">{description}</span>}
             </span>
             {external ? (
@@ -128,9 +135,9 @@ function Output({ output, run }: { output: CommandOutput; run: RunCommand }) {
   );
 }
 
-export function Line({ entry, run }: { entry: TerminalEntry; run: RunCommand }) {
+export function Line({ entry, run, close }: { entry: TerminalEntry; run: RunCommand; close: () => void }) {
   return (
-    <div className="border-b border-white/10 last:border-b-0 last:min-h-full pt-2 pb-5">
+    <div className="border-b border-white/10 last:border-b-0 pt-2 pb-5">
       <div className="flex items-start gap-3 justify-between">
         <p className="font-mono [overflow-wrap:anywhere] py-2.5">
           <span className="font-bold text-[var(--amber-500)]">{DEFAULT_PROMPT} </span>
@@ -139,7 +146,10 @@ export function Line({ entry, run }: { entry: TerminalEntry; run: RunCommand }) 
         {entry.output !== null && <CopyOutput output={entry.output} />}
       </div>
       <div className={entry.error ? 'text-orange-300' : 'text-stone-200'}>
-        {entry.output === null ? 'Loading…' : <Output output={entry.output} run={run} />}
+        {entry.output && typeof entry.output !== 'string' && entry.output.hint && (
+          <p className="py-2 font-mono text-sm text-stone-300">{entry.output.hint}</p>
+        )}
+        {entry.output === null ? 'Loading…' : <Output output={entry.output} run={run} close={close} />}
         {entry.error && (
           <button
             type="button"
