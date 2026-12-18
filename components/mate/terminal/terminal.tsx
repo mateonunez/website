@@ -101,7 +101,8 @@ export function Terminal({
   useEffect(() => {
     if (hasInitializedFromCookie.current) return;
 
-    const hasVisited = terminalCookie.hasVisitedRecently();
+    const hasVisited =
+      terminalCookie.hasVisitedRecently() || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     setHasVisitedBefore(hasVisited);
     setSkipAnimations(hasVisited);
 
@@ -212,7 +213,7 @@ export function Terminal({
         <div
           ref={terminalRef}
           style={{ height }}
-          className="space-y-2 overflow-y-auto overflow-x-hidden p-4 font-mono text-sm bg-black text-neutral-50 rounded-b-xl whitespace-pre-wrap"
+          className="space-y-2 overflow-y-auto overflow-x-hidden p-4 font-mono text-sm bg-[#132f2d] text-[#fbf8f1] rounded-b-xl whitespace-pre-wrap"
           onClick={handleTerminalClick}
           onKeyDown={handleTerminalKeyDown}
           role="log"

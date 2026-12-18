@@ -38,6 +38,6 @@ export async function GET(): Promise<NextResponse> {
     console.error('Error fetching currently playing:', error);
     const duration = Date.now() - startTime;
     trackApiUsage('/api/spotify/currently-listening', duration, 500);
-    return NextResponse.json(BadResponse, { status: 200 });
+    return NextResponse.json({ ...BadResponse, unavailable: true });
   }
 }

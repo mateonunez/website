@@ -13,14 +13,14 @@ interface NotPlayingStateProps {
 export function NotPlayingState({ variant, url }: NotPlayingStateProps) {
   if (variant === 'full') {
     return (
-      <Card className="w-full bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border border-border/50">
-        <CardContent className="flex items-center justify-center p-8 min-h-[140px]">
-          <div className="flex flex-col items-center gap-2">
-            <Pause className="h-9 w-9 text-muted-foreground" />
-            <span className="text-sm text-muted-foreground">Not playing anything right now</span>
-          </div>
-        </CardContent>
-      </Card>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t py-6">
+        <p className="flex items-center gap-2 text-muted-foreground">
+          <Pause className="size-4" /> Nothing playing right now.
+        </p>
+        <Link className="folio-link" href="/blog/still-a-little-space-to-step-away">
+          Music on my Mac with Still
+        </Link>
+      </div>
     );
   }
   return (

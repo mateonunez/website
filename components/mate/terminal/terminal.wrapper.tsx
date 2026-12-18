@@ -14,6 +14,7 @@ export default function TerminalWrapper() {
   const [open, setOpen] = useState(false);
   useEffect(() => {
     function toggle(event: KeyboardEvent) {
+      if (!open && document.querySelector('[role=dialog]')) return;
       if (event.ctrlKey && event.code === 'Backquote' && !event.repeat && !event.defaultPrevented) {
         event.preventDefault();
         setOpen((value) => !value);
@@ -21,7 +22,7 @@ export default function TerminalWrapper() {
     }
     window.addEventListener('keydown', toggle);
     return () => window.removeEventListener('keydown', toggle);
-  }, []);
+  }, [open]);
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -29,7 +30,7 @@ export default function TerminalWrapper() {
         aria-label="Terminal"
         aria-keyshortcuts="Control+`"
         title="Terminal (Ctrl + `)"
-        className="flex items-center gap-2 text-sm font-medium cursor-pointer py-2"
+        className="flex items-center gap-2 text-sm font-medium cursor-pointer justify-center min-w-11 min-h-11"
       >
         <SquareTerminal size={18} />
         <span className="hidden lg:inline">Terminal</span>

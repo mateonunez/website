@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import type { JSX } from 'react';
-import { Suspense } from 'react';
 import { ArticleAnalytics } from '@/components/mate/article-analytics';
 import { ArticleLayout } from '@/components/mate/article-layout';
-import { Main } from '@/components/mate/main';
+import { BreadcrumbSchema } from '@/components/seo/breadcrumb-schema';
 import { JsonLdScript } from '@/components/seo/json-ld-script';
 import { getArticle, getArticleSlugs, getRelatedArticles } from '@/lib/articles/parser';
 import config from '@/lib/config';
@@ -12,7 +11,8 @@ import meta from '@/lib/config/metadata';
 import { getBlogPostingSchema } from '@/lib/seo/json-ld';
 import { getOgImageMeta, toOgLocale } from '@/lib/seo/og-image';
 
-async function ArticleContent({ slug }: { slug: string }): Promise<JSX.Element> {
+export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }): Promise<JSX.Element> {
+  const { slug } = await params;
   const { content, frontmatter } = await getArticle({ slug });
   const relatedArticles = await getRelatedArticles(frontmatter);
 
@@ -22,20 +22,15 @@ async function ArticleContent({ slug }: { slug: string }): Promise<JSX.Element> 
 
   return (
     <>
+      <BreadcrumbSchema
+        items={[
+          { name: 'Writing', href: '/blog' },
+          { name: frontmatter.title, href: `/blog/${slug}` },
+        ]}
+      />
       <JsonLdScript data={getBlogPostingSchema(frontmatter)} />
       <ArticleAnalytics title={frontmatter.title} />
-      <ArticleLayout
-        title={frontmatter.title}
-        slug={frontmatter.slug}
-        date={frontmatter.date}
-        readingTime={frontmatter.readingTime}
-        tags={frontmatter.tags}
-        author={frontmatter.author}
-        description={frontmatter.description}
-        image={frontmatter.image}
-        relatedArticles={relatedArticles}
-        series={series}
-      >
+      <ArticleLayout article={frontmatter} relatedArticles={relatedArticles} series={series}>
         {content}
       </ArticleLayout>
     </>
@@ -95,28 +90,4 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       },
     },
   };
-}
-
-const ArticleSkeleton = () => (
-  <Main>
-    <div className="animate-pulse space-y-4">
-      <div className="h-8 bg-gray-200 rounded w-3/4" />
-      <div className="h-4 bg-gray-200 rounded w-1/4" />
-      <div className="space-y-3">
-        <div className="h-4 bg-gray-200 rounded" />
-        <div className="h-4 bg-gray-200 rounded" />
-        <div className="h-4 bg-gray-200 rounded w-5/6" />
-      </div>
-    </div>
-  </Main>
-);
-
-export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }): Promise<JSX.Element> {
-  const { slug } = await params;
-
-  return (
-    <Suspense fallback={<ArticleSkeleton />}>
-      <ArticleContent slug={slug} />
-    </Suspense>
-  );
 }

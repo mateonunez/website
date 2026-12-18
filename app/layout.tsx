@@ -11,19 +11,13 @@ import { AnalyticsTracker } from '@/components/providers/analytics-tracker';
 import { ThemeProvider } from '@/components/providers/theme-provider';
 import { UIProvider } from '@/components/providers/ui-provider';
 import { JsonLdScript } from '@/components/seo/json-ld-script';
-import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
+import { TooltipProvider } from '@/components/ui/tooltip';
 import meta from '@/lib/config/metadata';
 import { getOrganizationSchema, getPersonSchema, getWebSiteSchema } from '@/lib/seo/json-ld';
 import { cn } from '@/lib/utils';
 
 const MotionProvider = dynamic(() =>
   import('@/components/providers/motion-provider').then((mod) => mod.MotionProvider),
-);
-
-const AppSidebar = dynamic(() => import('@/components/mate/app-sidebar').then((mod) => mod.AppSidebar));
-
-const GithubStarBanner = dynamic(() =>
-  import('@/components/mate/github-star-banner').then((mod) => mod.GithubStarBanner),
 );
 
 const Toaster = dynamic(() => import('@/components/ui/sonner').then((mod) => mod.Toaster));
@@ -80,11 +74,9 @@ export default function RootLayout({
           <MotionProvider>
             <AnalyticsProvider>
               <AnalyticsTracker />
-              <SidebarProvider>
-                <AppSidebar />
-
+              <TooltipProvider delayDuration={0}>
                 <UIProvider>
-                  <SidebarInset className="flex flex-col">
+                  <div className="flex min-h-svh flex-col">
                     <a
                       href="#main-content"
                       className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground focus:text-sm focus:font-medium focus:shadow-lg"
@@ -92,16 +84,15 @@ export default function RootLayout({
                       Skip to main content
                     </a>
                     <TopNavbar />
-                    <GithubStarBanner />
 
                     <main id="main-content" className="flex-1">
                       {children}
                     </main>
 
                     <Footer />
-                  </SidebarInset>
+                  </div>
                 </UIProvider>
-              </SidebarProvider>
+              </TooltipProvider>
             </AnalyticsProvider>
             <JsonLdScript data={getPersonSchema()} />
             <JsonLdScript data={getWebSiteSchema()} />

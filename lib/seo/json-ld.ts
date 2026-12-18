@@ -142,7 +142,6 @@ export function getPersonSchema(): WithContext<Person> {
       `https://github.com/${social.github}`,
       `https://twitter.com/${social.twitter}`,
       `https://linkedin.com/in/${social.linkedin}`,
-      `https://instagram.com/${social.instagram}`,
       `https://open.spotify.com/user/${social.spotify}`,
     ],
   };

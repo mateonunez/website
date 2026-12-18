@@ -1,4 +1,3 @@
-import config from '@/lib/config';
 import { getFooterSocialLinks } from '@/lib/config/social';
 import type { Command } from '../types/commands';
 
@@ -18,12 +17,14 @@ export const siteCommand: Command = {
   handler: () => {
     const sections = [
       { name: 'Home', path: '/' },
-      { name: 'Blog', path: '/blog' },
+      { name: 'Writing', path: '/blog' },
       { name: 'Open Source', path: '/open-source' },
-      { name: 'Projects', path: '/open-source/projects' },
-      { name: 'Spotify', path: '/spotify' },
+      { name: 'Repositories', path: '/open-source/projects' },
+      { name: 'Music', path: '/spotify' },
+      { name: 'About', path: '/about' },
+      { name: 'Would you ship it?', path: '/blog/opentimeline/story' },
     ];
-    const base = config.baseUrl?.replace(/\/$/, '') || '';
+    const base = window.location.origin;
     const lines = sections.map((s) => `  - ${s.name}: ${base}${s.path}`);
     return ['Site', ...lines].join('\n');
   },

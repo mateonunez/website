@@ -13,6 +13,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  --vermilion: #ff471c;
   /* Base neutrals */
   --neutral-50: hsl(0 0% 98%);
   --neutral-100: hsl(0 0% 96%);
@@ -57,25 +58,25 @@
   --heading-gradient-size-mobile: 70px;
 
   /* Theme variables */
-  --background: var(--neutral-50);
-  --foreground: var(--neutral-900);
-  --card: var(--neutral-50);
+  --background: #faf9f6;
+  --foreground: #191a18;
+  --card: #fffefa;
   --card-foreground: var(--neutral-900);
   --popover: var(--neutral-50);
   --popover-foreground: var(--neutral-900);
-  --primary: var(--amber-600);
-  --primary-foreground: var(--neutral-900);
+  --primary: #b33314;
+  --primary-foreground: #fff;
   --secondary: var(--neutral-100);
   --secondary-foreground: var(--neutral-900);
   --muted: var(--neutral-100);
-  --muted-foreground: var(--neutral-600);
-  --accent: var(--amber-100);
-  --accent-foreground: var(--amber-700);
+  --muted-foreground: #575852;
+  --accent: #f1e8dc;
+  --accent-foreground: #27231e;
   --destructive: var(--rose-500);
   --destructive-foreground: var(--neutral-50);
-  --border: var(--neutral-200);
+  --border: #d8d6cf;
   --input: var(--neutral-200);
-  --ring: var(--amber-600);
+  --ring: #ba3310;
 
   --radius: 0.7rem;
 
@@ -98,25 +99,25 @@
 }
 
 .dark {
-  --background: var(--neutral-1300);
-  --foreground: var(--neutral-50);
+  --background: #161714;
+  --foreground: #faf9f6;
   --card: var(--neutral-950);
   --card-foreground: var(--neutral-50);
   --popover: var(--neutral-950);
   --popover-foreground: var(--neutral-50);
-  --primary: var(--amber-400);
-  --primary-foreground: var(--neutral-900);
+  --primary: #ff8b67;
+  --primary-foreground: #191a18;
   --secondary: var(--neutral-900);
   --secondary-foreground: var(--neutral-50);
   --muted: var(--neutral-900);
-  --muted-foreground: var(--neutral-400);
-  --accent: var(--amber-500);
-  --accent-foreground: var(--amber-100);
+  --muted-foreground: #c3c4bb;
+  --accent: #41352c;
+  --accent-foreground: #fffefa;
   --destructive: var(--rose-500);
   --destructive-foreground: var(--neutral-50);
-  --border: var(--neutral-800);
+  --border: #41423e;
   --input: var(--neutral-800);
-  --ring: var(--amber-400);
+  --ring: #ff8963;
 
   /* Sidebar variables for dark mode */
   --sidebar: var(--neutral-950);
@@ -172,7 +173,7 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: "Inter", sans-serif;
+    font-family: var(--font-inter), sans-serif;
   }
   body.overflow-hidden {
     overflow: hidden;
@@ -426,5 +427,150 @@
     animation-iteration-count: 1;
     transition-duration: 0.01ms;
     scroll-behavior: auto;
+  }
+}
+
+.folio {
+  width: min(90%, 1160px);
+  margin-inline: auto;
+}
+main .folio {
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+.masthead > div {
+  height: 4.5rem;
+}
+.wordmark {
+  font:
+    italic 950 2rem / 1 var(--font-hanken),
+    sans-serif;
+  letter-spacing: -0.09em;
+  transform: skewX(-6deg);
+}
+.masthead nav a {
+  padding-block: 0.65rem;
+}
+.masthead a[aria-current],
+.masthead nav a:hover,
+nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--vermilion);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+}
+.wordmark span,
+.folio-cover h1 span {
+  color: var(--vermilion);
+}
+.folio-cover {
+  padding-block: clamp(2.5rem, 5vw, 4.6rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48%;
+  align-items: center;
+  gap: 6%;
+}
+.folio-title,
+.folio-cover h1 {
+  font-family: var(--font-hanken), sans-serif;
+  font-weight: 750;
+  letter-spacing: -0.05em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.folio-cover h1 {
+  font-size: clamp(3.2rem, 6.1vw, 5.25rem);
+}
+.folio-title {
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+}
+.folio-cover p {
+  margin-top: 1.3rem;
+  max-width: 42ch;
+  font-size: clamp(1.0625rem, 1.48vw, 1.25rem);
+  color: var(--muted-foreground);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.folio-cover img,
+.folio-print {
+  border-radius: 0.32rem;
+}
+.folio-print {
+  aspect-ratio: 2.025;
+  background-size: 100% auto;
+  background-repeat: no-repeat;
+  transition: background-size 0.4s ease;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a:hover .folio-print {
+    background-size: 104% auto;
+  }
+  .folio-cover img {
+    animation: print-in 0.45s ease-out;
+  }
+  @keyframes print-in {
+    from {
+      opacity: 0.6;
+      transform: translateY(0.5rem);
+    }
+  }
+}
+.folio-section {
+  border-top: 1px solid var(--border);
+  padding-block: clamp(2rem, 4vw, 3.8rem);
+}
+.folio-section:last-child {
+  padding-bottom: 0;
+}
+.folio-label {
+  color: var(--muted-foreground);
+  font:
+    0.875rem / 1.5 ui-monospace,
+    monospace;
+}
+.folio-link {
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-color: var(--vermilion);
+  text-underline-offset: 0.27em;
+}
+.folio-link:hover {
+  color: var(--primary);
+}
+.folio-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background: var(--foreground);
+  color: var(--background);
+  padding: 0.8rem 1.15rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  border-radius: 0.42rem;
+}
+.folio-button:hover {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+@media (max-width: 760px) {
+  .folio-cover {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding-block: 2rem;
+  }
+  .folio-cover h1 {
+    font-size: clamp(2.75rem, 11vw, 4.5rem);
+  }
+  .masthead > div {
+    height: 3.85rem;
   }
 }

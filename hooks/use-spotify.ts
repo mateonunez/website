@@ -2,7 +2,6 @@
 
 import useSWR from 'swr';
 import { useUI } from '@/components/providers/ui-provider';
-import type { NormalizedSpotifyProfile } from '@/types/spotify';
 
 export function useSpotify() {
   const { setSpotifyListening, setSpotifyRecentlyPlayed, listening, recentlyPlayed } = useUI();
@@ -14,6 +13,7 @@ export function useSpotify() {
         throw new Error('Failed to fetch currently listening');
       }
       const data = await res.json();
+      if (data.unavailable) throw new Error('Spotify unavailable');
       setSpotifyListening(data);
       return data;
     },
@@ -37,19 +37,11 @@ export function useSpotify() {
     revalidateOnReconnect: true,
   });
 
-  const {
-    data: profile,
-    error: profileError,
-    isLoading: profileLoading,
-  } = useSWR<NormalizedSpotifyProfile>('/api/spotify/profile');
-
   return {
-    data: {
-      currentlyPlaying: listening,
-      recentlyPlayed: recentlyPlayed,
-      profile,
-    },
-    isLoading: currentLoading || recentLoading || profileLoading,
-    isError: currentError || recentError || profileError,
+    data: { currentlyPlaying: currentError ? undefined : listening, recentlyPlayed },
+    currentLoading,
+    currentError,
+    recentLoading,
+    recentError,
   };
 }

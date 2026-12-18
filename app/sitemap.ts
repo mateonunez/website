@@ -26,6 +26,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     ...articles,
+    { url: new URL('/about', config.baseUrl).toString(), changeFrequency: 'monthly', priority: 0.7 },
+    { url: new URL('/blog/opentimeline/story', config.baseUrl).toString(), changeFrequency: 'monthly', priority: 0.8 },
     {
       url: new URL('/open-source', config.baseUrl).toString(),
       lastModified: new Date(),

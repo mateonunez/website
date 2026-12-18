@@ -7,19 +7,10 @@ interface HeadingProps extends HTMLAttributes<HTMLHeadingElement> {
 }
 
 export function Heading({ as: Component = 'h1', className, children, ...props }: HeadingProps) {
-  const id =
-    typeof children === 'string'
-      ? children
-          .toLowerCase()
-          .replace(/\s+/g, '-')
-          .replace(/[^a-z0-9-]/g, '')
-          .replace(/-{2,}/g, '-')
-          .replace(/^-+|-+$/g, '')
-      : undefined;
+  const id = typeof children === 'string' ? props.id : undefined;
 
   return (
     <Component
-      id={id}
       className={cn(
         'scroll-m-20',
         {
@@ -35,7 +26,7 @@ export function Heading({ as: Component = 'h1', className, children, ...props }:
       {...props}
     >
       {id ? (
-        <Link href={`#${id}`} className="hover:underline no-underline font-bold">
+        <Link href={`#${id}`} className="hover:underline no-underline !text-inherit !font-bold">
           {children}
         </Link>
       ) : (

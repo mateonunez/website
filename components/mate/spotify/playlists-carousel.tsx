@@ -1,9 +1,7 @@
 'use client';
 
-import { ExternalLink, Music } from 'lucide-react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { Card, CardContent } from '@/components/ui/card';
+import { Music } from 'lucide-react';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { ShareButton } from '@/components/ui/share-button';
 import { useSpotifyUserPlaylists } from '@/hooks/use-spotify-user-playlists';
@@ -12,107 +10,77 @@ import personal from '@/lib/config/personal';
 import type { ShareablePlaylist } from '@/types/sharing';
 import { PlaylistsCarouselSkeleton } from './playlists-carousel.skeleton';
 
-type PlaylistsCarouselProps = {
-  showHeader?: boolean;
-};
-
-export function PlaylistsCarousel({ showHeader = true }: PlaylistsCarouselProps) {
-  const userId = personal.social.spotify;
-  const { data: playlists, isLoading } = useSpotifyUserPlaylists(userId, 20, 0, true);
-
+export function PlaylistsCarousel() {
+  const { data: playlists, isLoading, isError } = useSpotifyUserPlaylists(personal.social.spotify);
   if (isLoading) return <PlaylistsCarouselSkeleton />;
 
-  if (!playlists.length) return null;
-
   return (
-    <div className="relative">
-      {showHeader && (
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-base sm:text-lg font-hanken">Playlists</h2>
-          <div className="text-xs text-muted-foreground">{playlists.length} total</div>
+    <section className="folio-section">
+      <Carousel aria-label="Spotify playlists" opts={{ align: 'start' }}>
+        <div className="mb-6 flex items-center justify-between gap-2">
+          <h2 className="folio-title">
+            Playlists {playlists.length > 0 && <sup className="folio-label">{playlists.length}</sup>}
+          </h2>
+          {playlists.length > 1 && (
+            <div className="flex shrink-0 gap-2">
+              <CarouselPrevious className="static size-10 translate-y-0" />
+              <CarouselNext className="static size-10 translate-y-0" />
+            </div>
+          )}
         </div>
-      )}
-      <div className="relative">
-        <Carousel opts={{ align: 'start', loop: false }} className="w-full">
-          <CarouselContent className="-ml-2 md:-ml-4">
-            {playlists.map((pl) => (
-              <CarouselItem
-                key={pl.id}
-                className="pl-2 md:pl-4 basis-2/3 sm:basis-1/2 md:basis-1/3 lg:basis-1/4 xl:basis-1/5"
+        {!playlists.length && (
+          <p className="text-muted-foreground">
+            {isError ? 'Spotify couldn’t load the playlists.' : 'No public playlists yet.'}
+          </p>
+        )}
+        <CarouselContent>
+          {playlists.map((playlist) => (
+            <CarouselItem key={playlist.id} className="basis-2/3 sm:basis-1/3 lg:basis-1/5">
+              <a
+                href={playlist.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block"
+                onClick={() => {
+                  trackContent.playlistViewed(playlist.name);
+                  trackExternalLink.clicked(playlist.url, 'spotify', `playlist_${playlist.name}`);
+                }}
               >
-                <Card className="overflow-hidden group border border-border/50 hover:border-amber-500/30 card-hover-lift">
-                  <CardContent className="p-0">
-                    <div className="relative aspect-[3/4] w-full overflow-hidden">
-                      <Link
-                        href={pl.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="block h-full w-full"
-                        onClick={() => {
-                          trackContent.playlistViewed(pl.name);
-                          trackExternalLink.clicked(pl.url, 'spotify', `playlist_${pl.name}`);
-                        }}
-                      >
-                        {pl.cover ? (
-                          <Image
-                            src={pl.cover}
-                            alt={pl.name}
-                            fill
-                            className="object-cover transition-transform duration-300 group-hover:scale-105"
-                          />
-                        ) : (
-                          <div className="absolute inset-0 grid place-items-center bg-muted">
-                            <Music className="h-10 w-10 text-muted-foreground" />
-                          </div>
-                        )}
-                        <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
-                          <div className="text-white text-sm font-medium truncate">{pl.name}</div>
-                          <div className="text-white/80 text-xs truncate">{pl.owner}</div>
-                        </div>
-                      </Link>
-                    </div>
-                    <div className="p-3 flex items-center justify-between text-xs text-muted-foreground">
-                      <span>{pl.tracks} tracks</span>
-                      <div className="flex items-center gap-2">
-                        <ShareButton
-                          content={
-                            {
-                              type: 'playlist',
-                              url: pl.url,
-                              title: pl.name,
-                              description: pl.description,
-                              image: pl.cover || undefined,
-                              owner: pl.owner,
-                              trackCount: pl.tracks,
-                              spotifyUrl: pl.url,
-                            } as ShareablePlaylist
-                          }
-                          variant="ghost"
-                          size="icon"
-                          className="h-7 w-7 hover:text-amber-500"
-                          showTooltip
-                          tooltipText="Share playlist"
-                        />
-                        <a
-                          href={pl.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="hover:text-amber-500 transition-colors"
-                          aria-label="Open on Spotify"
-                        >
-                          <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-          <CarouselPrevious className="hidden md:flex" />
-          <CarouselNext className="hidden md:flex" />
-        </Carousel>
-      </div>
-    </div>
+                <Avatar className="aspect-square size-auto w-full rounded-none">
+                  <AvatarImage src={playlist.cover ?? undefined} alt="" className="object-cover" />
+                  <AvatarFallback className="rounded-none">
+                    <Music />
+                  </AvatarFallback>
+                </Avatar>
+                <span className="mt-3 block truncate font-semibold group-hover:underline" title={playlist.name}>
+                  {playlist.name}
+                </span>
+              </a>
+              <div className="flex items-center justify-between gap-1">
+                <span className="min-w-0 text-sm text-muted-foreground">
+                  <span className="block truncate">{playlist.owner}</span>
+                  {playlist.tracks} tracks
+                </span>
+                <ShareButton
+                  content={
+                    {
+                      type: 'playlist',
+                      url: playlist.url,
+                      title: playlist.name,
+                      description: playlist.description,
+                      image: playlist.cover || undefined,
+                      owner: playlist.owner,
+                      trackCount: playlist.tracks,
+                      spotifyUrl: playlist.url,
+                    } as ShareablePlaylist
+                  }
+                  tooltipText={`Share ${playlist.name}`}
+                />
+              </div>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+      </Carousel>
+    </section>
   );
 }

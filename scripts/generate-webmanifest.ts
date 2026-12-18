@@ -3,8 +3,8 @@ import path from 'node:path';
 import personal from '../lib/config/personal';
 
 const webmanifest = {
-  theme_color: '#F59E0B',
-  background_color: '#000',
+  theme_color: '#faf9f6',
+  background_color: '#faf9f6',
   display: 'standalone',
   scope: '.',
   start_url: '/',

@@ -25,7 +25,7 @@ function renderWithLinks(text: string): JSX.Element[] {
         rel={seg.isExternal ? 'noopener noreferrer' : undefined}
         onClick={(e) => e.stopPropagation()}
         aria-label={seg.href}
-        className="underline underline-offset-2 break-all text-amber-400 hover:text-amber-300"
+        className="underline underline-offset-2 break-all text-[#c1f38b] hover:text-amber-300"
       >
         {seg.value}
         {seg.isExternal && <span className="ml-1">↗</span>}
@@ -72,19 +72,19 @@ export const Line = memo(
 
     return (
       <div className="transition-colors group relative">
-        <p className="transition-colors">
-          {!noPrompt && <span className="font-black text-amber-500">{prompt} </span>}
+        <p className="transition-colors pr-8 break-words">
+          {!noPrompt && <span className="font-black text-[#c1f38b]">{prompt} </span>}
           <span className={cn('transition-colors', isTyping && 'text-white animate-glitch')}>
             {renderWithLinks(text)}
           </span>
-          {!noCaret && <span className="animate-pulse text-amber-500">▊</span>}
+          {!noCaret && <span className="animate-pulse text-[#c1f38b]">▊</span>}
         </p>
         {canCopy && (
           <button
             type="button"
             aria-label="Copy line"
             title={copied ? 'Copied' : 'Copy'}
-            className="absolute right-0 top-1/2 -translate-y-1/2 text-xs opacity-0 group-hover:opacity-100 transition-opacity text-neutral-400 hover:text-amber-400"
+            className="absolute right-0 top-1/2 -translate-y-1/2 grid place-items-center size-7 opacity-0 [@media(hover:none)]:opacity-100 focus-visible:opacity-100 group-hover:opacity-100 transition-opacity text-neutral-400 hover:text-[#c1f38b]"
             onClick={handleCopy}
           >
             {copied ? (

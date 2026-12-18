@@ -1,37 +1,25 @@
 'use client';
 
-import { Home, RefreshCw } from 'lucide-react';
 import Link from 'next/link';
-import type { JSX } from 'react';
-import { Button } from '@/components/ui/button';
+import { Cover } from '@/components/mate/cover';
 
-export default function RootError({
-  error,
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}): JSX.Element {
+export default function RootError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
-    <div className="flex min-h-[60vh] flex-col items-center justify-center px-4 text-center">
-      <p className="text-5xl font-bold text-destructive sm:text-6xl">Oops</p>
-      <h1 className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">Something went wrong</h1>
-      <p className="mt-2 max-w-md text-sm text-muted-foreground">
-        An unexpected error occurred. Please try again or head back home.
-      </p>
-      {error.digest && <p className="mt-2 text-xs text-muted-foreground/60">Error ID: {error.digest}</p>}
-      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-        <Button variant="default" onClick={reset}>
-          <RefreshCw className="h-4 w-4" />
+    <div className="folio">
+      <Cover
+        title="Something broke"
+        image="lost"
+        alt="Two cats looking for their way home."
+        intro="This page didn’t load. Give it another try."
+      >
+        <button className="folio-button" type="button" onClick={reset}>
           Try again
-        </Button>
-        <Button variant="outline" asChild>
-          <Link href="/">
-            <Home className="h-4 w-4" />
-            Go home
-          </Link>
-        </Button>
-      </div>
+        </button>
+        <Link href="/" className="folio-link">
+          Back home
+        </Link>
+        {error.digest && <p className="folio-label">Error {error.digest}</p>}
+      </Cover>
     </div>
   );
 }

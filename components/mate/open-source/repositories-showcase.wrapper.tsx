@@ -1,12 +1,9 @@
 'use client';
 
-import { RepositoriesShowcase } from '@/components/mate/open-source/repositories-showcase';
+import dynamic from 'next/dynamic';
+import { RepositoriesShowcaseSkeleton } from './repositories-showcase.skeleton';
 
-interface RepositoriesShowcaseWrapperProps {
-  featured?: boolean;
-  limit?: number;
-}
-
-export default function RepositoriesShowcaseWrapper({ featured = false, limit }: RepositoriesShowcaseWrapperProps) {
-  return <RepositoriesShowcase featured={featured} limit={limit} />;
-}
+export default dynamic(() => import('./repositories-showcase').then((mod) => mod.RepositoriesShowcase), {
+  loading: () => <RepositoriesShowcaseSkeleton />,
+  ssr: false,
+});

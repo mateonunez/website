@@ -14,7 +14,6 @@ export const personal = {
   location: {
     origin: 'Colombia',
     current: 'Milan',
-    display: 'Colombian in Milan',
   },
 
   social: {
@@ -29,7 +28,7 @@ export const personal = {
   assets: {
     avatar: '/images/profile.jpeg',
     logo: '/logo.png',
-    ogImage: '/card.png',
+    ogImage: '/opengraph-image',
     favicons: {
       ico: '/favicon.ico',
       apple: '/apple-touch-icon.png',
@@ -41,11 +40,11 @@ export const personal = {
   },
 
   site: {
-    name: 'Mateo Nunez — Software Engineer & AI Engineer',
+    name: 'Mateo Nunez — Software, writing and music',
     shortName: 'Mateo Nunez',
     description:
-      'Colombian engineer in Milan. I design and ship web & AI systems (TypeScript/Next.js). Currently building AIt, a digital alter ego from my own data. This site is a lab: projects, notes, an interactive terminal, and whatever survives scrutiny.',
-    shortDescription: 'Engineer in Milan. I build web & AI systems; shipping AIt, my digital alter ego.',
+      'I build open-source tools for people who work with coding agents. Try a code review, explore OpenTimeline and Pitwall, or read my notes in English and Italian.',
+    shortDescription: 'Open-source tools and field notes for people who review the work of coding agents.',
     keywords: [
       'mateo nunez',
       'mmateonunez',
@@ -59,9 +58,9 @@ export const personal = {
       'ai development',
       'web development',
       'github',
-      'whatwapp',
-      'colombia',
-      'milan',
+      'OpenTimeline',
+      'Pitwall',
+      'coding agents',
       'developer',
       'AIt',
       'digital alter ego',
@@ -72,37 +71,56 @@ export const personal = {
   projects: [
     {
       name: 'OpenTimeline',
-      art: 'center',
-      text: 'Keep agent updates, test results and follow-ups together in a shared timeline.',
+      slug: 'opentimeline',
+      art: 'opentimeline',
+      text: 'A shared timeline for people and AI agents.',
     },
     {
       name: 'Pitwall',
-      art: 'top',
-      text: 'See which coding agent needs you and jump to its tmux pane with a keystroke.',
+      slug: 'pitwall',
+      art: 'pitwall',
+      text: 'I run a few agents in tmux. Pitwall tells me which one is waiting for me.',
+    },
+    {
+      name: 'Skills',
+      slug: 'skills',
+      art: 'skills',
+      text: 'The questions I kept asking in code reviews, turned into skills for coding agents.',
     },
     {
       name: 'AIt',
-      art: 'bottom',
+      slug: 'ait',
+      art: 'ait',
       text: 'What could a machine learn about me from my code, my notes and the songs I play?',
     },
-  ],
+    {
+      name: 'Qwentum',
+      slug: 'qwentum',
+      art: 'qwentum',
+      text: 'Can a model answer sooner and still get the same questions right?',
+    },
+    {
+      name: 'Still',
+      slug: 'still',
+      art: 'still',
+      text: 'I wanted to step away from my Mac while a build ran. So I made a curtain for the screen.',
+    },
+  ] as const,
 
   bio: {
-    full: 'Senior Software Engineer @ Whatwapp. ~11 years shipping. I build systems that behave, contribute to OSS, and I’m currently engineering AIt, a personal, data-driven alter ego. Coffee and good music, always; fluff, never.',
-    short: 'I build open-source tools for coding agents. I show you what I check before I trust the result.',
+    full: 'I’m Mateo, a software engineer. I build OpenTimeline and Pitwall, write in English and Italian, and make open-source tools for people who work with coding agents.',
+    short: 'I build tools for the moment a coding agent says “done.”',
   },
 
   terminal: {
     prompt: 'mateo >',
     about: [
       "Hey, I'm Mateo.",
+      'I create MIT bugs.',
       '',
-      '🇨🇴 Colombia → Milan',
-      '💼 Senior Software Engineer @ Whatwapp',
-      '💻 Web & AI systems (TypeScript/Next.js)',
-      '🤖 Building OpenTimeline, Pitwall and AIt',
-      '🎵 Code needs a soundtrack',
-      '📂 Projects and experiments live here. Explore.',
+      'I build OpenTimeline and Pitwall. I write about what I check before I ship.',
+      'I type on Colemak, usually with music on. Try “music” or “site”.',
+      'https://github.com/mateonunez',
     ],
   },
 
@@ -126,20 +144,6 @@ export const personal = {
   },
 
   languagesSpoken: ['Italian', 'Spanish', 'English'],
-
-  currentWork: [
-    'Building AIt (personal AI alter ego)',
-    'Rebuilding this site',
-    'Keeping critical legacy alive',
-    'Caffeine budget: unsustainable',
-  ],
-
-  profileBadges: [
-    { label: 'Developer', icon: 'Code', description: 'Full-stack when it serves the problem' },
-    { label: 'OSS (Open Source Soul)', icon: 'Github', description: 'Open source by default. Coffee helps.' },
-    { label: 'AI Engineer', icon: 'Brain', description: 'Applied AI, zero mysticism' },
-    { label: 'Music Lover', icon: 'Music', description: 'Code has a soundtrack' },
-  ],
 
   bookshelf: [
     { label: 'AI Engineering', description: 'A pragmatic playbook for production LLMs', author: 'Chip Huyen' },

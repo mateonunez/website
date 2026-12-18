@@ -1,13 +1,8 @@
-import { ArrowUpRight, Github, MapPin } from 'lucide-react';
+import { ArrowUpRight, Github } from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import AboutMeWrapper from '@/components/mate/about-me.wrapper';
-import GitHubCommunityWrapper from '@/components/mate/open-source/github-community.wrapper';
-import LastActivityWrapper from '@/components/mate/open-source/last-activity.wrapper';
-import PlayerWrapper from '@/components/mate/spotify/player.wrapper';
-import { PlaylistsCarousel } from '@/components/mate/spotify/playlists-carousel';
-import RecentlyPlayedWrapper from '@/components/mate/spotify/recently-played.wrapper';
+import { ProjectPrint } from '@/components/mate/project-print';
 import { BreadcrumbSchema } from '@/components/seo/breadcrumb-schema';
 import { JsonLdScript } from '@/components/seo/json-ld-script';
 import { fetchLatestArticles } from '@/lib/articles/fetcher';
@@ -16,137 +11,108 @@ import { getProfilePageSchema } from '@/lib/seo/json-ld';
 import styles from './home.module.css';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
-
-const covers = {
-  world: {
-    title: 'A World of My Own',
-    image: 'summit',
-    alt: 'Mateo, Neo and Mio watching the sun over the mountains.',
-  },
-  journal: { title: 'The Illustrated Journal', image: 'journal', alt: 'A typewriter above the rooftops of Milan.' },
-  atelier: {
-    title: 'The Engineer’s Atelier',
-    image: 'atelier',
-    alt: 'Neo inspecting the inner workings of a computer.',
-  },
-};
-
 const github = `https://github.com/${personal.social.github}`;
 const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
 
-export default async function HomePage({ searchParams }: PageProps<'/'>) {
-  const preview = process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development';
-  const requested = preview && (await searchParams).edition;
-  const edition = requested === 'journal' || requested === 'atelier' ? requested : 'world';
-  const cover = covers[edition];
+export default async function HomePage() {
   const articles = await fetchLatestArticles(4);
-  const writing = (
-    <section className={styles.section} id="writing">
-      <div className={styles.heading}>
-        <h2>Writing</h2>
-        <Link href="/blog">
-          All articles <ArrowUpRight />
-        </Link>
-      </div>
-      {articles.map(({ frontmatter: article }) => (
-        <Link key={article.slug} href={`/blog/${article.slug}`} className={styles.article}>
-          <time dateTime={article.date}>{dateFormat.format(new Date(article.date))}</time>
-          <span lang={article.inLanguage}>{article.title}</span>
-          <ArrowUpRight />
-        </Link>
-      ))}
-    </section>
-  );
-
   return (
     <>
       <BreadcrumbSchema items={[{ name: 'Home', href: '/' }]} />
       <JsonLdScript data={getProfilePageSchema()} />
-      <div className={styles.home} data-edition={edition}>
-        <div className={styles.wrap}>
+      <div className={styles.page}>
+        <div className="folio">
           <section className={styles.cover}>
             <div className={styles.intro}>
-              <div className={styles.place}>
-                <MapPin size={16} /> {personal.location.display}
-              </div>
+              <p className={styles.greeting}>Hello stranger!</p>
               <h1>
                 {personal.name}
                 <span>.</span>
               </h1>
-              <p>{personal.bio.short}</p>
-              <div className={styles.actions}>
-                <Link href="/blog/opentimeline/story">
-                  OpenTimeline demo <ArrowUpRight />
+              <p className={styles.pitch}>{personal.bio.short}</p>
+              <p className="mb-3">Three tests passed. Would you ship it?</p>
+              <div className="flex items-center flex-wrap gap-x-6 gap-y-3">
+                <Link href="/blog/opentimeline/story" className="folio-button">
+                  Review a sample change <ArrowUpRight size={17} aria-hidden />
                 </Link>
-                <a href={github}>
-                  <Github /> GitHub
+                <a className="flex items-center gap-2 font-medium hover:underline underline-offset-4" href={github}>
+                  <Github size={18} aria-hidden /> GitHub
                 </a>
               </div>
             </div>
             <Image
               className={styles.art}
-              src={`/images/home/${cover.image}.webp`}
-              alt={cover.alt}
+              src="/images/home/summit.webp"
               width={1536}
               height={1024}
-              sizes="(max-width: 860px) 100vw, (max-width: 1280px) 60vw, 810px"
+              alt="Mateo with Neo and Mio, looking out over a sea of clouds."
+              sizes="(max-width: 860px) 100vw, (max-width: 1280px) 62vw, 810px"
               preload
             />
           </section>
-          {edition === 'journal' && writing}
-          <section className={styles.section} id="work">
+          <section id="work" className="folio-section">
             <div className={styles.heading}>
-              <h2>Selected work</h2>
-              <Link href="/open-source/projects">
-                All projects <ArrowUpRight />
+              <h2 className="folio-title">Open source</h2>
+              <Link href="/open-source">
+                More projects <ArrowUpRight aria-hidden size={17} />
               </Link>
             </div>
-            <div className={styles.grid}>
-              {personal.projects.map(({ name, art, text }) => (
-                <a key={name} href={`${github}/${name.toLowerCase()}`}>
-                  <div className={styles.print} style={{ backgroundPosition: art }} />
-                  <h3>
+            <div className="grid gap-x-7 gap-y-9 md:grid-cols-3">
+              {personal.projects.slice(0, 3).map(({ name, slug, art, text }) => (
+                <a className="group" href={`${github}/${slug}${slug === 'skills' ? '#try-one' : ''}`} key={slug}>
+                  <ProjectPrint art={art} />
+                  <h3 className="mt-4 mb-2 flex items-center justify-between font-hanken font-bold text-2xl tracking-tight group-hover:underline underline-offset-4">
                     {name}
-                    <ArrowUpRight />
+                    <ArrowUpRight size={18} aria-hidden />
                   </h3>
-                  <p>{text}</p>
+                  <p className="text-muted-foreground leading-relaxed">{text}</p>
                 </a>
               ))}
             </div>
           </section>
-          {edition !== 'journal' && writing}
-          <section className={styles.section}>
-            <div className={styles.heading}>
-              <h2>Off the clock</h2>
-              <a href={`mailto:${personal.email}`}>
-                Get in touch <ArrowUpRight />
-              </a>
+          <section id="writing" className="folio-section grid gap-8 md:grid-cols-[1fr_2fr]">
+            <div>
+              <h2 className="folio-title mb-4">Writing</h2>
+              <p className="mb-5 text-muted-foreground max-w-[28ch] leading-relaxed">
+                From <code>node:test</code> to <em>Rerum Novarum</em>, in English and Italian.
+              </p>
+              <Link href="/blog" className="folio-link">
+                All articles
+              </Link>
             </div>
-            <details>
-              <summary>About me &amp; my bookshelf</summary>
-              <AboutMeWrapper />
-            </details>
-            <details>
-              <summary>Music &amp; playlists</summary>
-              <PlayerWrapper />
-              <RecentlyPlayedWrapper />
-              <PlaylistsCarousel />
-            </details>
-            <details>
-              <summary>Open source activity &amp; community</summary>
-              <LastActivityWrapper />
-              <GitHubCommunityWrapper />
-            </details>
-          </section>
-          {preview && (
-            <nav aria-label="Compare homepage designs" className={styles.compare}>
-              {Object.entries(covers).map(([id, { title }]) => (
-                <Link key={id} href={`/?edition=${id}`} aria-current={edition === id ? 'page' : undefined}>
-                  {title}
+            <div className="divide-y">
+              {articles.map(({ frontmatter: article }) => (
+                <Link key={article.slug} href={`/blog/${article.slug}`} className={styles.article}>
+                  <time className="folio-label" dateTime={article.date}>
+                    {dateFormat.format(new Date(article.date))}
+                  </time>
+                  <span lang={article.inLanguage}>{article.title}</span>
+                  <ArrowUpRight size={18} aria-hidden />
                 </Link>
               ))}
-            </nav>
-          )}
+            </div>
+          </section>
+          <section className="folio-section grid gap-8 sm:grid-cols-2" aria-label="More about me">
+            {[
+              ['/spotify', 'music', 'What’s playing', 'My playlists and the tracks I keep coming back to.'],
+              ['/about', 'about', 'About me', 'Meet Neo and Mio, see my bookshelf and try typing on Colemak.'],
+            ].map(([href, art, title, description]) => (
+              <Link key={href} href={href} className="group">
+                <Image
+                  src={`/images/home/${art}.webp`}
+                  width={1200}
+                  height={800}
+                  alt=""
+                  sizes="(max-width:640px) 90vw, 540px"
+                  className="aspect-[2.4] object-cover rounded-md"
+                />
+                <h2 className="mt-5 mb-2 font-hanken text-3xl font-bold tracking-tight group-hover:underline underline-offset-4">
+                  {title}
+                </h2>
+                <p className="text-muted-foreground">{description}</p>
+              </Link>
+            ))}
+          </section>
         </div>
       </div>
     </>

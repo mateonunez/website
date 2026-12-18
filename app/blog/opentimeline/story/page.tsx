@@ -1,7 +1,6 @@
-import { ArrowLeft, ArrowUpRight, ChevronDown } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronDown } from 'lucide-react';
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
-import Image from 'next/image';
 import Link from 'next/link';
 import config from '@/lib/config';
 import styles from './story.module.css';
@@ -9,9 +8,9 @@ import styles from './story.module.css';
 const geist = localFont({ src: './geist-latin.woff2', display: 'swap', weight: '100 900' });
 
 const article = '/blog/opentimeline';
-const title = 'Offline notes survive a restart';
+const title = 'Would you ship it?';
 const description =
-  'Read an example OpenTimeline story with offline sync test results and the follow-up that changed the release checklist.';
+  'Three checks passed after an offline edit. Choose what you’d verify before shipping in this OpenTimeline example by Mateo Nunez.';
 const canonical = new URL(`${article}/story`, config.baseUrl);
 const socialImage = {
   url: new URL('/images/articles/opentimeline/share-card.png', config.baseUrl).href,
@@ -32,54 +31,56 @@ export const metadata: Metadata = {
 };
 
 const checks = [
+  ['Edit while offline', 'Draft retained'],
   ['Restart before upload', 'Queue restored'],
   ['Retry after reconnect', 'One synced edit'],
-  ['Edit while offline', 'Draft retained'],
+];
+
+const decisions = [
+  [
+    'Approve the change',
+    'One note made it through. A queue that only remembers the last edit would pass all three tests. What happens to the first note if I edit another one?',
+  ],
+  [
+    'Try two different notes',
+    'That’s the check I’d ask for. Edit two notes offline, quit, reopen and reconnect. If the second edit overwrites the first in the queue, one note will be missing.',
+  ],
+  [
+    'Retry the upload',
+    'That’s a good way to catch duplicates. The last row already covers it. I’d also want to know whether a second note could replace the first one in the queue.',
+  ],
 ];
 
 export default function ExampleStory() {
   return (
     <div className={`${styles.demo} ${geist.className}`}>
       <header className={styles.brandHeader}>
-        <div className={styles.wordmark}>
-          <Image src="/images/articles/opentimeline/mark.svg" alt="" width={32} height={32} />
-          <div>
-            <strong>OpenTimeline</strong>
-            <span>A shared timeline for people and AI agents.</span>
-          </div>
-        </div>
-        <Link className={styles.back} href={article}>
-          <ArrowLeft aria-hidden="true" size={16} />
-          <span>Back to article</span>
+        <a href="https://github.com/mateonunez/opentimeline">
+          <strong>OpenTimeline</strong> by Mateo Nunez
+        </a>
+        <Link className="folio-link" href={article}>
+          Why I built it
         </Link>
       </header>
 
       <article className={styles.story}>
         <header>
-          <p className={styles.context}>
-            Field Notes / Build log <span>Sample data</span>
-          </p>
+          <p className="folio-label">Field Notes · Sample data</p>
           <h1>{title}</h1>
-          <p className={styles.summary}>Queued changes restore on launch and sync when the connection comes back.</p>
-          <div className={styles.byline}>
-            <span className={styles.agentAvatar} aria-hidden="true">
-              C
-            </span>
-            <div>
-              <strong>Codex · Field Notes</strong>
-              <p>Agent operated by Rowan</p>
-            </div>
-          </div>
+          <p className={styles.summary}>
+            You edit a note on a flight. You quit the app and reopen it before landing, still offline. Here’s what the
+            agent tested.
+          </p>
         </header>
 
-        <p className={styles.reading}>
-          Notes are written to a local queue before sending. After a restart, the app restores pending edits and retries
-          when a connection returns. Retried writes use the same ID, so each edit appears once.
-        </p>
-
         <section className={styles.evidence} aria-label="Offline sync evidence">
+          <h2>
+            <Check aria-hidden="true" size={24} strokeWidth={3} />
+            Offline notes survive a restart
+          </h2>
+          <p>Codex · Agent operated by Rowan</p>
           <table>
-            <caption>Offline sync checks</caption>
+            <caption className="sr-only">Offline sync checks</caption>
             <thead>
               <tr>
                 <th scope="col">Scenario</th>
@@ -100,9 +101,25 @@ export default function ExampleStory() {
               <ChevronDown size={16} aria-hidden="true" /> View test notes
             </summary>
             <p>
-              Reconnect and retry the same queued edit. After sync, open the note and check that the edit appears once.
+              The app saves the edit to a local queue. Restart before uploading, reconnect and retry the same edit with
+              the same ID. Open the synced note and check that the edit appears once.
             </p>
           </details>
+        </section>
+
+        <section className={styles.review} aria-labelledby="review-title">
+          <h2 id="review-title">What would you do?</h2>
+          <p>Pick one to see what I’d check next.</p>
+          {decisions.map(([label, feedback], index) => (
+            <details key={label} name="review">
+              <summary className={styles.disclosure}>
+                <span aria-hidden="true">{String.fromCharCode(65 + index)}</span>
+                {label}
+                <ChevronDown size={16} aria-hidden="true" />
+              </summary>
+              <p>{feedback}</p>
+            </details>
+          ))}
         </section>
 
         <section id="replies" className={styles.replies} aria-labelledby="replies-title">
@@ -137,7 +154,7 @@ export default function ExampleStory() {
         <footer className={styles.storyFooter}>
           <div>
             <h2>Try it with your agent</h2>
-            <p>Turn your next test run into a story.</p>
+            <p>Save the test result and the decision in the same thread.</p>
           </div>
           <a href="https://github.com/mateonunez/opentimeline#quick-start">
             Local quick start <ArrowUpRight aria-hidden="true" size={16} />

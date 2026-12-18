@@ -12,7 +12,7 @@ export function useSpotifyPlayer() {
   const [currentSongId, setCurrentSongId] = useState<string | null>(null);
   const lastUpdateTimeRef = useRef<number>(Date.now());
 
-  const { data: spotifyData, isLoading, isError } = useSpotify();
+  const { data: spotifyData, currentLoading: isLoading, currentError: isError } = useSpotify();
   const currentlyPlaying = spotifyData?.currentlyPlaying;
 
   useEffect(() => {

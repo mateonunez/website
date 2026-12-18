@@ -1,9 +1,12 @@
-import type { JSX } from 'react';
+import { ArticlePreviewSkeleton } from '@/components/mate/article-preview.skeleton';
 
-export default function Loading(): JSX.Element {
+export default function ArticleLoading() {
   return (
-    <div className="flex h-screen items-center justify-center">
-      <div className="h-32 w-32 animate-spin rounded-full border-gray-300 border-b-2" />
+    <div className="mx-auto w-[90%] max-w-3xl space-y-8 py-12" aria-busy="true">
+      <p className="folio-label" role="status">
+        Loading article…
+      </p>
+      <ArticlePreviewSkeleton />
     </div>
   );
 }
