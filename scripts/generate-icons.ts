@@ -28,7 +28,14 @@ function favicon(images: Buffer[]) {
 async function generateIcons() {
   const mark = await readFile('public/mark.svg');
   const render = (size: number) => sharp(mark, { density: 1152 }).resize(size);
-  const small = await Promise.all([16, 32, 48].map((size) => render(size).png().toBuffer()));
+  const tab = await readFile('public/favicon.svg');
+  const small = await Promise.all(
+    [16, 32, 48].map((size) =>
+      sharp(tab, { density: (72 * size) / 16 })
+        .png()
+        .toBuffer(),
+    ),
+  );
   await writeFile('public/favicon.ico', favicon(small));
   await writeFile('public/favicon-16x16.png', small[0]);
   await writeFile('public/favicon-32x32.png', small[1]);

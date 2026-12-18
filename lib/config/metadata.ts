@@ -75,18 +75,10 @@ const metadata = {
     icon: [
       { url: assets.favicons.favicon16, sizes: '16x16', type: 'image/png' },
       { url: assets.favicons.favicon32, sizes: '32x32', type: 'image/png' },
-      { url: '/mark.svg', sizes: 'any', type: 'image/svg+xml' },
+      { url: assets.favicons.svg, sizes: 'any', type: 'image/svg+xml' },
     ],
     shortcut: assets.favicons.ico,
     apple: { url: assets.favicons.apple, sizes: '180x180', type: 'image/png' },
-    other: [
-      {
-        rel: 'icon',
-        url: assets.favicons.favicon192,
-        sizes: '192x192',
-        type: 'image/png',
-      },
-    ],
   },
   manifest: assets.manifest,
 

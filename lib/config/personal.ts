@@ -36,7 +36,7 @@ export const personal = {
       apple: '/apple-touch-icon.png',
       favicon16: '/favicon-16x16.png',
       favicon32: '/favicon-32x32.png',
-      favicon192: '/icon-192x192.png',
+      svg: '/favicon.svg',
     },
     manifest: '/manifest.json',
   },

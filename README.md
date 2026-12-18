@@ -37,7 +37,7 @@ pnpm sync:skills
 
 Geist handles interface text and Space Grotesk handles headings. Source Serif 4 loads with MDX articles. The local Latin variable fonts and their SIL Open Font Licenses are in [app/fonts](app/fonts).
 
-Edit [public/mark.svg](public/mark.svg) and run `pnpm generate:icons` to refresh the favicon, app icons and social monogram. The build regenerates the manifest from the personal site settings.
+The browser tab uses a single cat drawn on a 16 px grid in [public/favicon.svg](public/favicon.svg). The navbar, app icons and social cards use both cats from [public/mark.svg](public/mark.svg). Run `pnpm generate:icons` after editing either SVG. The build regenerates the manifest from the personal site settings.
 
 ## License
 

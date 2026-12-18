@@ -8,7 +8,7 @@ import { getPageMetadata } from '@/lib/seo/share-metadata';
 
 export const metadata: Metadata = getPageMetadata('/blog', {
   title: 'Writing',
-  description: `Essays and tutorials by ${meta.author.name} on coding agents, open source, Node.js and the people behind the software. In English and Italian.`,
+  description: `Essays, tutorials and short fiction by ${meta.author.name}. Coding agents, open source, Node.js and a story about love letters. In English and Italian.`,
   keywords: [
     ...meta.keywords,
     'blog',
@@ -17,6 +17,7 @@ export const metadata: Metadata = getPageMetadata('/blog', {
     'node test runner',
     'testing',
     'technical writing',
+    'short fiction',
     'how to',
   ],
 });
@@ -29,7 +30,7 @@ export default function BlogPage() {
         title="Writing"
         image="journal"
         alt="A typewriter overlooking the rooftops of Milan, a sheet of paper turning into swallows."
-        intro="My first post was about building this blog. Since then I’ve written about testing code, leaving a job I loved and what an 1891 encyclical has to do with AI."
+        intro="My first post was about building this blog. Since then I’ve written about testing code, leaving a job I loved and a medieval notary who counted love letters."
       >
         <a className="folio-link inline-flex items-center gap-2" href="/api/rss">
           <Rss size={16} aria-hidden="true" /> Subscribe via RSS
