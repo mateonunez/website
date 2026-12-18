@@ -37,8 +37,15 @@ export function TopNavbar() {
   return (
     <header className="masthead">
       <div className="folio flex items-center gap-1 min-[430px]:gap-3">
-        <Link href="/" className="mr-auto rounded-lg overflow-hidden" aria-label={`${personal.name} home`}>
-          <Image src="/mark.svg" alt="" width={42} height={42} unoptimized />
+        <Link
+          href="/"
+          className="mr-auto grid size-11 shrink-0 place-items-center"
+          aria-label={`${personal.name} home`}
+        >
+          <picture>
+            <source media="(prefers-reduced-motion: no-preference)" srcSet="/mark.svg#hello" />
+            <Image src="/mark.svg" alt="" width={44} height={44} unoptimized />
+          </picture>
         </Link>
         <nav className="hidden items-center gap-7 md:flex mr-5 text-[0.94rem] font-medium" aria-label="Main">
           {sections.map(([path, label]) => (

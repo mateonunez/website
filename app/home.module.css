@@ -1,11 +1,11 @@
 .page {
-  overflow: clip;
+  container-type: inline-size;
 }
 .cover {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: clamp(400px, 39vw, 522px);
+  min-height: max(430px, 39cqw);
 }
 .intro {
   position: relative;
@@ -49,14 +49,13 @@
 }
 .art {
   position: absolute;
-  width: min(69%, 783px);
-  aspect-ratio: 3 / 2;
-  background: url("/images/home/summit-day.webp") center bottom / cover no-repeat;
-  max-width: none;
-  right: max(-8%, 50% - 50vw);
-  bottom: 0;
+  /* The page spans the viewport, while the text stays aligned to the folio. */
+  width: 100cqw;
+  right: calc(50% - 50cqw);
+  inset-block: 0;
+  background: url("/images/home/summit-day.webp") center 40% / cover no-repeat;
   mix-blend-mode: multiply;
-  mask-image: linear-gradient(to right, transparent, #000 38%);
+  mask-image: radial-gradient(ellipse 33% 64% at 20% 50%, transparent 70%, rgb(0 0 0 / 9%) 78%, #000);
 }
 html[class~="dark"] .art {
   background-image: url("/images/home/summit-night.webp");
@@ -107,9 +106,9 @@ html[class~="dark"] .art {
   }
   .art {
     position: static;
-    width: 112%;
+    aspect-ratio: 3 / 2;
     mask-image: none;
-    margin: -1rem -6% 0;
+    margin: -1rem calc(50% - 50cqw) 0;
   }
   .article {
     grid-template-columns: 1fr auto;
@@ -117,11 +116,5 @@ html[class~="dark"] .art {
   }
   .article time {
     grid-column: 1 / -1;
-  }
-}
-@media (min-width: 1346px) {
-  .art {
-    right: -8%;
-    mask-image: linear-gradient(to right, transparent, #000 31%, #000 86%, transparent);
   }
 }

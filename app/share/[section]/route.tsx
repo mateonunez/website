@@ -48,13 +48,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ sec
         style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', height: 490, width: 500 }}
       >
         {/* biome-ignore lint/performance/noImgElement: ImageResponse requires embedded images. */}
-        <img
-          alt=""
-          width={80}
-          height={80}
-          src={`data:image/png;base64,${mark.toString('base64')}`}
-          style={{ borderRadius: 14 }}
-        />
+        <img alt="" width={80} height={80} src={`data:image/png;base64,${mark.toString('base64')}`} />
         <div
           style={{ display: 'flex', maxWidth: 450, fontSize: 75, fontWeight: 700, lineHeight: 1.04, letterSpacing: -4 }}
         >
