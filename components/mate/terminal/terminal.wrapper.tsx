@@ -1,8 +1,9 @@
 'use client';
 import * as Dialog from '@radix-ui/react-dialog';
-import { SquareTerminal, X } from 'lucide-react';
+import { SquareTerminal } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
+import styles from './terminal.module.css';
 import { TerminalSkeleton } from './terminal.skeleton';
 
 const Terminal = dynamic(() => import('@/components/mate/terminal/terminal').then((mod) => mod.Terminal), {
@@ -12,6 +13,7 @@ const Terminal = dynamic(() => import('@/components/mate/terminal/terminal').the
 
 export default function TerminalWrapper() {
   const returnFocus = useRef<HTMLElement | null>(null);
+  const dialog = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   useEffect(() => {
     function toggle(event: KeyboardEvent) {
@@ -25,6 +27,24 @@ export default function TerminalWrapper() {
     }
     window.addEventListener('keydown', toggle);
     return () => window.removeEventListener('keydown', toggle);
+  }, [open]);
+
+  // Mobile keyboards resize the visual viewport without changing the layout viewport.
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!open || !viewport) return;
+    const sync = () => {
+      if (viewport.scale !== 1) return;
+      dialog.current?.style.setProperty('--terminal-height', `${viewport.height}px`);
+      dialog.current?.style.setProperty('--terminal-top', `${viewport.offsetTop}px`);
+    };
+    sync();
+    viewport.addEventListener('resize', sync);
+    viewport.addEventListener('scroll', sync);
+    return () => {
+      viewport.removeEventListener('resize', sync);
+      viewport.removeEventListener('scroll', sync);
+    };
   }, [open]);
 
   return (
@@ -42,8 +62,16 @@ export default function TerminalWrapper() {
         </kbd>
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[3px]" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm" />
         <Dialog.Content
+          ref={dialog}
+          onOpenAutoFocus={(event) => {
+            event.preventDefault();
+            const input =
+              !window.matchMedia('(pointer: coarse)').matches &&
+              dialog.current?.querySelector<HTMLInputElement>('[name=terminal-command]');
+            (input || dialog.current)?.focus({ preventScroll: true });
+          }}
           onCloseAutoFocus={(event) => {
             const target = returnFocus.current;
             returnFocus.current = null;
@@ -53,21 +81,10 @@ export default function TerminalWrapper() {
             }
           }}
           aria-describedby={undefined}
-          className="fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-sm:top-[4dvh] max-sm:translate-y-0 max-sm:max-h-[48dvh] w-[min(42rem,94vw)] max-h-[min(76dvh,32rem)] flex flex-col overflow-hidden rounded-xl border border-white/15 bg-[#191914] text-stone-100 shadow-2xl font-mono text-sm"
+          className={styles.window}
         >
-          <div className="flex shrink-0 items-center justify-between border-b border-white/10 pl-5 pr-1 bg-white/5">
-            <Dialog.Title className="flex items-center gap-2 font-semibold">
-              <SquareTerminal className="text-[var(--amber-500)]" size={18} /> Terminal
-            </Dialog.Title>
-            <Dialog.Close
-              className="inline-flex items-center gap-3 p-3 text-stone-300 hover:text-white cursor-pointer"
-              aria-label="Close terminal"
-            >
-              <kbd className="hidden sm:inline text-xs">Esc</kbd>
-              <X size={18} />
-            </Dialog.Close>
-          </div>
-          <Terminal />
+          <Dialog.Title className="sr-only">Terminal</Dialog.Title>
+          <Terminal close={() => setOpen(false)} />
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

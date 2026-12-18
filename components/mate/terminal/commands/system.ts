@@ -1,24 +1,21 @@
-import { registry } from '../command-registry';
 import type { Command } from '../types/commands';
-import { formatCommandGroup } from '../utils/formatting';
 
-export const helpCommand: Command = {
-  name: 'help',
-  description: 'List commands',
-  handler: () => {
-    return ['Commands (Tab autocompletes):', ...registry.groups.map(formatCommandGroup)].join('\n');
+export const systemCommands: Command[] = [
+  {
+    name: 'help',
+    description: 'Browse commands or look one up',
+    action: 'help',
+    aliases: ['h', '?', 'commands'],
+    queryExamples: [
+      { name: 'help music', description: 'See aliases for now-playing' },
+      { name: 'help writing', description: 'Filter posts by language or topic' },
+    ],
   },
-  aliases: ['h', '?', 'commands', 'info'],
-};
-
-export const clearCommand: Command = {
-  name: 'clear',
-  description: 'Clear screen',
-  handler: ({ tools }) => {
-    tools.clearLines();
-    return '';
+  {
+    name: 'clear',
+    description: 'Clear output and history, cancel pending requests',
+    action: 'clear',
+    aliases: ['c', 'cls', 'clean'],
   },
-  aliases: ['c', 'cls', 'clean'],
-};
-
-export const systemCommands: Command[] = [clearCommand, helpCommand];
+  { name: 'exit', description: 'Return to the page', action: 'exit', aliases: ['quit', 'close'] },
+];

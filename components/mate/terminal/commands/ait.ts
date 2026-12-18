@@ -1,7 +1,8 @@
 import type { Command } from '../types/commands';
+import { projects } from './navigation';
 
 export const aitCommand: Command = {
   name: 'ait',
-  description: 'Play with AIt',
-  handler: () => `Hey there! I'm _AIt_ (acts like "alt" /ɔːlt/, but also pronounced as "eight" /eɪt/). It depends. 🤷‍♂️`,
+  description: 'Explore my digital alter ego',
+  handler: () => ({ links: projects.filter((project) => project.name === 'AIt') }),
 };

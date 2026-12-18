@@ -80,6 +80,7 @@ export function Bookshelf({ books }: { books: Book[] }) {
           <li key={item.spine} data-spine={item.spine} style={{ zIndex: books.length - position }}>
             <button
               type="button"
+              id={`book-${item.spine}`}
               className={styles.spine}
               aria-haspopup="dialog"
               onPointerEnter={(event) => {

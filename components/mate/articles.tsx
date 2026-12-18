@@ -1,9 +1,9 @@
-import { getAllArticles } from '@/lib/articles/parser';
+import { getArchive } from '@/lib/articles/parser';
 import { ArticlePreview } from './article-preview';
 import styles from './articles.module.css';
 
 export async function Articles() {
-  const articles = (await getAllArticles()).filter(({ frontmatter }) => !frontmatter.translated);
+  const articles = await getArchive();
   const languages = articles.map(({ frontmatter }) => (frontmatter.inLanguage ?? 'en').split('-')[0]);
   const filters = [
     { value: 'all', label: 'All', count: articles.length },

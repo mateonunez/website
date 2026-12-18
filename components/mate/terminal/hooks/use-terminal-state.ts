@@ -1,54 +1,94 @@
-import { useCallback, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { trackTerminal } from '@/lib/analytics';
+import { parseInput, usage } from '../command-registry';
+import { commands, completions, helpFor } from '../commands';
 import { MAX_HISTORY } from '../constants';
-import type { TerminalLine } from '../types';
+import type { TerminalEntry } from '../types';
 
-export interface TerminalState {
-  completedLines: TerminalLine[];
-  userInput: string;
-  commandHistory: string[];
-  historyIndex: number;
-}
+export function useTerminalState(close: () => void) {
+  const [entries, setEntries] = useState<TerminalEntry[]>([]);
+  const [userInput, setUserInput] = useState('');
+  const [commandHistory, setHistory] = useState<string[]>([]);
+  const [historyIndex, setHistoryIndex] = useState(-1);
+  const [browsing, setBrowsing] = useState(false);
+  const count = useRef(0);
+  const session = useRef<AbortController | null>(null);
 
-export interface TerminalStateActions {
-  addCompletedLines: (lines: TerminalLine[]) => void;
-  clearCompletedLines: () => void;
-  setUserInput: (input: string) => void;
-  addToHistory: (command: string) => void;
-  updateHistoryIndex: (index: number) => void;
-}
-
-export function useTerminalState(): [TerminalState, TerminalStateActions] {
-  const [completedLines, setCompletedLines] = useState<TerminalLine[]>([]);
-  const [userInput, setUserInput] = useState<string>('');
-  const [commandHistory, setCommandHistory] = useState<string[]>([]);
-  const [historyIndex, setHistoryIndex] = useState<number>(-1);
-
-  const addCompletedLines = useCallback((lines: TerminalLine[]) => {
-    setCompletedLines((prev) => [...prev, ...lines].slice(-100));
+  useEffect(() => {
+    const start = Date.now();
+    trackTerminal.sessionStarted();
+    return () => {
+      session.current?.abort();
+      trackTerminal.sessionEnded(count.current, Date.now() - start);
+    };
   }, []);
 
-  const clearCompletedLines = useCallback(() => {
-    setCompletedLines([]);
-  }, []);
-
-  const addToHistory = useCallback((command: string) => {
-    setCommandHistory((prev) => [command, ...prev].slice(0, MAX_HISTORY));
+  function edit(value: string) {
+    setUserInput(value);
     setHistoryIndex(-1);
-  }, []);
+  }
 
-  return [
-    {
-      completedLines,
-      userInput,
-      commandHistory,
-      historyIndex,
-    },
-    {
-      addCompletedLines,
-      clearCompletedLines,
-      setUserInput,
-      addToHistory,
-      updateHistoryIndex: setHistoryIndex,
-    },
-  ];
+  async function execute(input: string) {
+    const { name, query } = parseInput(input);
+    const command = commands.get(name);
+    edit('');
+    if (command && 'action' in command && !query) {
+      trackTerminal.commandExecuted(command.name);
+      count.current++;
+      if (command.action === 'exit') return close();
+      if (command.action === 'help') return setBrowsing(true);
+      session.current?.abort();
+      session.current = null;
+      setEntries([]);
+      setHistory([]);
+      setBrowsing(false);
+      return;
+    }
+    setBrowsing(false);
+    if (command) setHistory((previous) => [input, ...previous.filter((item) => item !== input)].slice(0, MAX_HISTORY));
+    session.current ??= new AbortController();
+    const signal = session.current.signal;
+    const id = ++count.current;
+    const entry: TerminalEntry = { id, input, output: null };
+    setEntries((previous) => [...previous, entry].slice(-MAX_HISTORY));
+
+    // Reserve the position before fetching so replies stay in command order.
+    function resolve(output: NonNullable<TerminalEntry['output']>, error?: TerminalEntry['error']) {
+      if (signal.aborted) return;
+      setEntries((previous) => previous.map((item) => (item.id === id ? { ...item, output, error } : item)));
+      trackTerminal.commandExecuted(command?.name ?? 'unknown', !error);
+    }
+
+    if (!command) {
+      resolve('Unknown command.', 'unknown');
+      return;
+    }
+    if ('action' in command) {
+      resolve(command.action === 'help' ? helpFor(query) : usage(command));
+      return;
+    }
+    if (query && !command.queryExamples) {
+      resolve(usage(command));
+      return;
+    }
+    try {
+      resolve(await command.handler(signal, query));
+    } catch {
+      resolve('Couldn’t load this right now.', 'unavailable');
+    }
+  }
+
+  return {
+    entries,
+    userInput,
+    commandHistory,
+    historyIndex,
+    matches: completions(userInput),
+    setUserInput,
+    setHistoryIndex,
+    edit,
+    execute,
+    browsing,
+    setBrowsing,
+  };
 }
