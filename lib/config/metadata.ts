@@ -38,7 +38,7 @@ const socialImage = {
   url: assets.ogImage,
   width: 1200,
   height: 630,
-  alt: `${personal.name}. ${personal.bio.short}`,
+  alt: `${personal.name}. ${personal.bio.short.replace('\n', ' ')}`,
   type: 'image/png',
 };
 

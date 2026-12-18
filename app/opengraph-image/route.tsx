@@ -37,7 +37,14 @@ export async function GET() {
           <span style={{ color: personal.amber }}>.</span>
         </div>
         <div
-          style={{ fontFamily: 'Geist', fontWeight: 500, fontSize: 32, width: 420, textWrap: 'balance', marginTop: 20 }}
+          style={{
+            fontFamily: 'Geist',
+            fontWeight: 500,
+            fontSize: 32,
+            width: 420,
+            whiteSpace: 'pre-wrap',
+            marginTop: 20,
+          }}
         >
           {personal.bio.short}
         </div>
