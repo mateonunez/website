@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import dynamic from 'next/dynamic';
-import { Hanken_Grotesk, Inter, Prompt } from 'next/font/google';
+import localFont from 'next/font/local';
 import type * as React from 'react';
 import './../styles/global.css';
 
@@ -23,23 +23,16 @@ const MotionProvider = dynamic(() =>
 
 const Toaster = dynamic(() => import('@/components/ui/sonner').then((mod) => mod.Toaster));
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
+const sans = localFont({
+  src: './fonts/geist-latin.woff2',
+  variable: '--font-geist',
+  weight: '100 900',
 });
 
-const hankenGrotesk = Hanken_Grotesk({
-  subsets: ['latin'],
-  variable: '--font-hanken',
-  display: 'swap',
-});
-
-const prompt = Prompt({
-  subsets: ['latin'],
-  variable: '--font-prompt',
-  display: 'swap',
-  weight: '400',
+const display = localFont({
+  src: './fonts/space-grotesk-latin.woff2',
+  variable: '--font-space',
+  weight: '300 700',
 });
 
 export const metadata: Metadata = meta;
@@ -59,7 +52,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://avatars.githubusercontent.com" crossOrigin="anonymous" />
         <link rel="alternate" type="application/rss+xml" title="Mateo Nunez's Blog" href="/api/rss" />
       </head>
-      <body className={cn(inter.variable, hankenGrotesk.variable, prompt.variable, 'font-sans', 'antialiased')}>
+      <body className={cn(sans.variable, display.variable, 'font-sans', 'antialiased')}>
         {/* GTM noscript fallback: required immediately after opening body */}
         {gtmId ? (
           <noscript>
@@ -94,7 +87,7 @@ export default function RootLayout({
                     </svg>
                     <TopNavbar />
 
-                    <main id="main-content" className="flex-1">
+                    <main id="main-content" tabIndex={-1} className="flex-1">
                       {children}
                     </main>
 

@@ -30,8 +30,11 @@ export default function ProjectsPage() {
             <ArrowLeft size={16} aria-hidden />
             Open source
           </Link>
-          <h1 className="my-4 font-hanken text-[clamp(2.35rem,11vw,3rem)] font-bold tracking-tighter md:text-7xl">
-            Repositories<span className="text-[var(--amber-500)]">.</span>
+          <h1 className="my-4 font-display text-[clamp(2.35rem,11vw,3rem)] font-bold tracking-tighter md:text-7xl">
+            Repositories
+            <span aria-hidden="true" className="text-[var(--amber-500)]">
+              .
+            </span>
           </h1>
           <p className="max-w-lg text-lg text-muted-foreground">
             My public repositories on{' '}

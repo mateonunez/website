@@ -59,12 +59,12 @@ export function ShareButton({
           size={size}
           className={cn(
             'transition-transform duration-200',
-            'hover:scale-105',
+            'motion-safe:hover:scale-105',
             isSharing && 'opacity-50 cursor-not-allowed',
             className,
           )}
           disabled={isSharing}
-          aria-label="Share content"
+          aria-label={`Share ${content.title}`}
         >
           {children || (
             <>

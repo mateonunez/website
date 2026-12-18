@@ -1,7 +1,7 @@
 'use client';
 
 import { ArrowUpRight, GitFork, Search, Star } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ShareButton } from '@/components/ui/share-button';
@@ -30,7 +30,7 @@ function Repository({ repo }: { repo: NormalizedGitHubRepository }) {
     <li className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 border-b py-5 md:grid-cols-[minmax(0,1fr)_auto_auto] md:gap-x-8">
       <div className="[overflow-wrap:anywhere]">
         <a
-          className="font-hanken text-xl font-bold tracking-tight hover:underline underline-offset-4 sm:text-2xl"
+          className="font-display text-xl font-bold tracking-tight hover:underline underline-offset-4 sm:text-2xl"
           href={repo.url}
           target="_blank"
           rel="noopener noreferrer"
@@ -79,6 +79,7 @@ function Repository({ repo }: { repo: NormalizedGitHubRepository }) {
 
 export function RepositoriesShowcase({ limit }: { limit?: number }) {
   const { profile, isLoading, error } = useGithubProfile();
+  const search = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
   const [language, setLanguage] = useState('all');
   const [sort, setSort] = useState('recent');
@@ -125,6 +126,7 @@ export function RepositoriesShowcase({ limit }: { limit?: number }) {
             <div className="relative sm:col-span-2 md:col-span-1">
               <Search size={17} aria-hidden className="absolute left-3 top-3.5 text-muted-foreground" />
               <Input
+                ref={search}
                 type="search"
                 aria-label="Search repositories"
                 placeholder="Search repositories…"
@@ -158,25 +160,28 @@ export function RepositoriesShowcase({ limit }: { limit?: number }) {
               </SelectContent>
             </Select>
           </div>
-          <p role="status" className="folio-label my-5">
-            {matches.length} of {repositories.length} repositories
-          </p>
+          <div className="my-4 flex min-h-10 items-center justify-between gap-3">
+            <p role="status" className="folio-label">
+              {matches.length} of {repositories.length} repositories
+            </p>
+            {(query || language !== 'all') && (
+              <button
+                type="button"
+                className="folio-link shrink-0 cursor-pointer py-2 text-sm"
+                onClick={() => {
+                  setLanguage('all');
+                  setQuery('');
+                  search.current?.focus();
+                }}
+              >
+                Clear filters
+              </button>
+            )}
+          </div>
         </>
       )}
       {matches.length === 0 ? (
-        <p className="border-t py-6">
-          No matches.{' '}
-          <button
-            className="folio-link"
-            type="button"
-            onClick={() => {
-              setLanguage('all');
-              setQuery('');
-            }}
-          >
-            Clear filters
-          </button>
-        </p>
+        <p className="border-t py-6">No matches. Try a different name or language.</p>
       ) : (
         <ul className="border-t">
           {matches.slice(0, limit).map((repo) => (

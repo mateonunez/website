@@ -12,8 +12,8 @@ export function MDXLayout({ children, className }: MDXLayoutProps) {
       className={cn(
         'prose dark:prose-invert w-full max-w-none',
         // Responsive typography
-        'font-serif text-lg sm:text-xl [overflow-wrap:anywhere] prose-p:leading-[1.7] prose-li:leading-[1.7]',
-        'prose-headings:font-hanken prose-headings:font-bold',
+        'text-lg sm:text-xl [overflow-wrap:anywhere] prose-p:leading-[1.7] prose-li:leading-[1.7]',
+        'prose-headings:font-display prose-headings:font-bold',
         'prose-h1:text-3xl sm:prose-h1:text-4xl prose-h1:mb-4',
         'prose-h2:text-2xl sm:prose-h2:text-3xl',
         'prose-h3:text-xl sm:prose-h3:text-2xl',
@@ -41,7 +41,7 @@ export function MDXLayout({ children, className }: MDXLayoutProps) {
         'prose-li:my-2',
         // Blockquotes
         'prose-blockquote:border-l-4 prose-blockquote:border-primary',
-        'prose-blockquote:pl-4 prose-blockquote:italic prose-blockquote:text-muted-foreground',
+        'prose-blockquote:pl-4 prose-blockquote:not-italic prose-blockquote:text-muted-foreground',
         // Images
         'prose-figcaption:font-sans prose-figcaption:text-sm',
         'prose-img:w-full prose-img:max-w-full',

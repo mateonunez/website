@@ -40,8 +40,8 @@
 .story h1,
 .review h2 {
   font:
-    normal clamp(2.15rem, 6vw, 4rem) / 1.04 Georgia,
-    serif;
+    700 clamp(2.15rem, 6vw, 4rem) / 1.07 var(--font-space),
+    sans-serif;
   letter-spacing: -0.043em;
   text-wrap: balance;
 }

@@ -60,7 +60,7 @@ export function ArticlePreview({
           </div>
           <h2
             lang={inLanguage}
-            className="my-2 text-pretty font-hanken text-2xl font-bold leading-tight tracking-tight group-hover:underline underline-offset-4 lg:text-3xl"
+            className="my-2 text-pretty font-display text-2xl font-bold leading-tight tracking-tight group-hover:underline underline-offset-4 lg:text-3xl"
           >
             {title}
           </h2>

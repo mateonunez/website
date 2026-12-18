@@ -27,7 +27,7 @@ export default async function HomePage() {
               <p className={styles.greeting}>Hello stranger!</p>
               <h1>
                 {personal.name}
-                <span>.</span>
+                <span aria-hidden="true">.</span>
               </h1>
               <p className={styles.pitch}>{personal.bio.short}</p>
               <p className="mb-3">Three tests passed. Would you ship it?</p>
@@ -57,7 +57,7 @@ export default async function HomePage() {
               {personal.projects.slice(0, 3).map(({ name, slug, art, text }) => (
                 <a className="group" href={`${github}/${slug}${slug === 'skills' ? '#try-one' : ''}`} key={slug}>
                   <ProjectPrint art={art} />
-                  <h3 className="mt-4 mb-2 flex items-center justify-between font-hanken font-bold text-2xl tracking-tight group-hover:underline underline-offset-4">
+                  <h3 className="mt-4 mb-2 flex items-center justify-between font-display font-bold text-2xl tracking-tight group-hover:underline underline-offset-4">
                     {name}
                     <ArrowUpRight size={18} aria-hidden />
                   </h3>
@@ -78,7 +78,7 @@ export default async function HomePage() {
             </div>
             <div className="divide-y">
               {articles.map(({ frontmatter: article }) => (
-                <Link key={article.slug} href={`/blog/${article.slug}`} className={styles.article}>
+                <Link key={article.slug} prefetch={false} href={`/blog/${article.slug}`} className={styles.article}>
                   <time className="folio-label" dateTime={article.date}>
                     {dateFormat.format(new Date(article.date))}
                   </time>
@@ -102,7 +102,7 @@ export default async function HomePage() {
                   sizes="(max-width:640px) 90vw, 540px"
                   className="folio-ink aspect-[2.4] object-cover rounded-md"
                 />
-                <h2 className="mt-5 mb-2 font-hanken text-3xl font-bold tracking-tight group-hover:underline underline-offset-4">
+                <h2 className="mt-5 mb-2 font-display text-3xl font-bold tracking-tight group-hover:underline underline-offset-4">
                   {title}
                 </h2>
                 <p className="text-muted-foreground">{description}</p>

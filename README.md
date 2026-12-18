@@ -19,7 +19,7 @@ Install dependencies:
 pnpm install
 ```
 
-Open [http://localhost:3000/](http://localhost:3000/). Pages will live-refresh when source files are changed.
+Run `pnpm dev` and open [http://localhost:3000/](http://localhost:3000/). Pages will live-refresh when source files are changed.
 
 > Note: remember to set your environment variables in a `.env.local` file.
 
@@ -32,6 +32,12 @@ Sync runs automatically on `pnpm install`. To sync manually:
 ```
 pnpm sync:skills
 ```
+
+## Typography and icons
+
+Geist handles interface text and Space Grotesk handles headings. Source Serif 4 loads with MDX articles. The local Latin variable fonts and their SIL Open Font Licenses are in [app/fonts](app/fonts).
+
+Edit [public/mark.svg](public/mark.svg) and run `pnpm generate:icons` to refresh the favicon, app icons and social monogram. The build regenerates the manifest from the personal site settings.
 
 ## License
 

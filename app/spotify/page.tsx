@@ -41,7 +41,9 @@ export default function SpotifyPage() {
       <SpotifyPlayer />
       <PlaylistsCarousel />
       <section className="folio-section">
-        <h2 className="folio-title">On repeat this month</h2>
+        <h2 id="on-repeat" tabIndex={-1} className="folio-title">
+          On repeat this month
+        </h2>
         <div className="mt-6 grid gap-8 md:grid-cols-2 md:gap-14">
           <TopTracks />
           <TopArtists />

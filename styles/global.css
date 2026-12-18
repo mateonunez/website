@@ -1,12 +1,5 @@
 @import "tailwindcss";
 
-/* import local fonts */
-@font-face {
-  font-family: "Incompleeta";
-  src: url("/fonts/IncompleetaRegular.woff2") format("woff2");
-  font-display: swap;
-}
-
 @plugin "@tailwindcss/typography";
 @plugin "tailwindcss-animate";
 
@@ -88,13 +81,6 @@
   --sidebar-accent-foreground: var(--accent-foreground);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
-
-  /* Font variables */
-  --font-sans: "Inter", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
-  --font-hanken: "Hanken Grotesk";
-  --font-prompt: "Prompt";
-  --font-incompleeta: "Incompleeta";
 }
 
 .dark {
@@ -130,6 +116,9 @@
 }
 
 @theme inline {
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-display: var(--font-space), system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -172,7 +161,6 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: var(--font-inter), sans-serif;
   }
   body.overflow-hidden {
     overflow: hidden;
@@ -251,11 +239,6 @@
     height: auto;
     border-radius: 0.375rem; /* Using 0.375rem which is equivalent to rounded-md in Tailwind */
   }
-  a:focus-visible,
-  button:focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 2px;
-  }
   .header {
     position: sticky;
     top: 0;
@@ -270,24 +253,6 @@
     background-color: var(--muted);
     animation: pulse 1.5s infinite;
   }
-  .font-hanken {
-    font-family: var(--font-hanken);
-    font-weight: 500;
-    font-style: normal;
-  }
-
-  .font-prompt {
-    font-family: var(--font-prompt);
-    font-weight: 400;
-    font-style: normal;
-  }
-
-  .font-incompleeta {
-    font-family: var(--font-incompleeta);
-    font-weight: 400;
-    font-style: normal;
-  }
-
   @keyframes pulse {
     0% {
       opacity: 0.5;
@@ -429,6 +394,16 @@
   }
 }
 
+:is(a, button, summary, input[type="search"], [role="combobox"]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+[role="dialog"]:has([name="terminal-command"]) {
+  --ring: var(--amber-500);
+}
+[data-slot="carousel-item"] a:focus-visible {
+  outline-offset: -3px;
+}
 .folio {
   width: min(90%, 1160px);
   margin-inline: auto;
@@ -473,14 +448,14 @@ nav a[aria-current="page"] {
 }
 .folio-title,
 .folio-cover h1 {
-  font-family: var(--font-hanken), sans-serif;
-  font-weight: 750;
+  font-family: var(--font-space), sans-serif;
+  font-weight: 700;
   letter-spacing: -0.05em;
   line-height: 1.04;
   text-wrap: balance;
 }
 .folio-cover h1 {
-  font-size: clamp(3.2rem, 6.1vw, 5.25rem);
+  font-size: clamp(2.75rem, 5.5vw, 4.7rem);
 }
 .folio-title {
   font-size: clamp(1.75rem, 3vw, 2.4rem);
@@ -564,7 +539,7 @@ nav a[aria-current="page"] {
     padding-block: 2rem;
   }
   .folio-cover h1 {
-    font-size: clamp(2.75rem, 11vw, 4.5rem);
+    font-size: clamp(2.4rem, 11vw, 4.5rem);
   }
   .masthead > div {
     height: 3.85rem;

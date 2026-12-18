@@ -1,5 +1,5 @@
 import type { KeyboardEvent } from 'react';
-import { useCallback } from 'react';
+import { useCallback, useRef } from 'react';
 import type { TerminalState, TerminalStateActions } from './use-terminal-state';
 
 interface TerminalInputOptions {
@@ -10,10 +10,13 @@ interface TerminalInputOptions {
 }
 
 export function useTerminalInput({ state, actions, executeCommand, getMatchingCommands }: TerminalInputOptions) {
+  const suggested = useRef('');
   const handleUserInput = useCallback(
     (e: KeyboardEvent<HTMLInputElement>) => {
       const { userInput, commandHistory, historyIndex } = state;
 
+      if (e.nativeEvent.isComposing) return;
+      if (e.key !== 'Tab') suggested.current = '';
       switch (e.key) {
         case 'Enter':
           if (userInput.trim()) {
@@ -43,13 +46,14 @@ export function useTerminalInput({ state, actions, executeCommand, getMatchingCo
           break;
 
         case 'Tab': {
-          if (e.shiftKey || !userInput.trim()) break;
+          if (e.shiftKey || !userInput.trim() || suggested.current === userInput) break;
           const matchingCommands = getMatchingCommands(userInput);
           if (!matchingCommands.length || matchingCommands.includes(userInput)) break;
           e.preventDefault();
           if (matchingCommands.length === 1) {
             actions.setUserInput(matchingCommands[0]);
-          } else if (matchingCommands.length > 1) {
+          } else {
+            suggested.current = userInput;
             actions.addCompletedLines([
               { text: `Possible completions: ${matchingCommands.join(', ')}`, showPrompt: false },
             ]);

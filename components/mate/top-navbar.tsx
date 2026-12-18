@@ -22,6 +22,7 @@ export function TopNavbar() {
   const [open, setOpen] = useState(false);
   useEffect(() => {
     function toggle(event: KeyboardEvent) {
+      if (!open && window.matchMedia('(min-width: 48rem)').matches) return;
       if (event.target instanceof HTMLElement && event.target.closest('input,textarea,[contenteditable=true]')) return;
       if (!open && document.querySelector('[role=dialog]')) return;
       if ((event.ctrlKey || event.metaKey) && event.key === 'b' && !event.repeat && !event.defaultPrevented) {
@@ -53,7 +54,11 @@ export function TopNavbar() {
         <TerminalWrapper />
         <ModeToggle />
         <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger className="grid size-11 place-items-center cursor-pointer md:hidden" aria-label="Menu">
+          <SheetTrigger
+            className="grid size-11 place-items-center cursor-pointer md:hidden"
+            aria-label="Menu"
+            aria-keyshortcuts="Control+B Meta+B"
+          >
             <Menu size={21} />
           </SheetTrigger>
           <SheetContent aria-describedby={undefined} className="px-6 py-10 overflow-y-auto">

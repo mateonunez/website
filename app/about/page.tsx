@@ -81,7 +81,7 @@ export default function AboutPage() {
         <ul className="divide-y">
           {personal.bookshelf.map(({ label, author }) => (
             <li key={label} className="flex py-5 flex-wrap items-baseline justify-between gap-2 first:pt-0">
-              <span className="font-serif text-2xl italic">{label}</span>
+              <span className="font-display text-2xl font-medium tracking-tight">{label}</span>
               <span className="text-muted-foreground">{author}</span>
             </li>
           ))}

@@ -70,7 +70,7 @@ export const Line = memo(({ text = '', noPrompt = false, prompt = 'MN >' }: Line
       {text && (
         <button
           type="button"
-          aria-label="Copy line"
+          aria-label={copied ? 'Copied' : `Copy line — ${text}`}
           title={copied ? 'Copied' : 'Copy'}
           className="absolute right-0 top-1/2 -translate-y-1/2 grid place-items-center size-7 opacity-0 [@media(hover:none)]:opacity-100 focus-visible:opacity-100 group-hover:opacity-100 transition-opacity text-neutral-400 hover:text-[var(--amber-500)]"
           onClick={handleCopy}

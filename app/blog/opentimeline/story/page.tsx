@@ -1,11 +1,8 @@
 import { ArrowUpRight, Check, ChevronDown } from 'lucide-react';
 import type { Metadata } from 'next';
-import localFont from 'next/font/local';
 import Link from 'next/link';
 import { getPageMetadata } from '@/lib/seo/share-metadata';
 import styles from './story.module.css';
-
-const geist = localFont({ src: './geist-latin.woff2', display: 'swap', weight: '100 900' });
 
 const article = '/blog/opentimeline';
 const title = 'Would you ship it?';
@@ -36,7 +33,7 @@ const decisions = [
 
 export default function ExampleStory() {
   return (
-    <div className={`${styles.demo} ${geist.className}`}>
+    <div className={styles.demo}>
       <header className={styles.brandHeader}>
         <a href="https://github.com/mateonunez/opentimeline">
           <strong>OpenTimeline</strong> by Mateo Nunez

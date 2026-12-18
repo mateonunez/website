@@ -14,16 +14,25 @@
   padding-block: 3rem;
 }
 .greeting {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
   font:
-    italic 1.35rem / 1.25 Georgia,
-    serif;
+    500 1.06rem / 1.5 var(--font-geist),
+    sans-serif;
+}
+.greeting::before {
+  content: "";
+  width: 1.75rem;
+  height: 3px;
+  background: var(--amber-500);
 }
 .cover h1 {
-  font-family: var(--font-hanken), sans-serif;
-  font-weight: 780;
-  font-size: clamp(2.9rem, 6.25vw, 5.35rem);
+  font-family: var(--font-space), sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.75rem, 5.95vw, 5.08rem);
   line-height: 1.02;
-  letter-spacing: -0.066em;
+  letter-spacing: -0.056em;
   margin: 0.7rem 0 1.2rem;
 }
 .cover h1 span {
@@ -94,7 +103,7 @@ html[class~="dark"] .art {
     padding: 2rem 0 1rem;
   }
   .cover h1 {
-    font-size: clamp(2.75rem, 12.5vw, 4.5rem);
+    font-size: clamp(2.15rem, 13vw, 4.5rem);
   }
   .art {
     position: static;

@@ -11,6 +11,7 @@
     "start": "next start",
     "lint": "biome lint && biome format && biome check",
     "lint:fix": "biome lint --write --unsafe && biome format --write && biome check --write",
+    "generate:icons": "tsx scripts/generate-icons.ts",
     "generate:webmanifest": "tsx scripts/generate-webmanifest.ts",
     "sync:skills": "tsx scripts/sync-skills.ts",
     "prebuild": "npm run generate:webmanifest",

@@ -16,13 +16,22 @@ export function PlaylistsCarousel() {
 
   return (
     <section className="folio-section">
-      <Carousel aria-label="Spotify playlists" opts={{ align: 'start' }}>
+      <Carousel
+        aria-label="Spotify playlists"
+        opts={{ align: 'start', breakpoints: { '(prefers-reduced-motion: reduce)': { duration: 0 } } }}
+      >
         <div className="mb-6 flex items-center justify-between gap-2">
           <h2 className="folio-title">
             Playlists {playlists.length > 0 && <sup className="folio-label">{playlists.length}</sup>}
           </h2>
           {playlists.length > 1 && (
             <div className="flex shrink-0 gap-2">
+              <a
+                href="#on-repeat"
+                className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:right-0 focus:bg-background focus:p-3"
+              >
+                Skip playlists
+              </a>
               <CarouselPrevious className="static size-10 translate-y-0" />
               <CarouselNext className="static size-10 translate-y-0" />
             </div>
@@ -34,13 +43,17 @@ export function PlaylistsCarousel() {
           </p>
         )}
         <CarouselContent>
-          {playlists.map((playlist) => (
-            <CarouselItem key={playlist.id} className="basis-2/3 sm:basis-1/3 lg:basis-1/5">
+          {playlists.map((playlist, index) => (
+            <CarouselItem
+              key={playlist.id}
+              aria-label={`${index + 1} of ${playlists.length}`}
+              className="basis-2/3 sm:basis-1/3 lg:basis-1/5"
+            >
               <a
                 href={playlist.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block"
+                className="group block rounded-md"
                 onClick={() => {
                   trackContent.playlistViewed(playlist.name);
                   trackExternalLink.clicked(playlist.url, 'spotify', `playlist_${playlist.name}`);

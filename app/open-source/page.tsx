@@ -52,7 +52,7 @@ export default function OpenSourcePage() {
             <article key={slug} className="flex flex-col gap-3">
               <a className="group" href={`${github}/${slug}`}>
                 <ProjectPrint art={art} />
-                <h3 className="mt-4 flex items-center justify-between font-hanken text-2xl font-bold tracking-tight group-hover:underline underline-offset-4">
+                <h3 className="mt-4 flex items-center justify-between font-display text-2xl font-bold tracking-tight group-hover:underline underline-offset-4">
                   {name}
                   <ArrowUpRight aria-hidden size={19} />
                 </h3>

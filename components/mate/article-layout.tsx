@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import localFont from 'next/font/local';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArticleComments } from '@/components/mate/article-comments';
@@ -9,6 +10,12 @@ import type { ArticleSeries } from '@/lib/config/article-series';
 import { dateForHumans } from '@/lib/helpers/date';
 import type { Article, ArticleFrontmatter } from '@/types/article';
 import type { ShareableArticle } from '@/types/sharing';
+
+const reading = localFont({
+  src: '../../app/fonts/source-serif-4-latin.woff2',
+  weight: '200 900',
+  adjustFontFallback: 'Times New Roman',
+});
 
 interface ArticleLayoutProps {
   article: ArticleFrontmatter;
@@ -43,7 +50,7 @@ export function ArticleLayout({ article, relatedArticles, series, children }: Ar
         <header className="mt-6 mb-8 border-b pb-6">
           <h1
             lang={inLanguage}
-            className="font-hanken text-balance text-[clamp(2.15rem,5vw,3.8rem)] leading-[1.05] font-bold tracking-[-.045em] [overflow-wrap:anywhere]"
+            className="font-display text-balance text-[clamp(2rem,4.6vw,3.37rem)] leading-[1.09] font-bold tracking-[-.045em] [overflow-wrap:anywhere]"
           >
             {title}
           </h1>
@@ -65,7 +72,9 @@ export function ArticleLayout({ article, relatedArticles, series, children }: Ar
             articles={series.seriesData.articles}
           />
         )}
-        <div lang={inLanguage}>{children}</div>
+        <div lang={inLanguage} className={reading.className}>
+          {children}
+        </div>
         {tags.length > 0 && <p className="folio-label mt-10">{tags.join(' · ')}</p>}
       </article>
       {relatedArticles.length > 0 && (
