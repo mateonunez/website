@@ -66,7 +66,7 @@ export function Terminal() {
 
   useEffect(() => {
     const log = terminalRef.current;
-    if (!log) return;
+    if (!log || !completedLines.length) return;
     const lastCommand = log.children[completedLines.findLastIndex((line) => line.showPrompt)];
     log.scrollTop = lastCommand instanceof HTMLElement ? lastCommand.offsetTop - 12 : log.scrollHeight;
   }, [completedLines]);

@@ -27,12 +27,12 @@ export function GitHubCommunity() {
 
   const { sponsors, followers, url } = profile;
   const triggerClass =
-    'min-h-10 rounded-none border-b-2 border-transparent px-0 data-[state=active]:shadow-none data-[state=active]:border-primary';
+    'min-h-10 whitespace-normal rounded-none border-b-2 border-transparent px-0 data-[state=active]:shadow-none data-[state=active]:border-primary';
   return (
     <Tabs defaultValue={sponsors.length ? 'sponsors' : 'followers'}>
       <TabsList
         aria-label="GitHub community"
-        className="w-full justify-start gap-5 rounded-none border-b bg-transparent p-0 h-auto"
+        className="w-full flex-wrap justify-start gap-x-5 gap-y-1 rounded-none border-b bg-transparent p-0 h-auto"
       >
         <TabsTrigger value="sponsors" className={triggerClass}>
           Sponsors ({sponsors.length})

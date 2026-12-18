@@ -45,7 +45,7 @@ export function Keyboard() {
 
   return (
     <div className="min-w-0">
-      <div className="mb-3 flex items-center gap-5">
+      <div className="mb-3 flex flex-wrap items-center gap-x-5 gap-y-2">
         {(['Colemak', 'QWERTY'] as const).map((name) => (
           <button
             key={name}

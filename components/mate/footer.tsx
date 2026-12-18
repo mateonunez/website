@@ -7,7 +7,7 @@ export function Footer() {
     <footer className="border-t">
       <div className="folio">
         <div className="flex flex-wrap gap-6 justify-between items-end py-10">
-          <div>
+          <div className="min-w-0">
             <p className="mb-2">Got a test that changed your mind?</p>
             <a href={`mailto:${personal.email}`} className="folio-title hover:underline underline-offset-4">
               {personal.email}

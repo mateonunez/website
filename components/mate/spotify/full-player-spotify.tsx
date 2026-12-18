@@ -18,14 +18,14 @@ interface FullPlayerProps {
 export function FullPlayer({ currentlyPlaying, progress, simulatedTime }: FullPlayerProps) {
   const { title, artist, album, thumbnail, url, duration } = currentlyPlaying;
   return (
-    <section className="flex flex-wrap items-center gap-4 border-t py-6 md:gap-6">
-      <Avatar className="size-16 rounded-none sm:size-24">
+    <section className="@container flex flex-wrap items-center gap-[min(4vw,1rem)] border-t py-6 md:gap-6">
+      <Avatar className="size-[min(18vw,4rem)] rounded-none @xl:size-24">
         <AvatarImage src={thumbnail} alt={album ?? ''} className="object-cover" />
         <AvatarFallback className="rounded-none">
           <Music />
         </AvatarFallback>
       </Avatar>
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
         <h2 className="folio-label flex items-center gap-2">
           <span className="size-2 rounded-full bg-primary" />
           Now playing
@@ -34,7 +34,7 @@ export function FullPlayer({ currentlyPlaying, progress, simulatedTime }: FullPl
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-1 block truncate text-lg font-semibold tracking-tight hover:underline sm:text-2xl"
+          className="mt-1 block text-lg font-semibold tracking-tight hover:underline @xl:text-2xl"
           title={title}
           onClick={() => {
             if (title && url) {
@@ -45,13 +45,13 @@ export function FullPlayer({ currentlyPlaying, progress, simulatedTime }: FullPl
         >
           {title}
         </a>
-        <p className="truncate text-sm text-muted-foreground" title={album}>
+        <p className="text-sm text-muted-foreground" title={album}>
           {artist}
           {album && ` · ${album}`}
         </p>
       </div>
       {duration > 0 && (
-        <div className="order-last w-full sm:order-none sm:w-1/3">
+        <div className="order-last w-full @xl:order-none @xl:w-1/3">
           <Progress value={progress} aria-label="Track progress" className="h-1" />
           <div className="mt-2 flex justify-between font-mono text-sm text-muted-foreground">
             <span>{formatDuration(simulatedTime)}</span>

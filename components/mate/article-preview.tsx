@@ -41,11 +41,11 @@ export function ArticlePreview({
   const headingId = `title-${slug}`;
 
   return (
-    <article data-language={language} className="flex items-start gap-2 border-t py-6 sm:gap-6 sm:py-8">
+    <article data-language={language} className="@container flex items-start gap-2 border-t py-6 sm:gap-6 sm:py-8">
       <Link
         href={`/blog/${slug}`}
         aria-labelledby={headingId}
-        className="group grid min-w-0 flex-1 items-center gap-2 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-7 lg:grid-cols-[14rem_minmax(0,1fr)]"
+        className="group grid min-w-0 flex-1 items-center gap-2 @xl:grid-cols-[9rem_minmax(0,1fr)] @xl:gap-7 @4xl:grid-cols-[14rem_minmax(0,1fr)]"
       >
         <Image
           src={image}
@@ -53,7 +53,7 @@ export function ArticlePreview({
           width={400}
           height={225}
           sizes="(max-width: 639px) 1px, (max-width: 1023px) 144px, 224px"
-          className="hidden aspect-video w-full rounded-md object-cover sm:block"
+          className="hidden aspect-video w-full rounded-md object-cover @xl:block"
         />
         <div>
           <div className="folio-label flex flex-wrap items-center gap-x-3 gap-y-1">

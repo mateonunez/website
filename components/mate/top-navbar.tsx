@@ -68,7 +68,10 @@ export function TopNavbar() {
           >
             <Menu size={21} />
           </SheetTrigger>
-          <SheetContent aria-describedby={undefined} className="px-6 py-10 overflow-y-auto">
+          <SheetContent
+            aria-describedby={undefined}
+            className="min-w-[min(100%,16rem)] px-6 py-10 overflow-y-auto [overflow-wrap:anywhere]"
+          >
             <SheetTitle className="folio-label">{personal.name}</SheetTitle>
             <nav aria-label="Sections" className="grid gap-1">
               {[

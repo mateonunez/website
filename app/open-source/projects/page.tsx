@@ -30,7 +30,7 @@ export default function ProjectsPage() {
             <ArrowLeft size={16} aria-hidden />
             Open source
           </Link>
-          <h1 className="my-4 font-display text-[clamp(2.35rem,11vw,3rem)] font-bold tracking-tighter md:text-7xl">
+          <h1 className="my-4 font-display text-[clamp(1.75rem,11vw,3rem)] [overflow-wrap:anywhere] font-bold tracking-tighter md:text-7xl">
             Repositories
             <span aria-hidden="true" className="text-[var(--amber-500)]">
               .

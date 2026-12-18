@@ -156,8 +156,10 @@
   * {
     @apply border-border outline-ring/50;
   }
-  html {
-    scroll-padding-top: 5rem;
+  /* Keep content below the sticky header without moving the page when a dialog returns focus to it. */
+  main,
+  :where(main, footer) :where([id], a, button, input, summary, [tabindex]) {
+    scroll-margin-top: 5rem;
   }
   body {
     @apply bg-background text-foreground;
@@ -448,6 +450,7 @@ nav a[aria-current="page"] {
 }
 .folio-title,
 .folio-cover h1 {
+  overflow-wrap: anywhere;
   font-family: var(--font-space), sans-serif;
   font-weight: 700;
   letter-spacing: -0.05em;
@@ -517,6 +520,8 @@ nav a[aria-current="page"] {
   color: var(--primary);
 }
 .folio-button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -534,7 +539,7 @@ nav a[aria-current="page"] {
 }
 @media (max-width: 760px) {
   .folio-cover {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.75rem;
     padding-block: 2rem;
   }

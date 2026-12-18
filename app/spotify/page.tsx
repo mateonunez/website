@@ -44,7 +44,7 @@ export default function SpotifyPage() {
         <h2 id="on-repeat" tabIndex={-1} className="folio-title">
           On repeat this month
         </h2>
-        <div className="mt-6 grid gap-8 md:grid-cols-2 md:gap-14">
+        <div className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-14">
           <TopTracks />
           <TopArtists />
         </div>

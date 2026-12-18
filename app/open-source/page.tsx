@@ -52,7 +52,7 @@ export default function OpenSourcePage() {
             <article key={slug} className="flex flex-col gap-3">
               <a className="group" href={`${github}/${slug}`}>
                 <ProjectPrint art={art} />
-                <h3 className="mt-4 flex items-center justify-between font-display text-2xl font-bold tracking-tight group-hover:underline underline-offset-4">
+                <h3 className="mt-4 flex items-center justify-between [overflow-wrap:anywhere] font-display text-2xl font-bold tracking-tight group-hover:underline underline-offset-4">
                   {name}
                   <ArrowUpRight aria-hidden size={19} />
                 </h3>
@@ -74,7 +74,7 @@ export default function OpenSourcePage() {
         </div>
         <RepositoriesShowcase limit={4} />
       </section>
-      <div className="folio-section grid gap-12 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+      <div className="folio-section grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
         <section>
           <h2 className="folio-title mb-5">GitHub activity</h2>
           <LastActivityWrapper />

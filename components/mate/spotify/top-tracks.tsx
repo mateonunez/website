@@ -16,10 +16,10 @@ export function TrackList({ tracks }: { tracks: TopTrack[] | NormalizedRecentlyP
             href={track.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center gap-3 py-3 md:gap-4"
+            className="group flex items-center gap-[min(3vw,0.75rem)] py-3 md:gap-4"
           >
             {!('playedAt' in track) && <span className="folio-label">{String(i + 1).padStart(2, '0')}</span>}
-            <Avatar className="size-13 rounded-none">
+            <Avatar className="size-[min(16vw,3.25rem)] rounded-none">
               <AvatarImage src={track.thumbnail} alt={track.album} className="object-cover" />
               <AvatarFallback className="rounded-none">
                 <Music />
@@ -27,10 +27,13 @@ export function TrackList({ tracks }: { tracks: TopTrack[] | NormalizedRecentlyP
             </Avatar>
             <span className="min-w-0 flex-1 sm:flex sm:items-center sm:gap-4">
               <span className="block min-w-0 flex-1">
-                <span className="block truncate font-semibold group-hover:underline" title={track.title}>
+                <span
+                  className="block [overflow-wrap:anywhere] font-semibold group-hover:underline"
+                  title={track.title}
+                >
                   {track.title}
                 </span>
-                <span className="block truncate text-sm text-muted-foreground" title={track.artist}>
+                <span className="block [overflow-wrap:anywhere] text-sm text-muted-foreground" title={track.artist}>
                   {track.artist}
                 </span>
               </span>
@@ -40,7 +43,7 @@ export function TrackList({ tracks }: { tracks: TopTrack[] | NormalizedRecentlyP
                 </time>
               )}
             </span>
-            <span className="folio-label tabular-nums sm:ml-4">{formatDuration(track.duration)}</span>
+            <span className="folio-label shrink-0 tabular-nums sm:ml-4">{formatDuration(track.duration)}</span>
           </a>
         </li>
       ))}

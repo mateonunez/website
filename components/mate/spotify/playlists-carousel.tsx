@@ -20,7 +20,7 @@ export function PlaylistsCarousel() {
         aria-label="Spotify playlists"
         opts={{ align: 'start', breakpoints: { '(prefers-reduced-motion: reduce)': { duration: 0 } } }}
       >
-        <div className="mb-6 flex items-center justify-between gap-2">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
           <h2 className="folio-title">
             Playlists {playlists.length > 0 && <sup className="folio-label">{playlists.length}</sup>}
           </h2>
