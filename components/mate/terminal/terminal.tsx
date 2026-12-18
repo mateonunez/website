@@ -1,107 +1,107 @@
 'use client';
 
-import { useCallback, useEffect, useRef } from 'react';
-import { useGithub } from '@/hooks/use-github';
-import { useSpotify } from '@/hooks/use-spotify';
-import { useSpotifyTop } from '@/hooks/use-spotify-top';
-import { trackTerminal } from '@/lib/analytics';
-import type { DataSources } from './command-context';
-import { DEFAULT_PROMPT } from './constants';
-import { useCommandExecutor } from './hooks/use-command-executor';
+import * as Dialog from '@radix-ui/react-dialog';
+import { Eraser, List, SquareTerminal, X } from 'lucide-react';
+import Image from 'next/image';
+import { useEffect, useRef } from 'react';
 import { useTerminalInput } from './hooks/use-terminal-input';
-import { useTerminalState } from './hooks/use-terminal-state';
-import { Line } from './line';
+import { commands, useTerminalState } from './hooks/use-terminal-state';
+import { CommandRow, Line } from './line';
 import { TerminalInput } from './terminal-input';
+
+const shortcuts = ['whoami', 'projects', 'music', 'site', 'links'];
+const control =
+  'inline-flex min-w-11 h-11 items-center justify-center gap-2 rounded-lg text-sm text-stone-300 hover:bg-white/10 hover:text-white';
+
 export function Terminal() {
-  const { data: spotifyData } = useSpotify();
-  const { data: githubData } = useGithub();
-  const { data: spotifyTopData } = useSpotifyTop();
-
-  const sessionStartTime = useRef<number>(Date.now());
-  const commandCount = useRef<number>(0);
-
-  const [state, actions] = useTerminalState();
-  const { completedLines, userInput } = state;
+  const state = useTerminalState();
+  const { entries, userInput, matches, execute, edit } = state;
   const terminalRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const handleUserInput = useTerminalInput(state);
 
-  const dataSources: DataSources = {
-    spotify: {
-      data: {
-        currentlyPlaying: spotifyData.currentlyPlaying ?? null,
-        recentlyPlayed: spotifyData.recentlyPlayed,
-        topTracks: spotifyTopData?.tracks ?? [],
-        topArtists: spotifyTopData?.artists ?? [],
-      },
-    },
-    github: { data: githubData },
-  };
+  function focusPrompt() {
+    if (!window.matchMedia('(pointer: coarse)').matches) inputRef.current?.focus({ preventScroll: true });
+  }
 
-  const { executeCommand: baseExecuteCommand, getMatchingCommands } = useCommandExecutor({
-    dataSources,
-    tools: { clearLines: actions.clearCompletedLines },
-    actions: { addCompletedLines: actions.addCompletedLines, addToHistory: actions.addToHistory },
-  });
-
-  const executeCommand = useCallback(
-    async (input: string) => {
-      commandCount.current += 1;
-      try {
-        await baseExecuteCommand(input);
-      } catch (error) {
-        const message = error instanceof Error ? error.message : 'An unexpected error occurred';
-        actions.addCompletedLines([{ text: `Error: ${message}`, showPrompt: false }]);
-      }
-    },
-    [baseExecuteCommand, actions],
-  );
-
-  const handleUserInput = useTerminalInput({ state, actions, executeCommand, getMatchingCommands });
+  function run(input: string) {
+    const command = input.trim();
+    if (!command) return;
+    focusPrompt();
+    void execute(command);
+  }
 
   useEffect(() => {
-    inputRef.current?.focus({ preventScroll: true });
-    trackTerminal.sessionStarted();
-    return () => trackTerminal.sessionEnded(commandCount.current, Date.now() - sessionStartTime.current);
+    focusPrompt();
   }, []);
 
+  const latestId = entries.at(-1)?.id;
   useEffect(() => {
     const log = terminalRef.current;
-    if (!log || !completedLines.length) return;
-    const lastCommand = log.children[completedLines.findLastIndex((line) => line.showPrompt)];
-    log.scrollTop = lastCommand instanceof HTMLElement ? lastCommand.offsetTop - 12 : log.scrollHeight;
-  }, [completedLines]);
+    const latest = log?.lastElementChild;
+    if (log && latest instanceof HTMLElement) log.scrollTop = latestId ? latest.offsetTop : 0;
+  }, [latestId]);
 
   return (
     <>
+      <div className="flex items-center px-2 pl-4 sm:pl-6 gap-1 border-b border-white/10 bg-white/[0.025] shrink-0 py-1">
+        <span className="flex items-center gap-2 mr-auto font-medium">
+          <SquareTerminal aria-hidden size={19} className="text-[var(--amber-500)]" />
+          Terminal
+        </span>
+        <button type="button" className={`${control} px-2`} onClick={() => run('help')}>
+          <List aria-hidden size={17} />
+          <span className="max-[345px]:sr-only">Commands</span>
+        </button>
+        {entries.length > 0 && (
+          <button
+            type="button"
+            className={control}
+            aria-label="Clear terminal"
+            title="Clear terminal"
+            onClick={() => run('clear')}
+          >
+            <Eraser size={17} />
+          </button>
+        )}
+        <Dialog.Close className={control} aria-label="Close terminal" title="Close terminal (Esc)">
+          <X size={20} />
+        </Dialog.Close>
+      </div>
       <div
         ref={terminalRef}
         role="log"
         aria-label="Terminal output"
-        className="relative min-h-0 overflow-y-auto overscroll-contain px-5 py-5 leading-7 whitespace-pre-wrap"
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: keyboard users need to scroll previous output without moving the caret.
+        tabIndex={0}
+        className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--amber-500)]"
       >
-        {completedLines.length ? (
-          completedLines.map((line, index) => (
-            <Line key={index} text={line.text} noPrompt={!line.showPrompt} prompt={DEFAULT_PROMPT} />
-          ))
+        {entries.length ? (
+          entries.map((entry) => <Line key={entry.id} entry={entry} run={run} />)
         ) : (
-          <div>
-            <p>Hey, I’m Mateo. I create MIT bugs.</p>
-            <p className="text-stone-400">Type a command or try one of these.</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {['whoami', 'site', 'music', 'help'].map((command) => (
-                <button
-                  type="button"
-                  key={command}
-                  className="cursor-pointer rounded-md border border-white/20 px-3 py-1 text-[var(--amber-500)] hover:bg-white/10"
-                  onClick={() => {
-                    inputRef.current?.focus({ preventScroll: true });
-                    actions.setUserInput('');
-                    void executeCommand(command);
-                  }}
-                >
-                  {command}
-                </button>
+          <div className="py-4 sm:py-6">
+            <div className="flex gap-4 items-center border-b border-white/10 pb-5 mb-3">
+              <Image src="/mark.svg" alt="Neo and Mio" width={52} height={52} unoptimized />
+              <div>
+                <p className="font-display font-bold text-xl tracking-tight">Hey, I’m Mateo.</p>
+                <p className="text-stone-300 font-mono text-sm">I create MIT bugs.</p>
+              </div>
+            </div>
+            <div className="-mx-2">
+              {shortcuts.map((name) => (
+                <CommandRow key={name} name={name} description={commands.get(name)?.description ?? ''} run={run} />
               ))}
+            </div>
+            <div className="mt-4 hidden sm:flex items-center gap-5 text-sm text-stone-400">
+              <span>
+                <kbd className="text-stone-200">Tab</kbd> complete
+              </span>
+              <span>
+                <kbd className="text-stone-200">↑ ↓</kbd> history
+              </span>
+              <span>
+                <kbd className="text-stone-200">Esc</kbd> close
+              </span>
             </div>
           </div>
         )}
@@ -109,9 +109,10 @@ export function Terminal() {
       <TerminalInput
         ref={inputRef}
         value={userInput}
-        onChange={(e) => actions.setUserInput(e.target.value)}
+        matches={matches}
+        onChange={edit}
         onKeyDown={handleUserInput}
-        prompt={DEFAULT_PROMPT}
+        run={run}
       />
     </>
   );

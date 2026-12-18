@@ -1,0 +1,38 @@
+.window {
+  --terminal-height: 100dvh;
+  --terminal-top: 0px;
+  position: fixed;
+  z-index: 51;
+  top: var(--terminal-top);
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: var(--terminal-height);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  overflow: hidden;
+  color-scheme: dark;
+  color: #fbfaf6;
+  background: #171714;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.window :is(button, a):focus-visible {
+  outline: 2px solid var(--amber-500);
+  outline-offset: -2px;
+}
+.window button:not(:disabled) {
+  cursor: pointer;
+}
+@media (min-width: 42rem) and (min-height: 30rem) {
+  .window {
+    top: calc(var(--terminal-top) + var(--terminal-height) / 2);
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(44rem, 94vw);
+    height: min(33rem, var(--terminal-height) - 2rem);
+    border: 1px solid #494941;
+    border-radius: 1rem;
+    box-shadow: 0 24px 96px #0008;
+  }
+}

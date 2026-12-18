@@ -1,14 +1,8 @@
-import type { DataSources, TerminalTools } from '../command-context';
-
-export interface CommandContext {
-  dataSources: DataSources;
-  tools: TerminalTools;
-}
-
 export interface Command {
   name: string;
   description: string;
-  handler: (context: CommandContext) => Promise<string> | string;
+  // A null result clears the session output and cancels pending requests.
+  handler: (signal: AbortSignal) => Promise<CommandOutput> | CommandOutput | null;
   aliases?: string[];
 }
 
@@ -17,10 +11,10 @@ export interface CommandGroup {
   commands: Command[];
 }
 
-export interface CommandOutput {
-  text: string;
-  style?: string;
-}
+export type CommandOutput =
+  | string
+  | { links: { name: string; href: string; description?: string }[] }
+  | { commands: Command[] };
 
 export interface CommandRegistry {
   groups: CommandGroup[];
