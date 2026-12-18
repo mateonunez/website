@@ -27,8 +27,8 @@ export async function GET() {
       <link>${article.frontmatter.permalink}</link>
       <guid isPermaLink="true">${article.frontmatter.permalink}</guid>
       <pubDate>${new Date(article.frontmatter.date).toUTCString()}</pubDate>
-      <author>${article.frontmatter.author.name}</author>
-      ${article.frontmatter.tags.map((tag) => `<category>${tag}</category>`).join('\n      ')}
+      <author>${personal.email} (${article.frontmatter.author.name})</author>
+      ${article.frontmatter.tags.map((tag) => `<category><![CDATA[${tag}]]></category>`).join('\n      ')}
     </item>`,
       )
       .join('')}

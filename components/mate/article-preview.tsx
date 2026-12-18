@@ -8,10 +8,9 @@ import type { ShareableArticle } from '@/types/sharing';
 
 type ArticlePreviewProps = Pick<
   ArticleFrontmatter,
-  'author' | 'date' | 'title' | 'description' | 'image' | 'slug' | 'tags' | 'inLanguage'
+  'author' | 'date' | 'title' | 'description' | 'image' | 'slug' | 'tags' | 'inLanguage' | 'readingTime'
 > & {
-  readingTime?: number;
-  priority?: boolean;
+  featured: boolean;
 };
 
 export function ArticlePreview({
@@ -24,7 +23,7 @@ export function ArticlePreview({
   tags,
   inLanguage = 'en',
   readingTime,
-  priority = false,
+  featured,
 }: ArticlePreviewProps) {
   const share: ShareableArticle = {
     type: 'article',
@@ -38,40 +37,51 @@ export function ArticlePreview({
     readingTime,
   };
 
+  const language = inLanguage.split('-')[0];
+  const headingId = `title-${slug}`;
+
   return (
-    <article className="flex items-start gap-2 py-6 sm:gap-6 sm:py-8">
+    <article data-language={language} className="flex items-start gap-2 border-t py-6 sm:gap-6 sm:py-8">
       <Link
         href={`/blog/${slug}`}
-        className="group grid flex-1 items-center gap-2 sm:grid-cols-[9rem_1fr] sm:gap-7 lg:grid-cols-[13rem_1fr]"
+        aria-labelledby={headingId}
+        className="group grid min-w-0 flex-1 items-center gap-2 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-7 lg:grid-cols-[14rem_minmax(0,1fr)]"
       >
         <Image
           src={image}
           alt=""
           width={400}
           height={225}
-          sizes="(max-width: 639px) 1px, (max-width: 1023px) 144px, 208px"
-          className="hidden aspect-video w-full object-cover sm:block"
+          sizes="(max-width: 639px) 1px, (max-width: 1023px) 144px, 224px"
+          className="hidden aspect-video w-full rounded-md object-cover sm:block"
         />
         <div>
           <div className="folio-label flex flex-wrap items-center gap-x-3 gap-y-1">
-            <time dateTime={date}>{dateForHumans(date)}</time>
-            {readingTime && <span>{readingTime} min read</span>}
-            <span className="text-primary">{inLanguage.split('-')[0].toUpperCase()}</span>
+            <time dateTime={date} lang={inLanguage}>
+              {dateForHumans(date, inLanguage)}
+            </time>
+            <span>{readingTime} min read</span>
+            <span className="text-primary">{language.toUpperCase()}</span>
           </div>
           <h2
+            id={headingId}
             lang={inLanguage}
-            className="my-2 text-pretty font-display text-2xl font-bold leading-tight tracking-tight group-hover:underline underline-offset-4 lg:text-3xl"
+            className="my-2 text-pretty [overflow-wrap:anywhere] font-display text-2xl font-bold leading-tight tracking-tight group-hover:underline decoration-amber-500 decoration-2 underline-offset-4 lg:text-3xl"
           >
             {title}
           </h2>
-          {priority && (
-            <p lang={inLanguage} className="max-w-[65ch] text-muted-foreground leading-relaxed mb-3">
+          {featured && (
+            <p lang={inLanguage} className="max-w-[65ch] text-pretty text-muted-foreground leading-relaxed mb-3">
               {description}
             </p>
           )}
           <p className="text-sm text-muted-foreground">
             {author.name}
-            {tags.length > 0 && <span className="ml-3">{tags.slice(0, 3).join(' · ')}</span>}
+            {tags.length > 0 && (
+              <span lang={inLanguage} className="ml-3 [overflow-wrap:anywhere]">
+                {tags.slice(0, 3).join(' · ')}
+              </span>
+            )}
           </p>
         </div>
       </Link>

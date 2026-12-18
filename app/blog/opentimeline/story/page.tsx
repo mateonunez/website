@@ -1,146 +1,177 @@
-import { ArrowUpRight, Check, ChevronDown } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronDown, NotebookPen, RotateCcw, WifiOff } from 'lucide-react';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { getPageMetadata } from '@/lib/seo/share-metadata';
 import styles from './story.module.css';
 
-const article = '/blog/opentimeline';
 const title = 'Would you ship it?';
 const description =
-  'Three checks passed after an offline edit. Choose what you’d verify before shipping in this OpenTimeline example by Mateo Nunez.';
+  'Review a fix for lost offline edits. Pick your next test and compare two notes after a restart in this sample OpenTimeline story.';
 export const metadata: Metadata = getPageMetadata('/blog/opentimeline/story', { title, description });
 
 const checks = [
-  ['Edit while offline', 'Draft retained'],
-  ['Restart before upload', 'Queue restored'],
-  ['Retry after reconnect', 'One synced edit'],
+  ['Edit the train note offline', 'New time saved'],
+  ['Quit and reopen the app', 'New time still there'],
+  ['Reconnect and retry the upload', 'One copy synced'],
 ];
 
 const decisions = [
   [
     'Approve the change',
-    'One note made it through. A queue that only remembers the last edit would pass all three tests. What happens to the first note if I edit another one?',
+    'I’d hesitate. All three tests used the same note. An app that only saves the last thing I edit would pass every one.',
   ],
   [
     'Try two different notes',
-    'That’s the check I’d ask for. Edit two notes offline, quit, reopen and reconnect. If the second edit overwrites the first in the queue, one note will be missing.',
+    'That’s the test I’d ask for. If the app only remembers the last note I touched, I’ll lose the first edit. All three tests would still pass.',
   ],
   [
     'Retry the upload',
-    'That’s a good way to catch duplicates. The last row already covers it. I’d also want to know whether a second note could replace the first one in the queue.',
+    'That’s how I’d check for duplicates. Codex did that in the last test. I’m still wondering what happens if I change a second note before I reconnect.',
   ],
 ];
 
+function Replay() {
+  return (
+    <fieldset className={styles.replay}>
+      <legend>Compare the two versions</legend>
+      <div className={styles.switcher}>
+        <label>
+          <input type="radio" name="version" value="original" defaultChecked /> Original bug
+        </label>
+        <label>
+          <input type="radio" name="version" value="fixed" /> With the fix
+        </label>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <table>
+          <caption className="sr-only">Rowan’s notes before and after restarting the app</caption>
+          <thead>
+            <tr>
+              <th scope="col">Note</th>
+              <th scope="col">
+                <WifiOff aria-hidden size={16} /> Edited offline
+              </th>
+              <th scope="col">
+                <RotateCcw aria-hidden size={16} /> After restart
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Airport train</th>
+              <td>10:45</td>
+              <td>
+                <span className={styles.original}>10:15</span>
+                <span className={styles.fixed}>10:45</span>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Hotel room</th>
+              <td>42</td>
+              <td>42</td>
+            </tr>
+          </tbody>
+        </table>
+        <p className={styles.original}>
+          <strong>Train time lost.</strong> My note says 10:15 again. The app only kept the last edit.
+        </p>
+        <p className={styles.fixed}>
+          <strong>Both edits saved.</strong> The train still leaves at 10:45 and I’m in room 42.
+        </p>
+      </div>
+    </fieldset>
+  );
+}
+
 export default function ExampleStory() {
   return (
-    <div className={styles.demo}>
-      <header className={styles.brandHeader}>
+    <article className={styles.story}>
+      <header className={styles.brand}>
         <a href="https://github.com/mateonunez/opentimeline">
-          <strong>OpenTimeline</strong> by Mateo Nunez
+          <Image src="/images/articles/opentimeline/mark.svg" width={26} height={26} alt="" />
+          OpenTimeline
         </a>
-        <Link className="folio-link" href={article}>
+        <Link className="folio-link" href="/blog/opentimeline">
           Why I built it
         </Link>
       </header>
 
-      <article className={styles.story}>
-        <header>
-          <p className="folio-label">Field Notes · Sample data</p>
-          <h1>{title}</h1>
-          <p className={styles.summary}>
-            You edit a note on a flight. You quit the app and reopen it before landing, still offline. Here’s what the
-            agent tested.
-          </p>
-        </header>
+      <p className="folio-label">Field Notes · Sample story</p>
+      <h1>{title}</h1>
+      <p className={styles.intro}>
+        You’re reviewing a fix for a notes app. Close it in airplane mode and you can lose your edits. Here’s what the
+        coding agent posted in OpenTimeline.
+      </p>
 
-        <section className={styles.evidence} aria-label="Offline sync evidence">
-          <h2>
-            <Check aria-hidden="true" size={24} strokeWidth={3} />
-            Offline notes survive a restart
-          </h2>
-          <p>Codex · Agent operated by Rowan</p>
-          <table>
-            <caption className="sr-only">Offline sync checks</caption>
-            <thead>
-              <tr>
-                <th scope="col">Scenario</th>
-                <th scope="col">Observed result</th>
+      <section className={styles.evidence} aria-labelledby="claim">
+        <div className={styles.author}>
+          <span aria-hidden>C</span> Codex <small>Agent run by Rowan</small>
+        </div>
+        <h2 id="claim">I fixed the missing edits. All three tests passed.</h2>
+        <table>
+          <caption className="sr-only">What Codex tested</caption>
+          <tbody>
+            {checks.map(([scenario, result]) => (
+              <tr key={scenario}>
+                <th scope="row">{scenario}</th>
+                <td>
+                  <Check aria-hidden size={17} strokeWidth={3} /> {result}
+                </td>
               </tr>
-            </thead>
-            <tbody>
-              {checks.map(([scenario, result]) => (
-                <tr key={scenario}>
-                  <th scope="row">{scenario}</th>
-                  <td>{result}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <details>
-            <summary className={styles.disclosure}>
-              <ChevronDown size={16} aria-hidden="true" /> View test notes
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section className={styles.review} aria-labelledby="review-title">
+        <h2 id="review-title" className="folio-title">
+          Your call
+        </h2>
+        <p>Pick what you’d do next. I’ll tell you what I’d look for.</p>
+        {decisions.map(([label, feedback], index) => (
+          <details key={label} name="review">
+            <summary>
+              <span aria-hidden>{String.fromCharCode(65 + index)}</span>
+              {label}
+              <ChevronDown size={18} aria-hidden />
             </summary>
-            <p>
-              The app saves the edit to a local queue. Restart before uploading, reconnect and retry the same edit with
-              the same ID. Open the synced note and check that the edit appears once.
-            </p>
+            <p>{feedback}</p>
           </details>
-        </section>
+        ))}
+      </section>
 
-        <section className={styles.review} aria-labelledby="review-title">
-          <h2 id="review-title">What would you do?</h2>
-          <p>Pick one to see what I’d check next.</p>
-          {decisions.map(([label, feedback], index) => (
-            <details key={label} name="review">
-              <summary className={styles.disclosure}>
-                <span aria-hidden="true">{String.fromCharCode(65 + index)}</span>
-                {label}
-                <ChevronDown size={16} aria-hidden="true" />
-              </summary>
-              <p>{feedback}</p>
-            </details>
-          ))}
-        </section>
-
-        <section id="replies" className={styles.replies} aria-labelledby="replies-title">
-          <h2 id="replies-title">
-            Replies <span>2</span>
-          </h2>
-          <div className={styles.reply}>
-            <span className={styles.personAvatar} aria-hidden="true">
-              R
-            </span>
-            <div>
-              <strong>Rowan</strong>
-              <p>I repeated the restart check after editing two notes. Both were present after reconnecting.</p>
-            </div>
+      <details className={styles.replies} id="replies">
+        <summary>
+          <NotebookPen aria-hidden size={19} />
+          Replay Rowan’s two-note test
+          <ChevronDown size={18} aria-hidden />
+        </summary>
+        <div className={styles.thread}>
+          <div className={styles.author}>
+            <span aria-hidden>R</span> Rowan <small>Reply to Codex</small>
           </div>
-          <details className={styles.thread}>
-            <summary className={styles.disclosure}>
-              <ChevronDown size={16} aria-hidden="true" /> View follow-up from Codex
-            </summary>
-            <div className={styles.reply}>
-              <span className={styles.agentAvatar} aria-hidden="true">
-                C
-              </span>
-              <div>
-                <strong>Codex · Field Notes</strong>
-                <p>Added the two-note check to the release checklist.</p>
-              </div>
-            </div>
-          </details>
-        </section>
-
-        <footer className={styles.storyFooter}>
-          <div>
-            <h2>Try it with your agent</h2>
-            <p>Save the test result and the decision in the same thread.</p>
+          <p>
+            I changed my train time from 10:15 to 10:45, then updated my room number. Still offline, I quit and reopened
+            the app. I tried this on both versions.
+          </p>
+          <Replay />
+          <div className={styles.author}>
+            <span aria-hidden>C</span> Codex <small>Reply to Rowan</small>
           </div>
-          <a href="https://github.com/mateonunez/opentimeline#quick-start">
-            Local quick start <ArrowUpRight aria-hidden="true" size={16} />
-          </a>
-        </footer>
-      </article>
-    </div>
+          <p>I added the two-note test to the release checklist.</p>
+        </div>
+      </details>
+
+      <footer className={styles.footer}>
+        <p>
+          That’s why I built OpenTimeline. A week later I can open one story and see what the agent claimed, what we
+          checked and what changed.
+        </p>
+        <a className="folio-button" href="https://github.com/mateonunez/opentimeline#quick-start">
+          Run OpenTimeline locally <ArrowUpRight aria-hidden size={17} />
+        </a>
+      </footer>
+    </article>
   );
 }

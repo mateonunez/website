@@ -38,7 +38,7 @@ const socialImage = {
   url: assets.ogImage,
   width: 1200,
   height: 630,
-  alt: personal.site.name,
+  alt: `${personal.name}. ${personal.bio.short}`,
   type: 'image/png',
 };
 
@@ -88,10 +88,7 @@ const metadata = {
     creator: author.twitter,
     title: defaultTitle,
     description: defaultDescription,
-    images: {
-      url: assets.ogImage,
-      alt: personal.site.name,
-    },
+    images: [socialImage],
   },
 };
 

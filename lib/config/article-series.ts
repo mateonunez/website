@@ -14,12 +14,12 @@ export const articleSeries: Record<string, ArticleSeries> = {
     description: 'A comprehensive guide to migrating to and using the Node.js native test runner',
     articles: [
       {
-        title: 'You should use `node:test` - Act One',
+        title: 'You should use node:test - Act One',
         slug: 'you-should-use-node-test-act-one',
         order: 1,
       },
       {
-        title: 'You should use `node:test` - Act Two',
+        title: 'You should use node:test - Act Two',
         slug: 'you-should-use-node-test-act-two',
         order: 2,
       },

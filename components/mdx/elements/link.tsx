@@ -9,21 +9,14 @@ export function Link({ href = '', className, children, ...props }: AnchorHTMLAtt
 
   if (isExternal) {
     return (
-      <a
-        href={href}
-        className={classes}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Visit ${href}`}
-        {...props}
-      >
+      <a href={href} className={classes} target="_blank" rel="noopener noreferrer" {...props}>
         {children}
       </a>
     );
   }
 
   return (
-    <NextLink href={href} className={classes} {...props} aria-label={`Visit ${href}`}>
+    <NextLink href={href} className={classes} {...props}>
       {children}
     </NextLink>
   );

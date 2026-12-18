@@ -87,7 +87,7 @@ export const personal = {
       name: 'Skills',
       slug: 'skills',
       art: 'skills',
-      text: 'The questions I kept asking in code reviews, turned into skills for coding agents.',
+      text: '“Show me what changed. Which revision did you test?” I turned those questions into skills for coding agents.',
     },
     {
       name: 'AIt',

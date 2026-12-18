@@ -5,11 +5,11 @@ import { ArticleLayout } from '@/components/mate/article-layout';
 import { BreadcrumbSchema } from '@/components/seo/breadcrumb-schema';
 import { JsonLdScript } from '@/components/seo/json-ld-script';
 import { getArticle, getArticleSlugs, getRelatedArticles } from '@/lib/articles/parser';
-import config from '@/lib/config';
 import { getArticleSeries, getSeriesOrder } from '@/lib/config/article-series';
 import meta from '@/lib/config/metadata';
 import { getBlogPostingSchema } from '@/lib/seo/json-ld';
-import { getOgImageMeta, toOgLocale } from '@/lib/seo/og-image';
+import { articleImageUrl, toOgLocale } from '@/lib/seo/og-image';
+import { shareImageSize } from '@/lib/seo/share-metadata';
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }): Promise<JSX.Element> {
   const { slug } = await params;
@@ -48,11 +48,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const { frontmatter } = await getArticle({ slug });
-  const baseUrl = new URL(config.baseUrl);
-  const imagePath = frontmatter.image.startsWith('/') ? frontmatter.image : `/${frontmatter.image}`;
-  const imageUrl = new URL(imagePath, baseUrl).toString();
-  const canonicalUrl = new URL(`/blog/${slug}`, baseUrl).toString();
-  const ogImage = (await getOgImageMeta(imagePath)) ?? { width: 1200, height: 630, type: 'image/png' };
+  const imageUrl = articleImageUrl(frontmatter.permalink);
 
   return {
     ...meta,
@@ -61,20 +57,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     keywords: frontmatter.tags,
     robots: frontmatter.unlisted ? { index: false, follow: false } : meta.robots,
     alternates: {
-      canonical: canonicalUrl,
+      canonical: frontmatter.permalink,
     },
     openGraph: {
       ...meta.openGraph,
-      url: canonicalUrl,
+      url: frontmatter.permalink,
       title: frontmatter.title,
       description: frontmatter.description,
       type: 'article',
-      images: [{ url: imageUrl, alt: frontmatter.title, ...ogImage }],
+      images: [{ url: imageUrl, alt: frontmatter.title, ...shareImageSize }],
       locale: toOgLocale(frontmatter.inLanguage),
       siteName: meta.openGraph?.siteName,
       publishedTime: frontmatter.date,
       modifiedTime: frontmatter.updated ?? frontmatter.date,
-      authors: [frontmatter.author.url ?? frontmatter.author.name],
+      authors: [frontmatter.author.url],
       tags: frontmatter.tags,
     },
     twitter: {

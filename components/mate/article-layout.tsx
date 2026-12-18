@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUp } from 'lucide-react';
 import localFont from 'next/font/local';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
@@ -46,23 +46,37 @@ export function ArticleLayout({ article, relatedArticles, series, children }: Ar
         <ArrowLeft size={16} aria-hidden="true" />
         All writing
       </Link>
-      <article>
+      <article aria-labelledby="article-title">
         <header className="mt-6 mb-8 border-b pb-6">
           <h1
+            id="article-title"
+            tabIndex={-1}
             lang={inLanguage}
-            className="font-display text-balance text-[clamp(2rem,4.6vw,3.37rem)] leading-[1.09] font-bold tracking-[-.045em] [overflow-wrap:anywhere]"
+            className="scroll-mt-24 font-display text-balance text-[clamp(2rem,4.6vw,3.37rem)] leading-[1.09] font-bold tracking-[-.045em] [overflow-wrap:anywhere]"
           >
             {title}
           </h1>
-          <div className="mt-6 flex items-center flex-wrap gap-3 text-sm text-muted-foreground">
-            <Avatar className="size-8">
+          <div className="mt-6 flex items-center gap-3 text-sm text-muted-foreground">
+            <Avatar className="size-10">
               <AvatarImage src={author.image} alt="" />
               <AvatarFallback>{author.name[0]}</AvatarFallback>
             </Avatar>
-            <span className="font-medium text-foreground">{author.name}</span>
-            <time dateTime={date}>{dateForHumans(date)}</time>
-            <span>{readingTime} min read</span>
-            <ShareButton className="ml-auto" content={share} size="sm" showLabel showTooltip={false} />
+            <div className="min-w-0">
+              <p className="font-medium text-foreground">{author.name}</p>
+              <p className="flex flex-wrap gap-x-3">
+                <time dateTime={date} lang={inLanguage}>
+                  {dateForHumans(date, inLanguage)}
+                </time>
+                <span>{readingTime} min read</span>
+              </p>
+            </div>
+            <ShareButton
+              className="ml-auto shrink-0 max-sm:size-11 max-sm:[&_span]:hidden max-sm:[&_svg]:mr-0"
+              content={share}
+              size="sm"
+              showLabel
+              showTooltip={false}
+            />
           </div>
         </header>
         {series && (
@@ -75,20 +89,46 @@ export function ArticleLayout({ article, relatedArticles, series, children }: Ar
         <div lang={inLanguage} className={reading.className}>
           {children}
         </div>
-        {tags.length > 0 && <p className="folio-label mt-10">{tags.join(' · ')}</p>}
+        {tags.length > 0 && (
+          <p lang={inLanguage} className="folio-label mt-10 text-pretty [overflow-wrap:anywhere]">
+            {tags.join(' · ')}
+          </p>
+        )}
       </article>
+      <nav
+        aria-label="After reading"
+        className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t pt-4 text-sm"
+      >
+        <Link href="/blog#archive" className="folio-link inline-flex min-h-11 items-center gap-2">
+          <ArrowLeft size={16} aria-hidden="true" />
+          All writing
+        </Link>
+        <a href="#article-title" className="folio-link inline-flex min-h-11 items-center gap-2">
+          Back to top
+          <ArrowUp size={16} aria-hidden="true" />
+        </a>
+      </nav>
       {relatedArticles.length > 0 && (
-        <section className="mt-8 border-t pt-6">
-          <h2 className="folio-title">Read next</h2>
+        <section className="mt-10">
+          <h2 className="folio-title mb-5">Read next</h2>
           {relatedArticles.map(({ frontmatter }) => (
             <Link
               key={frontmatter.slug}
               href={`/blog/${frontmatter.slug}`}
-              lang={frontmatter.inLanguage}
-              className="flex items-center justify-between gap-5 py-4 font-medium hover:underline underline-offset-4"
+              className="group flex items-center justify-between gap-5 border-t py-4"
             >
-              {frontmatter.title}
-              <ArrowUpRight size={18} className="shrink-0" aria-hidden="true" />
+              <span>
+                <span
+                  lang={frontmatter.inLanguage}
+                  className="block text-pretty font-display text-xl font-bold tracking-tight group-hover:underline decoration-amber-500 decoration-2 underline-offset-4"
+                >
+                  {frontmatter.title}
+                </span>
+                <span className="folio-label">
+                  {frontmatter.readingTime} min read · {(frontmatter.inLanguage ?? 'en').split('-')[0].toUpperCase()}
+                </span>
+              </span>
+              <ArrowRight size={18} className="shrink-0" aria-hidden="true" />
             </Link>
           ))}
         </section>

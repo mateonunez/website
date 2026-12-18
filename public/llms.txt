@@ -8,11 +8,12 @@ Agents rendering pages should load Next.js static assets and images as needed; f
 
 ## Key pages
 
-- [Home](https://mateonunez.co/): Site overview, latest activity, and entry point.
+- [Home](https://mateonunez.co/): Selected projects, writing and music.
 - [About](https://mateonunez.co/about): My work, keyboard and bookshelf.
-- [Review a sample change](https://mateonunez.co/blog/opentimeline/story): Interactive OpenTimeline example.
-- [Writing](https://mateonunez.co/blog): Articles and notes.
-- [Open Source](https://mateonunez.co/open-source): Community and contributions.
+- [Review a sample change](https://mateonunez.co/blog/opentimeline/story): Compare two offline edits before and after a fix. The notes and results are fictional.
+- [Writing](https://mateonunez.co/blog): Essays, tutorials and short fiction in English and Italian.
+- [La Soglia Irrevocabile](https://mateonunez.co/blog/la-soglia-irrevocabile): Short fiction in Italian.
+- [Open Source](https://mateonunez.co/open-source): OpenTimeline, Pitwall, agent skills and other projects.
 - [Projects](https://mateonunez.co/open-source/projects): Search public repositories.
 - [Spotify](https://mateonunez.co/spotify): Music activity and player.
 

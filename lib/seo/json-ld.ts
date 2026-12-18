@@ -14,6 +14,7 @@ import type {
 import config from '@/lib/config';
 import personal from '@/lib/config/personal';
 import type { ArticleFrontmatter } from '@/types/article';
+import { articleImageUrl } from './og-image';
 
 /** Escape HTML delimiters before embedding structured data in a script element. */
 export function createJSONLD<T extends Thing>(schema: WithContext<T>): string {
@@ -22,21 +23,7 @@ export function createJSONLD<T extends Thing>(schema: WithContext<T>): string {
 
 export function getBlogPostingSchema(frontmatter: ArticleFrontmatter): WithContext<BlogPosting> {
   const { title, description, date, updated, author, tags, inLanguage } = frontmatter;
-  const baseUrl = new URL(config.baseUrl);
-  const url = new URL(`/blog/${frontmatter.slug}`, baseUrl).toString();
-
-  const rawImage = (frontmatter.image || '').trim();
-  let imageUrl: string;
-  if (rawImage) {
-    if (/^https?:\/\//i.test(rawImage)) {
-      imageUrl = rawImage;
-    } else {
-      const normalizedPath = rawImage.startsWith('/') ? rawImage : `/${rawImage}`;
-      imageUrl = new URL(normalizedPath, baseUrl).toString();
-    }
-  } else {
-    imageUrl = new URL(personal.assets.ogImage, baseUrl).toString();
-  }
+  const url = frontmatter.permalink;
 
   return {
     '@context': 'https://schema.org',
@@ -55,7 +42,7 @@ export function getBlogPostingSchema(frontmatter: ArticleFrontmatter): WithConte
       name: personal.name,
       url: personal.website,
     },
-    image: imageUrl,
+    image: articleImageUrl(url),
     keywords: tags.join(', '),
     url,
     mainEntityOfPage: {

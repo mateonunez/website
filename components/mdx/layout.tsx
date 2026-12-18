@@ -10,10 +10,10 @@ export function MDXLayout({ children, className }: MDXLayoutProps) {
   return (
     <div
       className={cn(
-        'prose dark:prose-invert w-full max-w-none',
+        'prose dark:prose-invert w-full max-w-none text-foreground prose-headings:text-foreground prose-strong:text-foreground',
         // Responsive typography
-        'text-lg sm:text-xl [overflow-wrap:anywhere] prose-p:leading-[1.7] prose-li:leading-[1.7]',
-        'prose-headings:font-display prose-headings:font-bold',
+        'text-lg sm:text-xl [overflow-wrap:anywhere] prose-p:leading-[1.7] prose-p:text-pretty prose-li:leading-[1.7]',
+        'prose-headings:font-display prose-headings:font-bold prose-headings:text-balance prose-headings:scroll-mt-24',
         'prose-h1:text-3xl sm:prose-h1:text-4xl prose-h1:mb-4',
         'prose-h2:text-2xl sm:prose-h2:text-3xl',
         'prose-h3:text-xl sm:prose-h3:text-2xl',
@@ -23,12 +23,12 @@ export function MDXLayout({ children, className }: MDXLayoutProps) {
         // Links
         'prose-a:font-medium prose-a:text-primary',
         'hover:prose-a:text-foreground',
-        'prose-a:underline prose-a:decoration-primary/50',
-        'prose-a:underline-offset-2',
+        'prose-a:underline prose-a:decoration-primary/60',
+        'prose-a:underline-offset-4',
         // Code blocks
         'prose-pre:bg-[#1b1b19] prose-pre:text-white',
         'prose-pre:rounded-md prose-pre:p-4 prose-pre:overflow-x-auto',
-        'prose-pre:max-w-full',
+        'prose-pre:max-w-full prose-pre:leading-relaxed',
         // Inline code
         'prose-code:rounded prose-code:bg-muted prose-code:px-1 prose-code:py-0.5',
         'prose-code:text-foreground dark:prose-code:text-foreground',

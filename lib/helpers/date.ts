@@ -6,9 +6,10 @@ interface TimeUnit {
   seconds: number;
 }
 
-export function dateForHumans(date: DateInput): string {
+export function dateForHumans(date: DateInput, language = 'en'): string {
   const d = new Date(date);
-  return new Intl.DateTimeFormat('en', {
+  return new Intl.DateTimeFormat(language, {
+    timeZone: 'UTC',
     day: 'numeric',
     month: 'long',
     year: 'numeric',
