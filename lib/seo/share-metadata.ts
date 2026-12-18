@@ -3,20 +3,31 @@ import config from '@/lib/config';
 import meta from '@/lib/config/metadata';
 import personal from '@/lib/config/personal';
 import type { ShareableArticle, ShareablePlaylist, ShareableRepository } from '@/types/sharing';
+import { sectionCards } from './section-cards';
 
 /** Gives a static page its own canonical URL and share card instead of inheriting the home page's. */
-export function getPageMetadata(path: string, page: Metadata & { title: string; description: string }): Metadata {
+export function getPageMetadata(
+  path: keyof typeof sectionCards,
+  page: Metadata & { title: string; description: string },
+): Metadata {
   const { title, description } = page;
+  const image = {
+    url: `/share/${sectionCards[path].id}`,
+    alt: `${title} — ${personal.name}`,
+    width: 1200,
+    height: 630,
+    type: 'image/jpeg',
+  };
   return {
     ...page,
     alternates: { canonical: path },
-    openGraph: { ...meta.openGraph, type: 'website', url: path, title, description },
-    twitter: { ...meta.twitter, card: 'summary_large_image', title, description },
+    openGraph: { ...meta.openGraph, type: 'website', url: path, title, description, images: [image] },
+    twitter: { ...meta.twitter, card: 'summary_large_image', title, description, images: [image] },
   };
 }
 
 export function getArticleShareMetadata(article: ShareableArticle): Partial<Metadata> {
-  const baseUrl = config.baseUrl.endsWith('/') ? config.baseUrl.slice(0, -1) : config.baseUrl;
+  const { baseUrl } = config;
   const imageUrl = article.image?.startsWith('http')
     ? article.image
     : `${baseUrl}${article.image?.startsWith('/') ? '' : '/'}${article.image}`;
@@ -54,7 +65,7 @@ export function getArticleShareMetadata(article: ShareableArticle): Partial<Meta
 }
 
 export function getPlaylistShareMetadata(playlist: ShareablePlaylist): Partial<Metadata> {
-  const baseUrl = config.baseUrl.endsWith('/') ? config.baseUrl.slice(0, -1) : config.baseUrl;
+  const { baseUrl } = config;
   const imageUrl = playlist.image?.startsWith('http')
     ? playlist.image
     : playlist.image
@@ -88,7 +99,7 @@ export function getPlaylistShareMetadata(playlist: ShareablePlaylist): Partial<M
 }
 
 export function getRepositoryShareMetadata(repository: ShareableRepository): Partial<Metadata> {
-  const baseUrl = config.baseUrl.endsWith('/') ? config.baseUrl.slice(0, -1) : config.baseUrl;
+  const { baseUrl } = config;
   const description = repository.description || 'Open source project';
   const imageUrl = repository.image?.startsWith('http')
     ? repository.image

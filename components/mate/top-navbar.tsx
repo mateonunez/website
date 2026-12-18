@@ -1,6 +1,7 @@
 'use client';
 
 import { Menu } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -35,8 +36,8 @@ export function TopNavbar() {
   return (
     <header className="masthead">
       <div className="folio flex items-center gap-1 min-[430px]:gap-3">
-        <Link href="/" className="wordmark mr-auto" aria-label={`${personal.name} home`}>
-          MN<span>.</span>
+        <Link href="/" className="mr-auto rounded-lg overflow-hidden" aria-label={`${personal.name} home`}>
+          <Image src="/mark.svg" alt="" width={42} height={42} unoptimized />
         </Link>
         <nav className="hidden items-center gap-7 md:flex mr-5 text-[0.94rem] font-medium" aria-label="Main">
           {sections.map(([path, label]) => (

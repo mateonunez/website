@@ -19,7 +19,7 @@ export function Keyboard() {
           <button
             key={name}
             type="button"
-            className="cursor-pointer py-2 aria-pressed:underline decoration-[var(--vermilion)] decoration-2 underline-offset-8"
+            className="cursor-pointer py-2 aria-pressed:underline decoration-[var(--amber-500)] decoration-2 underline-offset-8"
             aria-pressed={name === layout}
             onClick={() => setLayout(name)}
           >

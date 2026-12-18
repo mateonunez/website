@@ -1,7 +1,7 @@
 'use client';
 
-import { Music } from 'lucide-react';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Disc3 } from 'lucide-react';
+import Image from 'next/image';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { ShareButton } from '@/components/ui/share-button';
 import { useSpotifyUserPlaylists } from '@/hooks/use-spotify-user-playlists';
@@ -46,12 +46,21 @@ export function PlaylistsCarousel() {
                   trackExternalLink.clicked(playlist.url, 'spotify', `playlist_${playlist.name}`);
                 }}
               >
-                <Avatar className="aspect-square size-auto w-full rounded-none">
-                  <AvatarImage src={playlist.cover ?? undefined} alt="" className="object-cover" />
-                  <AvatarFallback className="rounded-none">
-                    <Music />
-                  </AvatarFallback>
-                </Avatar>
+                <span className="relative grid aspect-square place-items-center overflow-hidden rounded-md bg-accent text-primary">
+                  <Disc3 className="size-1/3" aria-hidden />
+                  {playlist.cover && (
+                    <Image
+                      src={playlist.cover}
+                      alt=""
+                      fill
+                      unoptimized
+                      className="object-cover"
+                      onError={(event) => {
+                        event.currentTarget.hidden = true;
+                      }}
+                    />
+                  )}
+                </span>
                 <span className="mt-3 block truncate font-semibold group-hover:underline" title={playlist.name}>
                   {playlist.name}
                 </span>

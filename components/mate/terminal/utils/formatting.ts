@@ -1,9 +1,7 @@
 import type { Command, CommandGroup } from '../types/commands';
 
 export const formatCommand = (cmd: Command): string => {
-  const nameAndAliases = cmd.aliases?.length ? `${cmd.name} (${cmd.aliases.join(', ')})` : cmd.name;
-  const paddedName = nameAndAliases.padEnd(20);
-  return `  ${paddedName} - ${cmd.description}`;
+  return `${cmd.name.padEnd(17)} ${cmd.description}`;
 };
 
 export const formatCommandGroup = (group: CommandGroup): string => {

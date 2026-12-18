@@ -30,7 +30,7 @@ export default function SpotifyPage() {
       <Cover
         title="Music"
         image="music"
-        alt="A white paw reaches for the turntable as a vermilion record spins above the rooftops of Milan."
+        alt="A white paw reaches for the turntable as a vinyl record spins above the rooftops of Milan."
         intro="I could tell you I listen to a bit of everything. In 2022 I hooked this site up to Spotify, so you can check."
       >
         <SpotifyProfileCard />

@@ -2,7 +2,7 @@ import config from '@/lib/config';
 import type { ShareableContentType } from '@/types/sharing';
 
 export function buildCanonicalUrl(type: ShareableContentType, slug: string): string {
-  const baseUrl = config.baseUrl.endsWith('/') ? config.baseUrl.slice(0, -1) : config.baseUrl;
+  const { baseUrl } = config;
 
   switch (type) {
     case 'article':
@@ -21,7 +21,7 @@ export function ensureAbsoluteUrl(url: string): string {
     return url;
   }
 
-  const baseUrl = config.baseUrl.endsWith('/') ? config.baseUrl.slice(0, -1) : config.baseUrl;
+  const { baseUrl } = config;
 
   if (url.startsWith('/')) {
     return `${baseUrl}${url}`;

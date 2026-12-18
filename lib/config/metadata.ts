@@ -16,7 +16,6 @@ const defaultDescription = personal.site.description;
 
 const assets = {
   ogImage: personal.assets.ogImage,
-  logo: personal.assets.logo,
   favicons: personal.assets.favicons,
   manifest: personal.assets.manifest,
 };
@@ -56,11 +55,11 @@ const metadata = {
   creator: author.name,
   publisher: author.name,
 
-  'color-scheme': 'light dark',
-
   metadataBase: new URL(config.baseUrl),
 
-  robots: robotSettings,
+  robots: ['localhost', '127.0.0.1', '[::1]'].includes(new URL(config.baseUrl).hostname)
+    ? { index: false, follow: false }
+    : robotSettings,
 
   openGraph: {
     type: 'website',
@@ -70,20 +69,16 @@ const metadata = {
     siteName,
     images: [socialImage],
     locale: 'en_US',
-    logo: assets.logo,
-  },
-
-  other: {
-    'og:logo': assets.logo,
   },
 
   icons: {
     icon: [
       { url: assets.favicons.favicon16, sizes: '16x16', type: 'image/png' },
       { url: assets.favicons.favicon32, sizes: '32x32', type: 'image/png' },
+      { url: '/mark.svg', sizes: 'any', type: 'image/svg+xml' },
     ],
     shortcut: assets.favicons.ico,
-    apple: assets.favicons.apple,
+    apple: { url: assets.favicons.apple, sizes: '180x180', type: 'image/png' },
     other: [
       {
         rel: 'icon',

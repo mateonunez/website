@@ -76,6 +76,7 @@ export function getWebSiteSchema(): WithContext<WebSite> {
     '@type': 'WebSite',
     url,
     name: personal.site.name,
+    image: new URL(personal.assets.logo, url).href,
     description: personal.site.description,
     inLanguage: 'en-US',
     author: {

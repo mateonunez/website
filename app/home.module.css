@@ -27,28 +27,30 @@
   margin: 0.7rem 0 1.2rem;
 }
 .cover h1 span {
-  color: var(--vermilion);
+  color: var(--amber-500);
 }
 .pitch {
   font-size: clamp(1.125rem, 1.68vw, 1.45rem);
   max-width: 31ch;
   line-height: 1.42;
   letter-spacing: -0.025em;
-  margin-bottom: 1.8rem;
+  margin-bottom: 1.65rem;
   text-wrap: balance;
   color: var(--muted-foreground);
 }
 .art {
   position: absolute;
-  width: 69%;
+  width: min(69%, 783px);
+  aspect-ratio: 3 / 2;
+  background: url("/images/home/summit-day.webp") center bottom / cover no-repeat;
   max-width: none;
-  right: calc(50% - 50vw);
+  right: max(-8%, 50% - 50vw);
   bottom: 0;
   mix-blend-mode: multiply;
   mask-image: linear-gradient(to right, transparent, #000 38%);
 }
 html[class~="dark"] .art {
-  filter: invert(1) hue-rotate(180deg);
+  background-image: url("/images/home/summit-night.webp");
   mix-blend-mode: screen;
 }
 .heading,
@@ -98,7 +100,7 @@ html[class~="dark"] .art {
     position: static;
     width: 112%;
     mask-image: none;
-    margin: -2.1rem -6% 0;
+    margin: -1rem -6% 0;
   }
   .article {
     grid-template-columns: 1fr auto;
@@ -108,10 +110,9 @@ html[class~="dark"] .art {
     grid-column: 1 / -1;
   }
 }
-@media (min-width: 1450px) {
+@media (min-width: 1346px) {
   .art {
-    right: 0;
-    width: 64%;
-    mask-image: linear-gradient(to right, transparent, #000 34%, #000 88%, transparent);
+    right: -8%;
+    mask-image: linear-gradient(to right, transparent, #000 31%, #000 86%, transparent);
   }
 }

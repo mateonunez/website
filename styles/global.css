@@ -13,7 +13,6 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --vermilion: #ff471c;
   /* Base neutrals */
   --neutral-50: hsl(0 0% 98%);
   --neutral-100: hsl(0 0% 96%);
@@ -44,7 +43,7 @@
   --amber-200: hsl(43 96% 94%);
   --amber-300: hsl(43 96% 89%);
   --amber-400: hsl(43 96% 80%);
-  --amber-500: hsl(43 96% 50%); /* #F59E0B */
+  --amber-500: #f59e0b;
   --amber-600: hsl(43 96% 40%);
   --amber-700: hsl(43 96% 30%);
   --amber-800: hsl(43 96% 20%);
@@ -58,25 +57,25 @@
   --heading-gradient-size-mobile: 70px;
 
   /* Theme variables */
-  --background: #faf9f6;
+  --background: #fbfaf6;
   --foreground: #191a18;
   --card: #fffefa;
   --card-foreground: var(--neutral-900);
   --popover: var(--neutral-50);
   --popover-foreground: var(--neutral-900);
-  --primary: #b33314;
+  --primary: #894a03;
   --primary-foreground: #fff;
   --secondary: var(--neutral-100);
   --secondary-foreground: var(--neutral-900);
   --muted: var(--neutral-100);
   --muted-foreground: #575852;
-  --accent: #f1e8dc;
+  --accent: #f9edcf;
   --accent-foreground: #27231e;
   --destructive: var(--rose-500);
   --destructive-foreground: var(--neutral-50);
   --border: #d8d6cf;
   --input: var(--neutral-200);
-  --ring: #ba3310;
+  --ring: #a55c04;
 
   --radius: 0.7rem;
 
@@ -99,25 +98,25 @@
 }
 
 .dark {
-  --background: #161714;
-  --foreground: #faf9f6;
+  --background: #141411;
+  --foreground: #fbfaf6;
   --card: var(--neutral-950);
   --card-foreground: var(--neutral-50);
   --popover: var(--neutral-950);
   --popover-foreground: var(--neutral-50);
-  --primary: #ff8b67;
+  --primary: var(--amber-500);
   --primary-foreground: #191a18;
   --secondary: var(--neutral-900);
   --secondary-foreground: var(--neutral-50);
   --muted: var(--neutral-900);
   --muted-foreground: #c3c4bb;
-  --accent: #41352c;
+  --accent: #40311b;
   --accent-foreground: #fffefa;
   --destructive: var(--rose-500);
   --destructive-foreground: var(--neutral-50);
   --border: #41423e;
   --input: var(--neutral-800);
-  --ring: #ff8963;
+  --ring: var(--amber-500);
 
   /* Sidebar variables for dark mode */
   --sidebar: var(--neutral-950);
@@ -447,12 +446,9 @@ main .folio {
 .masthead > div {
   height: 4.5rem;
 }
-.wordmark {
-  font:
-    italic 950 2rem / 1 var(--font-hanken),
-    sans-serif;
-  letter-spacing: -0.09em;
-  transform: skewX(-6deg);
+::selection {
+  color: #18150e;
+  background: #ffcd66;
 }
 .masthead nav a {
   padding-block: 0.65rem;
@@ -461,13 +457,12 @@ main .folio {
 .masthead nav a:hover,
 nav a[aria-current="page"] {
   text-decoration: underline;
-  text-decoration-color: var(--vermilion);
+  text-decoration-color: var(--amber-500);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.4em;
 }
-.wordmark span,
 .folio-cover h1 span {
-  color: var(--vermilion);
+  color: var(--amber-500);
 }
 .folio-cover {
   padding-block: clamp(2.5rem, 5vw, 4.6rem);
@@ -498,8 +493,10 @@ nav a[aria-current="page"] {
   line-height: 1.55;
   text-wrap: pretty;
 }
+.folio-ink,
 .folio-cover img,
 .folio-print {
+  filter: url("#amber-ink");
   border-radius: 0.32rem;
 }
 .folio-print {
@@ -538,7 +535,7 @@ nav a[aria-current="page"] {
 .folio-link {
   font-weight: 550;
   text-decoration: underline;
-  text-decoration-color: var(--vermilion);
+  text-decoration-color: var(--amber-500);
   text-underline-offset: 0.27em;
 }
 .folio-link:hover {
@@ -549,8 +546,8 @@ nav a[aria-current="page"] {
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  background: var(--foreground);
-  color: var(--background);
+  background: var(--amber-500);
+  color: #19160c;
   padding: 0.8rem 1.15rem;
   font-size: 0.95rem;
   font-weight: 600;
@@ -558,8 +555,7 @@ nav a[aria-current="page"] {
   border-radius: 0.42rem;
 }
 .folio-button:hover {
-  background: var(--primary);
-  color: var(--primary-foreground);
+  background: #ffb82c;
 }
 @media (max-width: 760px) {
   .folio-cover {

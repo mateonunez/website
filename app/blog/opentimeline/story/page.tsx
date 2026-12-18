@@ -2,7 +2,7 @@ import { ArrowUpRight, Check, ChevronDown } from 'lucide-react';
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import Link from 'next/link';
-import config from '@/lib/config';
+import { getPageMetadata } from '@/lib/seo/share-metadata';
 import styles from './story.module.css';
 
 const geist = localFont({ src: './geist-latin.woff2', display: 'swap', weight: '100 900' });
@@ -11,24 +11,7 @@ const article = '/blog/opentimeline';
 const title = 'Would you ship it?';
 const description =
   'Three checks passed after an offline edit. Choose what you’d verify before shipping in this OpenTimeline example by Mateo Nunez.';
-const canonical = new URL(`${article}/story`, config.baseUrl);
-const socialImage = {
-  url: new URL('/images/articles/opentimeline/share-card.png', config.baseUrl).href,
-  width: 1280,
-  height: 640,
-  alt: 'OpenTimeline. A shared timeline for people and AI agents.',
-};
-
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: canonical.href },
-  openGraph: { title, description, url: canonical.href, images: [socialImage] },
-  twitter: { card: 'summary_large_image', title, description, images: [socialImage] },
-  robots: ['127.0.0.1', 'localhost', '[::1]'].includes(canonical.hostname)
-    ? { index: false, follow: false }
-    : undefined,
-};
+export const metadata: Metadata = getPageMetadata('/blog/opentimeline/story', { title, description });
 
 const checks = [
   ['Edit while offline', 'Draft retained'],

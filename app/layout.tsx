@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import dynamic from 'next/dynamic';
 import { Hanken_Grotesk, Inter, Prompt } from 'next/font/google';
 import type * as React from 'react';
@@ -13,6 +13,7 @@ import { UIProvider } from '@/components/providers/ui-provider';
 import { JsonLdScript } from '@/components/seo/json-ld-script';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import meta from '@/lib/config/metadata';
+import personal from '@/lib/config/personal';
 import { getOrganizationSchema, getPersonSchema, getWebSiteSchema } from '@/lib/seo/json-ld';
 import { cn } from '@/lib/utils';
 
@@ -42,6 +43,7 @@ const prompt = Prompt({
 });
 
 export const metadata: Metadata = meta;
+export const viewport: Viewport = { themeColor: personal.amber, colorScheme: 'light dark' };
 
 const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
 
@@ -83,6 +85,13 @@ export default function RootLayout({
                     >
                       Skip to main content
                     </a>
+                    <svg aria-hidden="true" width="0" height="0" className="absolute">
+                      <defs>
+                        <filter id="amber-ink" colorInterpolationFilters="sRGB">
+                          <feColorMatrix values="1 0 0 0 0   0.53 0.47 0 0 0   0 0 1 0 0   0 0 0 1 0" />
+                        </filter>
+                      </defs>
+                    </svg>
                     <TopNavbar />
 
                     <main id="main-content" className="flex-1">

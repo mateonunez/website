@@ -1,8 +1,8 @@
 'use client';
-import { SquareTerminal } from 'lucide-react';
+import * as Dialog from '@radix-ui/react-dialog';
+import { SquareTerminal, X } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { TerminalSkeleton } from './terminal.skeleton';
 
 const Terminal = dynamic(() => import('@/components/mate/terminal/terminal').then((mod) => mod.Terminal), {
@@ -25,8 +25,8 @@ export default function TerminalWrapper() {
   }, [open]);
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger
+    <Dialog.Root open={open} onOpenChange={setOpen}>
+      <Dialog.Trigger
         aria-label="Terminal"
         aria-keyshortcuts="Control+`"
         title="Terminal (Ctrl + `)"
@@ -34,15 +34,28 @@ export default function TerminalWrapper() {
       >
         <SquareTerminal size={18} />
         <span className="hidden lg:inline">Terminal</span>
-      </SheetTrigger>
-      <SheetContent
-        side="bottom"
-        className="mx-auto w-full max-w-3xl max-h-[85dvh] overflow-auto p-4 pt-11"
-        aria-describedby={undefined}
-      >
-        <SheetTitle className="sr-only">Interactive terminal</SheetTitle>
-        <Terminal />
-      </SheetContent>
-    </Sheet>
+      </Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[3px]" />
+        <Dialog.Content
+          aria-describedby={undefined}
+          className="fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-sm:top-[4dvh] max-sm:translate-y-0 max-sm:max-h-[48dvh] w-[min(42rem,94vw)] max-h-[min(76dvh,32rem)] flex flex-col overflow-hidden rounded-xl border border-white/15 bg-[#191914] text-stone-100 shadow-2xl font-mono text-sm"
+        >
+          <div className="flex shrink-0 items-center justify-between border-b border-white/10 pl-5 pr-1 bg-white/5">
+            <Dialog.Title className="flex items-center gap-2 font-semibold">
+              <SquareTerminal className="text-[var(--amber-500)]" size={18} /> Terminal
+            </Dialog.Title>
+            <Dialog.Close
+              className="inline-flex items-center gap-3 p-3 text-stone-300 hover:text-white cursor-pointer"
+              aria-label="Close terminal"
+            >
+              <kbd className="hidden sm:inline text-xs">Esc</kbd>
+              <X size={18} />
+            </Dialog.Close>
+          </div>
+          <Terminal />
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }

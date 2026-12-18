@@ -46,6 +46,7 @@ export async function getOgImageMeta(imagePath: string): Promise<OgImageMeta | u
 }
 
 export function toOgLocale(inLanguage: string | undefined, fallback = 'en_US'): string {
-  if (!inLanguage) return fallback;
+  if (!inLanguage || inLanguage === 'en') return fallback;
+  if (inLanguage === 'it') return 'it_IT';
   return inLanguage.replace('-', '_');
 }

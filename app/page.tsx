@@ -40,14 +40,10 @@ export default async function HomePage() {
                 </a>
               </div>
             </div>
-            <Image
+            <div
               className={styles.art}
-              src="/images/home/summit.webp"
-              width={1536}
-              height={1024}
-              alt="Mateo with Neo and Mio, looking out over a sea of clouds."
-              sizes="(max-width: 860px) 100vw, (max-width: 1280px) 62vw, 810px"
-              preload
+              role="img"
+              aria-label="Mateo with Neo and Mio, looking out over a sea of clouds."
             />
           </section>
           <section id="work" className="folio-section">
@@ -104,7 +100,7 @@ export default async function HomePage() {
                   height={800}
                   alt=""
                   sizes="(max-width:640px) 90vw, 540px"
-                  className="aspect-[2.4] object-cover rounded-md"
+                  className="folio-ink aspect-[2.4] object-cover rounded-md"
                 />
                 <h2 className="mt-5 mb-2 font-hanken text-3xl font-bold tracking-tight group-hover:underline underline-offset-4">
                   {title}

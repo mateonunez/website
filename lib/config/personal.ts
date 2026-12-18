@@ -25,6 +25,8 @@ export const personal = {
     spotifyMnemonic: 'mateonunez',
   },
 
+  amber: '#F59E0B',
+
   assets: {
     avatar: '/images/profile.jpeg',
     logo: '/logo.png',
@@ -34,7 +36,7 @@ export const personal = {
       apple: '/apple-touch-icon.png',
       favicon16: '/favicon-16x16.png',
       favicon32: '/favicon-32x32.png',
-      favicon192: '/favicon-192x192.png',
+      favicon192: '/icon-192x192.png',
     },
     manifest: '/manifest.json',
   },

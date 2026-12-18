@@ -24,7 +24,7 @@ export default function GlobalError({
             fontFamily: 'system-ui, -apple-system, sans-serif',
           }}
         >
-          <p style={{ fontSize: '3rem', fontWeight: 'bold', color: '#b33314' }}>Something broke</p>
+          <p style={{ fontSize: '3rem', fontWeight: 'bold', color: '#894a03' }}>Something broke</p>
           <h1 style={{ marginTop: '1rem', fontSize: '1.5rem', fontWeight: 600 }}>The site couldn’t load.</h1>
           <p style={{ marginTop: '0.5rem', fontSize: '0.875rem', color: '#6b7280', maxWidth: '28rem' }}>
             A critical error occurred. Please try again.
@@ -41,7 +41,7 @@ export default function GlobalError({
                 fontSize: '0.875rem',
                 fontWeight: 500,
                 borderRadius: '0.375rem',
-                backgroundColor: '#b33314',
+                backgroundColor: '#894a03',
                 color: '#fff',
                 border: 'none',
                 cursor: 'pointer',
