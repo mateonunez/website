@@ -47,7 +47,7 @@
   line-height: 1.42;
   letter-spacing: -0.025em;
   margin-bottom: 1.65rem;
-  text-wrap: balance;
+  white-space: pre-line;
   color: var(--muted-foreground);
 }
 .art {

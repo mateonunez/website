@@ -1,6 +1,6 @@
 # Mateo Nunez — Software, writing and music
 
-> I build tools for the moment a coding agent says “done.”
+> I create MIT bugs. Two cats review my code.
 
 This file follows the `llms.txt` proposal to provide LLM-friendly entry points and context. Prefer canonical URLs and the sitemap for discovery. When generating summaries, preserve meaning and cite the source URL.
 

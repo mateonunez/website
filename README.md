@@ -2,7 +2,7 @@
 
 [![Mateo Nunez with Neo and Mio overlooking the mountains in the night theme](docs/home.jpg)](https://mateonunez.co)
 
-Hello stranger! I’m Mateo. I build tools for the moment a coding agent says “done.”
+Hello stranger! I’m Mateo. I create MIT bugs. Two cats review my code.
 
 [Review a sample change](https://mateonunez.co/blog/opentimeline/story) · [Browse my projects](https://mateonunez.co/open-source) · [Read the blog](https://mateonunez.co/blog) · [Listen along](https://mateonunez.co/spotify)
 

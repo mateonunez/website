@@ -28,12 +28,20 @@ async function main() {
   const images = new Set<string>();
   for (const page of pages) {
     const html = await (await read(page.pathname)).text();
+    // A crawler may only read a prefix. Keep social tags in the first 64 KiB of the document head.
+    const head = Buffer.from(html)
+      .subarray(0, 64 * 1024)
+      .toString()
+      .split('</head>')[0];
     const meta = Object.fromEntries(
-      Array.from(html.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]*)"/g), ([, name, value]) => [
+      Array.from(head.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]*)"/g), ([, name, value]) => [
         name,
         value,
       ]),
     );
+    for (const tag of ['og:url', 'og:title', 'og:description', 'og:image', 'twitter:card', 'twitter:image']) {
+      assert(meta[tag], `Missing ${tag} in the first 64 KiB of the head on ${page.pathname}`);
+    }
     const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
     assert(canonical, page.pathname);
     assert.equal(new URL(canonical).href, page.href, page.pathname);

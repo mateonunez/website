@@ -107,7 +107,7 @@ This project uses **Biome** (not ESLint/Prettier):
 - **Cache configuration**: Custom `cacheLife` profiles defined for different content types (default, articles, dynamic) with varying stale/revalidate/expire times
 - **Performance optimizations**:
   - Package imports optimized for lucide-react, date-fns, framer-motion
-  - Inline CSS enabled (`experimental.inlineCss`)
+  - Keep CSS external so link previews can find metadata early in the HTML
   - Dynamic imports used for heavy components (Terminal, PlaylistsCarousel)
 - **MDX configuration**: MDX files use `remarkGfm` and `rehypeSlug` plugins in the article parser
 - **Security headers**: Strict CSP and security headers are configured in next.config.ts (X-XSS-Protection, X-Content-Type-Options, HSTS, etc.)

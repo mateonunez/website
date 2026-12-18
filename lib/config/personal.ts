@@ -30,7 +30,7 @@ export const personal = {
   assets: {
     avatar: '/images/profile.jpeg',
     logo: '/logo.png',
-    ogImage: '/opengraph-image',
+    ogImage: '/opengraph-image?v=2',
     favicons: {
       ico: '/favicon.ico',
       apple: '/apple-touch-icon.png',
@@ -45,7 +45,7 @@ export const personal = {
     name: 'Mateo Nunez — Software, writing and music',
     shortName: 'Mateo Nunez',
     description:
-      'I build open-source tools for people who work with coding agents. Try a code review, explore OpenTimeline and Pitwall, or read my notes in English and Italian.',
+      'Explore my open-source tools for coding agents, read my essays in English and Italian, or see what I’m listening to while I code.',
     shortDescription: 'Open-source tools and field notes for people who review the work of coding agents.',
     keywords: [
       'mateo nunez',
@@ -111,7 +111,7 @@ export const personal = {
 
   bio: {
     full: 'I’m Mateo, a software engineer. I build OpenTimeline and Pitwall, write in English and Italian, and make open-source tools for people who work with coding agents.',
-    short: 'I build tools for the moment a coding agent says “done.”',
+    short: 'I create MIT bugs.\nTwo cats review my code.',
   },
 
   terminal: {
