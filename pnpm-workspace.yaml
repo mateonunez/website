@@ -27,3 +27,7 @@ minimumReleaseAgeExclude:
 allowBuilds:
   esbuild: true
   sharp: true
+
+# Remove once typography moves off its exact 6.0.10 pin (GHSA-rj75-hqrm-r3gf).
+overrides:
+  '@tailwindcss/typography>postcss-selector-parser@6.0.10': 6.1.5
