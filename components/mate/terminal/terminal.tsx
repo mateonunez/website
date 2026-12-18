@@ -115,6 +115,7 @@ export function Terminal({
   }, []);
 
   useEffect(() => {
+    if (isComplete) inputRef.current?.focus();
     if (isComplete && !hasVisitedBefore && !skipAnimations) {
       terminalCookie.set();
     }
@@ -195,7 +196,7 @@ export function Terminal({
 
   const handleTerminalKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLDivElement>) => {
-      if (isComplete && inputRef.current && (e.key === 'Enter' || e.key === ' ')) {
+      if (e.target === e.currentTarget && isComplete && inputRef.current && (e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault();
         inputRef.current.focus();
         inputRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });

@@ -28,7 +28,7 @@ export function GithubStarBanner(): JSX.Element | null {
     }, 300);
   };
 
-  if (!isVisible || pathname === '/blog/opentimeline/story') {
+  if (!isVisible || pathname === '/' || pathname === '/blog/opentimeline/story') {
     return null;
   }
 

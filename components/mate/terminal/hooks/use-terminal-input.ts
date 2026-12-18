@@ -42,10 +42,11 @@ export function useTerminalInput({ state, actions, executeCommand, getMatchingCo
           }
           break;
 
-        case 'Tab':
-          e.preventDefault();
-          // biome-ignore lint/correctness/noSwitchDeclarations: it's a switch statement
+        case 'Tab': {
+          if (e.shiftKey || !userInput.trim()) break;
           const matchingCommands = getMatchingCommands(userInput);
+          if (!matchingCommands.length || matchingCommands.includes(userInput)) break;
+          e.preventDefault();
           if (matchingCommands.length === 1) {
             actions.setUserInput(matchingCommands[0]);
           } else if (matchingCommands.length > 1) {
@@ -54,6 +55,7 @@ export function useTerminalInput({ state, actions, executeCommand, getMatchingCo
             ]);
           }
           break;
+        }
       }
     },
     [state, actions, executeCommand, getMatchingCommands],

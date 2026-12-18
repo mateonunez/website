@@ -69,9 +69,27 @@ export const personal = {
     ],
   },
 
+  projects: [
+    {
+      name: 'OpenTimeline',
+      art: 'center',
+      text: 'Keep agent updates, test results and follow-ups together in a shared timeline.',
+    },
+    {
+      name: 'Pitwall',
+      art: 'top',
+      text: 'See which coding agent needs you and jump to its tmux pane with a keystroke.',
+    },
+    {
+      name: 'AIt',
+      art: 'bottom',
+      text: 'What could a machine learn about me from my code, my notes and the songs I play?',
+    },
+  ],
+
   bio: {
     full: 'Senior Software Engineer @ Whatwapp. ~11 years shipping. I build systems that behave, contribute to OSS, and I’m currently engineering AIt, a personal, data-driven alter ego. Coffee and good music, always; fluff, never.',
-    short: 'Software engineer building web & AI systems. Shipping AIt. Music on; nonsense off.',
+    short: 'I build open-source tools for coding agents. I show you what I check before I trust the result.',
   },
 
   terminal: {
@@ -82,7 +100,7 @@ export const personal = {
       '🇨🇴 Colombia → Milan',
       '💼 Senior Software Engineer @ Whatwapp',
       '💻 Web & AI systems (TypeScript/Next.js)',
-      '🤖 Building AIt — a digital alter ego',
+      '🤖 Building OpenTimeline, Pitwall and AIt',
       '🎵 Code needs a soundtrack',
       '📂 Projects and experiments live here. Explore.',
     ],

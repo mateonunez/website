@@ -1,6 +1,6 @@
 'use client';
 
-import { BookText, Bot, Code, Code2, Home, Music } from 'lucide-react';
+import { BookText, Code, Code2, Home, Music } from 'lucide-react';
 import type * as React from 'react';
 
 import { NavMain } from '@/components/mate/nav-main';
@@ -58,15 +58,6 @@ const data = {
       disabled: false,
     },
   ],
-  projects: [
-    {
-      name: 'AIt',
-      description: `Hey there! I'm AIt (acts like "alt" /ɔːlt/, but also pronounced as "eight" /eɪt/). It depends. 🤷‍♂️`,
-      url: `https://github.com/${personal.social.github}/ait`,
-      icon: Bot,
-      disabled: true,
-    },
-  ],
 };
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
@@ -74,7 +65,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     <Sidebar {...props}>
       <SidebarContent className="space-y-4">
         <NavMain items={data.navMain} />
-        <NavProjects projects={data.projects} />
+        <NavProjects />
         <ModeToggle />
       </SidebarContent>
       <SidebarFooter>

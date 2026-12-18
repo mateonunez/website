@@ -4,6 +4,7 @@ import { BookText, Code, Code2, Home, Menu, Music, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import TerminalWrapper from '@/components/mate/terminal/terminal.wrapper';
 import { Button } from '@/components/ui/button';
 import { useSidebar } from '@/components/ui/sidebar';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
@@ -36,7 +37,7 @@ const navItems = [
 export function TopNavbar() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
-  const { toggleSidebar, open: isSidebarOpen, openMobile } = useSidebar();
+  const { toggleSidebar, open: isSidebarOpen, openMobile, isMobile } = useSidebar();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -53,6 +54,33 @@ export function TopNavbar() {
     }
     return pathname.startsWith(url);
   };
+
+  if (pathname === '/') {
+    return (
+      <header className="sticky top-0 z-50 border-b bg-[#faf9f6] dark:bg-[#161714]">
+        <div className="mx-auto flex h-18 w-[90%] max-w-[1200px] items-center gap-6 lg:w-[88%]">
+          <Link href="/" aria-label={personal.name} className="mr-auto text-3xl font-black italic tracking-tighter">
+            MN<span className="text-[#ff471c]">.</span>
+          </Link>
+          <nav aria-label="Main" className="hidden items-center gap-7 text-sm font-medium md:flex">
+            <Link href="#work">Work</Link>
+            <Link href="/blog">Writing</Link>
+            <Link href="/spotify">Music</Link>
+          </nav>
+          <TerminalWrapper />
+          <button
+            type="button"
+            className="cursor-pointer p-2"
+            aria-label="Toggle sidebar"
+            aria-expanded={isMobile ? openMobile : isSidebarOpen}
+            onClick={toggleSidebar}
+          >
+            <Menu size={20} />
+          </button>
+        </div>
+      </header>
+    );
+  }
 
   return (
     <header
@@ -93,6 +121,7 @@ export function TopNavbar() {
         </div>
 
         <div className="flex items-center gap-3">
+          <TerminalWrapper />
           {/* Desktop Sidebar Toggle */}
           <TooltipProvider delayDuration={300}>
             <Tooltip>
