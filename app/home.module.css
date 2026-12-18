@@ -7,6 +7,9 @@
   align-items: center;
   min-height: max(430px, 39cqw);
 }
+.cover + section {
+  border-top: 0;
+}
 .intro {
   position: relative;
   z-index: 1;
@@ -55,7 +58,9 @@
   inset-block: 0;
   background: url("/images/home/summit-day.webp") center 40% / cover no-repeat;
   mix-blend-mode: multiply;
-  mask-image: radial-gradient(ellipse 33% 64% at 20% 50%, transparent 70%, rgb(0 0 0 / 9%) 78%, #000);
+  --fade: linear-gradient(to top, transparent 3px, rgb(0 0 0 / 12%) 2%, rgb(0 0 0 / 85%) 8%, #000 11%);
+  mask-image: var(--fade), radial-gradient(ellipse 33% 64% at 20% 50%, transparent 70%, rgb(0 0 0 / 9%) 78%, #000);
+  mask-composite: intersect;
 }
 html[class~="dark"] .art {
   background-image: url("/images/home/summit-night.webp");
@@ -107,7 +112,7 @@ html[class~="dark"] .art {
   .art {
     position: static;
     aspect-ratio: 3 / 2;
-    mask-image: none;
+    mask-image: var(--fade);
     margin: -1rem calc(50% - 50cqw) 0;
   }
   .article {

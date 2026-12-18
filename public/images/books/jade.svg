@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 400" fill="#102c2b">
+  <defs>
+    <path id="profile" d="M98 354Q123 333 134 295C141 267 122 236 107 207C72 135 125 46 214 47C272 47 308 83 309 139C309 151 305 158 309 166L332 205Q337 214 327 216L314 219Q310 221 313 228L316 234Q317 240 305 243Q317 248 312 253C304 260 306 264 307 270Q313 295 288 296L246 293C223 292 220 335 271 354Z"/>
+    <clipPath id="head"><use xlink:href="#profile"/></clipPath>
+    <pattern id="threads" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 1H4" stroke="#102c2b"/>
+    </pattern>
+    <pattern id="shadow" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)">
+      <path d="M0 1H4" stroke="#79cfc1" stroke-width="1.5"/>
+    </pattern>
+    <path id="arc" d="M185 354C205 294 194 263 170 219C145 173 167 133 210 130C253 127 268 174 243 196C222 215 195 198 201 178C204 166 221 164 223 177"/>
+    <path id="ray" d="M0 -88V-77M0 -68V-67" stroke="#102c2b" stroke-width="1.5"/>
+    <g id="quarter">
+      <use xlink:href="#ray"/>
+      <use xlink:href="#ray" transform="rotate(10)"/>
+      <use xlink:href="#ray" transform="rotate(20)"/>
+      <use xlink:href="#ray" transform="rotate(30)"/>
+      <use xlink:href="#ray" transform="rotate(40)"/>
+      <use xlink:href="#ray" transform="rotate(50)"/>
+      <use xlink:href="#ray" transform="rotate(60)"/>
+      <use xlink:href="#ray" transform="rotate(70)"/>
+      <use xlink:href="#ray" transform="rotate(80)"/>
+    </g>
+  </defs>
+  <circle cx="288" cy="111" r="103" fill="#fff5da"/>
+  <g transform="translate(288 111)">
+    <use xlink:href="#quarter"/>
+    <use xlink:href="#quarter" transform="rotate(90)"/>
+    <use xlink:href="#quarter" transform="rotate(180)"/>
+    <use xlink:href="#quarter" transform="rotate(270)"/>
+  </g>
+  <g stroke="#102c2b" stroke-width="1.6" fill="#79cfc1">
+    <use xlink:href="#profile" x="-83" y="22" fill="url(#threads)"/>
+    <use xlink:href="#profile" x="-65" y="14"/>
+    <use xlink:href="#profile" x="-50" y="9" stroke-width="3"/>
+    <use xlink:href="#profile" x="-36" y="5" stroke-width="5"/>
+    <use xlink:href="#profile" x="-23" y="2" stroke-width="7"/>
+    <use xlink:href="#profile" x="-11" stroke-width="8"/>
+  </g>
+  <path d="M169 276H325V308H238L234 316H169Z" fill="#79cfc1"/>
+  <use xlink:href="#profile"/>
+  <g clip-path="url(#head)" fill="none" stroke="#79cfc1" stroke-width="2">
+    <use xlink:href="#arc" x="-42"/>
+    <use xlink:href="#arc" x="-32"/>
+    <use xlink:href="#arc" x="-22"/>
+    <use xlink:href="#arc" x="-12"/>
+    <use xlink:href="#arc" x="-2"/>
+    <use xlink:href="#arc" x="8" stroke="#fff5da"/>
+  </g>
+  <path d="M207 260Q226 288 307 289Q244 298 238 313Q235 334 257 346Q216 326 207 260Z" fill="url(#shadow)" clip-path="url(#head)"/>
+  <path d="M244 219Q271 215 303 196Q276 205 247 208Z" fill="url(#shadow)"/>
+  <path d="M275 171Q293 179 315 168Q300 190 275 171M283 155Q302 145 308 156Q301 151 283 155M302 213Q305 204 315 210Q309 210 302 213M289 240L315 242L304 244Z" fill="#fff5da"/>
+</svg>

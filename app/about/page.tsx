@@ -3,6 +3,7 @@ import { Cover } from '@/components/mate/cover';
 import { BreadcrumbSchema } from '@/components/seo/breadcrumb-schema';
 import personal from '@/lib/config/personal';
 import { getPageMetadata } from '@/lib/seo/share-metadata';
+import { Bookshelf } from './bookshelf';
 import { Keyboard } from './keyboard';
 
 export const metadata = getPageMetadata('/about', { title: 'About me', description: personal.bio.full });
@@ -63,12 +64,12 @@ export default function AboutPage() {
           </p>
         </div>
       </section>
-      <section className="folio-section grid gap-6 md:grid-cols-[2fr_3fr]">
+      <section id="keyboard" className="folio-section grid gap-6 md:grid-cols-[2fr_3fr]">
         <div>
           <h2 className="folio-title">My keyboard</h2>
-          <p className="mt-5 max-w-sm leading-relaxed text-muted-foreground">
-            I type on Colemak. In Vim I use <code>hnei</code> where you’d expect <code>hjkl</code>. Switch layouts and
-            watch the four keys under your right hand.
+          <p id="keyboard-hint" className="mt-5 max-w-sm leading-relaxed text-muted-foreground">
+            I use <code>hnei</code> to move around in Vim. Select Colemak here and press <code>hjkl</code> on a QWERTY
+            keyboard. Same four keys.
           </p>
           <a className="folio-link inline-block mt-5" href="https://github.com/mateonunez/dotfiles">
             My dotfiles
@@ -76,17 +77,7 @@ export default function AboutPage() {
         </div>
         <Keyboard />
       </section>
-      <section className="folio-section grid gap-6 md:grid-cols-[2fr_3fr]">
-        <h2 className="folio-title">On my bookshelf</h2>
-        <ul className="divide-y">
-          {personal.bookshelf.map(({ label, author }) => (
-            <li key={label} className="flex py-5 flex-wrap items-baseline justify-between gap-2 first:pt-0">
-              <span className="font-display text-2xl font-medium tracking-tight">{label}</span>
-              <span className="text-muted-foreground">{author}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Bookshelf books={personal.bookshelf} />
     </div>
   );
 }

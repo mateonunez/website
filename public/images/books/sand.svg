@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 400" fill="#281e19">
+  <defs>
+    <path id="star" d="M0-12Q1-1 8 0 1 1 0 12-1 1-8 0-1-1 0-12Z"/>
+    <g id="rays">
+      <path d="M200 45v47m0-60v6m14 7-4 47m17-44-8 45m21-40-12 42m24-36-14 40m25-33-16 36m26-28-18 33m26-26-18 29m26-21-19 27m26-18-20 21m28-13-20 19m26-11-18 15m24-8-17 13m21-6-15 12m21-4-15 9m18-1-10 5" fill="none" stroke="#281e19" stroke-width="1.7"/>
+      <path d="M205 50l-2 36m16-34-4 35m17-30-6 33m17-28-8 32m18-26-10 29m19-23-12 25m20-18-12 22m20-15-13 18m20-10-12 14m20-6-13 12" fill="none" stroke="#281e19" stroke-width=".75"/>
+      <circle cx="200" cy="24" r="3.5"/>
+      <circle cx="257" cy="48" r="1.7"/>
+      <circle cx="305" cy="87" r="1.7"/>
+      <use xlink:href="#star" x="285" y="52"/>
+      <use xlink:href="#star" x="352" y="128"/>
+    </g>
+    <g id="lid">
+      <path d="M13 200Q200 3 387 200Q200 40 13 200Z"/>
+      <path d="M20 200Q200 51 380 200Q200 62 20 200ZM25 200Q200 75 375 200Q200 83 25 200Z"/>
+      <path d="M34 200Q200 92 366 200Q200 99 34 200ZM44 200Q200 108 356 200Q200 114 44 200ZM56 200Q200 125 344 200Q200 131 56 200ZM68 200Q200 142 332 200Q200 146 68 200ZM80 200Q200 158 320 200Q200 161 80 200Z"/>
+      <use xlink:href="#rays"/>
+      <use xlink:href="#rays" transform="translate(400) scale(-1 1)"/>
+    </g>
+    <g id="sky">
+      <use xlink:href="#star" x="172" y="144"/>
+      <use xlink:href="#star" x="258" y="187"/>
+      <circle cx="146" cy="165" r="1.8"/>
+      <circle cx="232" cy="151" r="1.3"/>
+      <circle cx="178" cy="168" r="1.4"/>
+      <circle cx="246" cy="148" r="1.6"/>
+      <circle cx="212" cy="139" r="2.1"/>
+      <circle cx="228" cy="178" r="1.5"/>
+      <circle cx="162" cy="182" r="2.4"/>
+      <circle cx="156" cy="155" r=".9"/>
+      <circle cx="188" cy="125" r="1.1"/>
+      <circle cx="190" cy="159" r=".9"/>
+      <circle cx="197" cy="152" r="1.5"/>
+      <circle cx="131" cy="197" r="1.7"/>
+      <circle cx="271" cy="172" r="1.5"/>
+      <circle cx="277" cy="194" r="1"/>
+    </g>
+    <pattern id="bands" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(18)">
+      <path d="M0 1h4" stroke="#281e19" stroke-width="1.6"/>
+    </pattern>
+    <clipPath id="iris">
+      <circle cx="200" cy="200" r="84"/>
+    </clipPath>
+  </defs>
+  <use xlink:href="#lid"/>
+  <use xlink:href="#lid" transform="rotate(180 200 200)"/>
+  <g transform="translate(200 200)" fill="none" stroke="#281e19">
+    <circle r="91" fill="#e7d6ac" stroke-width="2"/>
+    <circle r="87.5"/>
+    <circle r="84" fill="#281e19"/>
+    <ellipse rx="174" ry="33" transform="rotate(-37)" stroke-width="1.5"/>
+    <ellipse rx="142" ry="36" transform="rotate(60)"/>
+  </g>
+  <g clip-path="url(#iris)" fill="#f3e5bd">
+    <use xlink:href="#sky"/>
+    <use xlink:href="#sky" transform="rotate(180 200 200)"/>
+    <g transform="translate(200 200)" stroke="#f3e5bd" fill="none">
+      <circle r="64" stroke-dasharray="1 4"/>
+      <circle r="49" stroke-dasharray="2 3"/>
+      <ellipse rx="174" ry="33" transform="rotate(-37)" stroke-width="1.6"/>
+      <ellipse rx="142" ry="36" transform="rotate(60)"/>
+      <ellipse rx="80" ry="19" transform="rotate(12)"/>
+      <ellipse rx="75" ry="23" transform="rotate(-76)" stroke-width="1.6"/>
+    </g>
+    <path d="M219 121a13 13 0 1 0 18 13 11 11 0 0 1-18-13Z"/>
+    <circle cx="152" cy="204" r="6"/>
+    <circle cx="236" cy="234" r="4"/>
+    <circle cx="216" cy="251" r="3" fill="#e04b26"/>
+    <circle cx="154" cy="239" r="4.3" fill="#e04b26"/>
+    <circle cx="200" cy="200" r="29" stroke="#f3e5bd" stroke-width="1.5" fill="#281e19"/>
+    <circle cx="200" cy="200" r="24" fill="#df4824"/>
+    <use xlink:href="#star" x="200" y="200"/>
+  </g>
+  <circle cx="328" cy="100" r="14" fill="#df4824" stroke="#281e19" stroke-width="1.6"/>
+  <circle cx="77" cy="310" r="20" fill="#e7d6ac" stroke="#281e19" stroke-width="2"/>
+  <circle cx="77" cy="310" r="20" fill="url(#bands)"/>
+  <path d="M73 291Q94 312 69 328A20 20 0 1 0 73 291Z"/>
+  <circle cx="347" cy="200" r="4" fill="#df4824"/>
+  <circle cx="53" cy="200" r="4" fill="#df4824"/>
+</svg>

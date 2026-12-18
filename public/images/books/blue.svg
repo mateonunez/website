@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 400" fill="#132633">
+  <defs>
+    <pattern id="shade" patternUnits="userSpaceOnUse" width="4" height="4">
+      <path d="M1 0v4" stroke="#132633" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="books" patternUnits="userSpaceOnUse" width="17" height="15">
+      <path d="M0 0h17v15H0z"/>
+      <path d="M1 13V2m2 11V4m3 9V2m4 11L8 4m5 9V1m2 12V3M0 14h17" fill="none" stroke="#b1cdda" stroke-width=".8"/>
+    </pattern>
+    <g id="step" stroke="#132633" stroke-width="1" stroke-linejoin="round">
+      <path fill="#b1cdda" d="M0 0l-43.3 25v-10L0-10Z"/>
+      <path fill="url(#shade)" d="M0 0l-43.3 25v-10L0-10Z"/>
+      <path d="M0-10l-43.3 25-8.66-5 43.3-25Z"/>
+      <path d="M-1-8l-41 23.67" stroke="#b1cdda" fill="none"/>
+    </g>
+    <g id="flight">
+      <use xlink:href="#step"/>
+      <use xlink:href="#step" x="-8.66" y="-15"/>
+      <use xlink:href="#step" x="-17.32" y="-30"/>
+      <use xlink:href="#step" x="-25.98" y="-45"/>
+      <use xlink:href="#step" x="-34.64" y="-60"/>
+    </g>
+    <g id="wing">
+      <path d="M38.92 107 200 200V386L38.92 293Z" fill="#b1cdda" stroke="#132633" stroke-width="1.5"/>
+      <g transform="matrix(.866 .5 0 1 38.92 107)">
+        <path d="M0 0h186v9H0zM0 11h186v2H0z"/>
+        <path d="M0 16h186v170H0z" fill="url(#shade)"/>
+        <path d="M5 19h94v60H5z" fill="url(#books)"/>
+        <path d="M4 20h96v58H4zM34 22v40M67 22v40" fill="none" stroke="#132633" stroke-width="3"/>
+        <path d="M106 100V53a36 36 0 0 1 72 0V146Z"/>
+        <path d="M110 100V54a32 32 0 0 1 64 0V146Z" fill="#b1cdda"/>
+        <path d="M117 102V61a31 31 0 0 1 54-21V146Z"/>
+        <path d="M151 91V65a10 10 0 0 1 20 0v40Z" fill="#b1cdda"/>
+        <path d="M6 97h50v83H6z"/>
+        <path d="M0 186v-72a30 30 0 0 1 60 0v72Z"/>
+        <path d="M4 186v-72a26 26 0 0 1 52 0v72Z" fill="#b1cdda"/>
+        <path d="M13 186v-65a23 23 0 0 1 40-16v81Z"/>
+        <path d="M28 181v-52a16 16 0 0 1 25-14v66Z" fill="url(#books)"/>
+        <path d="M64 184v-57a27 27 0 0 1 54 0v57Z"/>
+        <path d="M69 184v-56a22 22 0 0 1 44 0v56Z" fill="url(#books)"/>
+        <path d="M120 144h65v38h-65Z"/>
+      </g>
+      <path d="M156.7 361 200 336V386Z"/>
+      <path d="M39 183 82.3 158 104.74 171 61.44 196Z" fill="#b1cdda" stroke="#132633"/>
+      <path d="M39 183 61.44 196 156.7 361 39 293Z" fill="none" stroke="#132633"/>
+      <path d="M39 183 61.44 196 156.7 361 54 202 39 193Z"/>
+      <g transform="translate(200 336)">
+        <use xlink:href="#flight"/>
+        <use xlink:href="#flight" x="-43.3" y="-75"/>
+        <use xlink:href="#step" x="-86.6" y="-150"/>
+      </g>
+    </g>
+  </defs>
+  <use xlink:href="#wing"/>
+  <use xlink:href="#wing" transform="rotate(120 200 200)"/>
+  <use xlink:href="#wing" transform="rotate(240 200 200)"/>
+  <path d="M151 91V65a10 10 0 0 1 20 0v40Z" transform="matrix(.866 .5 0 1 38.92 107)" fill="#d53b1f"/>
+  <path d="M60 183l13-10 5 1-13 9Z" opacity=".8"/>
+  <g fill="#e83c1a" stroke="#132633" stroke-width="1">
+    <circle cx="61" cy="151" r="3.7"/>
+    <path d="M58 156q4-3 7 0l5 17H56Z"/>
+    <path d="M59 173v10h2l2-10 2 10h2l-1-10Z" fill="#132633"/>
+  </g>
+</svg>

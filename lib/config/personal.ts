@@ -148,14 +148,48 @@ export const personal = {
   languagesSpoken: ['Italian', 'Spanish', 'English'],
 
   bookshelf: [
-    { label: 'AI Engineering', description: 'A pragmatic playbook for production LLMs', author: 'Chip Huyen' },
-    { label: 'Siddhartha', description: 'A clean cut toward stillness', author: 'Hermann Hesse' },
     {
-      label: 'Ficciones',
-      description: 'A labyrinth of infinite possibilities, a mirror of the mind',
-      author: 'Jorge Luis Borges',
+      label: 'Lo straniero',
+      author: 'Albert Camus',
+      lang: 'it',
+      spine: 'charcoal',
+      art: 'A lone figure casts a long shadow on a beach beneath an enormous red sun.',
     },
-    { label: 'Infocracy', description: 'Information power and soft control, tightly argued', author: 'Byung-Chul Han' },
+    {
+      label: 'Finzioni',
+      author: 'Jorge Luis Borges',
+      lang: 'it',
+      spine: 'blue',
+      art: 'A tiny red figure climbs a staircase in a library that loops back on itself.',
+    },
+    {
+      label: 'L’Aleph',
+      author: 'Jorge Luis Borges',
+      lang: 'it',
+      spine: 'sand',
+      art: 'An eye holds an entire solar system in its iris.',
+    },
+    {
+      label: 'Cien años de soledad',
+      author: 'Gabriel García Márquez',
+      lang: 'es',
+      spine: 'black',
+      art: 'Golden butterflies rise from a tangle of tropical leaves.',
+    },
+    {
+      label: 'La società della stanchezza',
+      author: 'Byung-Chul Han',
+      lang: 'it',
+      spine: 'jade',
+      art: 'A face dissolves into a series of profiles beneath a clock.',
+    },
+    {
+      label: 'AI Engineering',
+      author: 'Chip Huyen',
+      lang: 'en',
+      spine: 'white',
+      art: 'Three layers of a machine float apart, exposing a network of red nodes.',
+    },
   ],
 };
 
