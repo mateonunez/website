@@ -1,4 +1,3 @@
-import { createContext, type ReactNode, useContext } from 'react';
 import type { LastActivitiesData, NormalizedGitHubUser } from '@/types/github';
 import type { NormalizedCurrentlyPlaying, NormalizedRecentlyPlayed, TopArtist, TopTrack } from '@/types/spotify';
 
@@ -30,31 +29,4 @@ export type DataSources = {
 
 export interface TerminalTools {
   clearLines: () => void;
-}
-
-export interface CommandContextType {
-  dataSources: DataSources;
-  tools: TerminalTools;
-}
-
-const CommandContext = createContext<CommandContextType>({
-  dataSources: {
-    spotify: { data: null },
-    github: { data: null },
-  } as DataSources,
-  tools: { clearLines: () => {} },
-});
-
-export const useCommandContext = () => useContext(CommandContext);
-
-export function CommandContextProvider({
-  children,
-  dataSources,
-  tools,
-}: {
-  children: ReactNode;
-  dataSources: DataSources;
-  tools: TerminalTools;
-}) {
-  return <CommandContext.Provider value={{ dataSources, tools }}>{children}</CommandContext.Provider>;
 }

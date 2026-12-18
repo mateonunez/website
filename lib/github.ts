@@ -175,7 +175,7 @@ class GitHubClient {
                       bio
                       login
                       url
-                      repositories(first: 3, orderBy: { field: STARGAZERS, direction: DESC }) {
+                      repositories(first: 3, privacy: PUBLIC, orderBy: { field: STARGAZERS, direction: DESC }) {
                         edges {
                           node {
                             ...RepositoryFields
@@ -231,12 +231,13 @@ class GitHubClient {
     }
   }
 
-  async getReadme(): Promise<GitHubReadmeResponse['repository']['readme']> {
+  async getReadme(): Promise<GitHubReadmeResponse['repository']['readme'] | null> {
     try {
       const { repository } = await this.fetchWithCache<GitHubReadmeResponse>(
         `
           query ($username: String!, $repo: String!) {
             repository(owner: $username, name: $repo) {
+              isPrivate
               readme: object(expression: "main:README.md") {
                 ... on Blob {
                   text
@@ -250,7 +251,7 @@ class GitHubClient {
           repo: personal.social.github,
         },
       );
-      return repository.readme;
+      return repository?.isPrivate === false ? repository.readme : null;
     } catch (error) {
       console.error('Error fetching GitHub README:', error);
       throw new GitHubError('Failed to fetch GitHub README');
@@ -399,13 +400,11 @@ class GitHubClient {
   }
 }
 
-const githubClient = new GitHubClient({
-  token: process.env.GITHUB_TOKEN as string,
-  username: personal.social.github,
-});
+// Static pages should build even when the optional GitHub integration is offline.
+const token = process.env.GITHUB_TOKEN;
+const githubClient = token ? new GitHubClient({ token, username: personal.social.github }) : null;
 
-// Server-side cache wrappers for request deduplication
-export const getProfile = cache(() => githubClient.getProfile());
-export const getReadme = cache(() => githubClient.getReadme());
-export const getRepository = cache((repository: string) => githubClient.getRepository(repository));
-export const getLastActivities = cache(() => githubClient.getLastActivities());
+export const getProfile = cache(async () => githubClient?.getProfile());
+export const getReadme = cache(async () => githubClient?.getReadme());
+export const getRepository = cache(async (repository: string) => githubClient?.getRepository(repository));
+export const getLastActivities = cache(async () => githubClient?.getLastActivities());

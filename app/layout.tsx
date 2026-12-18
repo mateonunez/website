@@ -1,6 +1,6 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import dynamic from 'next/dynamic';
-import { Hanken_Grotesk, Inter, Prompt } from 'next/font/google';
+import localFont from 'next/font/local';
 import type * as React from 'react';
 import './../styles/global.css';
 
@@ -11,8 +11,9 @@ import { AnalyticsTracker } from '@/components/providers/analytics-tracker';
 import { ThemeProvider } from '@/components/providers/theme-provider';
 import { UIProvider } from '@/components/providers/ui-provider';
 import { JsonLdScript } from '@/components/seo/json-ld-script';
-import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
+import { TooltipProvider } from '@/components/ui/tooltip';
 import meta from '@/lib/config/metadata';
+import personal from '@/lib/config/personal';
 import { getOrganizationSchema, getPersonSchema, getWebSiteSchema } from '@/lib/seo/json-ld';
 import { cn } from '@/lib/utils';
 
@@ -20,34 +21,22 @@ const MotionProvider = dynamic(() =>
   import('@/components/providers/motion-provider').then((mod) => mod.MotionProvider),
 );
 
-const AppSidebar = dynamic(() => import('@/components/mate/app-sidebar').then((mod) => mod.AppSidebar));
-
-const GithubStarBanner = dynamic(() =>
-  import('@/components/mate/github-star-banner').then((mod) => mod.GithubStarBanner),
-);
-
 const Toaster = dynamic(() => import('@/components/ui/sonner').then((mod) => mod.Toaster));
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
+const sans = localFont({
+  src: './fonts/geist-latin.woff2',
+  variable: '--font-geist',
+  weight: '100 900',
 });
 
-const hankenGrotesk = Hanken_Grotesk({
-  subsets: ['latin'],
-  variable: '--font-hanken',
-  display: 'swap',
-});
-
-const prompt = Prompt({
-  subsets: ['latin'],
-  variable: '--font-prompt',
-  display: 'swap',
-  weight: '400',
+const display = localFont({
+  src: './fonts/space-grotesk-latin.woff2',
+  variable: '--font-space',
+  weight: '300 700',
 });
 
 export const metadata: Metadata = meta;
+export const viewport: Viewport = { themeColor: personal.amber, colorScheme: 'light dark' };
 
 const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
 
@@ -63,7 +52,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://avatars.githubusercontent.com" crossOrigin="anonymous" />
         <link rel="alternate" type="application/rss+xml" title="Mateo Nunez's Blog" href="/api/rss" />
       </head>
-      <body className={cn(inter.variable, hankenGrotesk.variable, prompt.variable, 'font-sans', 'antialiased')}>
+      <body className={cn(sans.variable, display.variable, 'font-sans', 'antialiased')}>
         {/* GTM noscript fallback: required immediately after opening body */}
         {gtmId ? (
           <noscript>
@@ -80,28 +69,32 @@ export default function RootLayout({
           <MotionProvider>
             <AnalyticsProvider>
               <AnalyticsTracker />
-              <SidebarProvider>
-                <AppSidebar />
-
+              <TooltipProvider delayDuration={0}>
                 <UIProvider>
-                  <SidebarInset className="flex flex-col">
+                  <div className="flex min-h-svh flex-col">
                     <a
                       href="#main-content"
                       className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground focus:text-sm focus:font-medium focus:shadow-lg"
                     >
                       Skip to main content
                     </a>
+                    <svg aria-hidden="true" width="0" height="0" className="absolute">
+                      <defs>
+                        <filter id="amber-ink" colorInterpolationFilters="sRGB">
+                          <feColorMatrix values="1 0 0 0 0   0.53 0.47 0 0 0   0 0 1 0 0   0 0 0 1 0" />
+                        </filter>
+                      </defs>
+                    </svg>
                     <TopNavbar />
-                    <GithubStarBanner />
 
-                    <main id="main-content" className="flex-1">
+                    <main id="main-content" tabIndex={-1} className="flex-1">
                       {children}
                     </main>
 
                     <Footer />
-                  </SidebarInset>
+                  </div>
                 </UIProvider>
-              </SidebarProvider>
+              </TooltipProvider>
             </AnalyticsProvider>
             <JsonLdScript data={getPersonSchema()} />
             <JsonLdScript data={getWebSiteSchema()} />

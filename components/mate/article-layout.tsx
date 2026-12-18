@@ -1,31 +1,25 @@
+import { ArrowLeft, ArrowRight, ArrowUp } from 'lucide-react';
+import localFont from 'next/font/local';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArticleComments } from '@/components/mate/article-comments';
 import { ArticleSeriesNav } from '@/components/mate/article-series-nav';
-import { Main } from '@/components/mate/main';
-import { MDXLayout } from '@/components/mdx/layout';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
 import { ShareButton } from '@/components/ui/share-button';
 import type { ArticleSeries } from '@/lib/config/article-series';
-import { buildCanonicalUrl } from '@/lib/utils/sharing/url-builder';
-import type { Article } from '@/types/article';
+import { dateForHumans } from '@/lib/helpers/date';
+import type { Article, ArticleFrontmatter } from '@/types/article';
 import type { ShareableArticle } from '@/types/sharing';
 
+const reading = localFont({
+  src: '../../app/fonts/source-serif-4-latin.woff2',
+  weight: '200 900',
+  adjustFontFallback: 'Times New Roman',
+});
+
 interface ArticleLayoutProps {
-  title: string;
-  slug?: string;
-  date?: string;
-  readingTime?: number;
-  tags?: string[];
-  author?: {
-    name: string;
-    image: string;
-  };
-  description?: string;
-  image?: string;
-  relatedArticles?: Article[];
+  article: ArticleFrontmatter;
+  relatedArticles: Article[];
   series?: {
     seriesData: ArticleSeries;
     currentOrder: number;
@@ -33,22 +27,58 @@ interface ArticleLayoutProps {
   children: ReactNode;
 }
 
-export function ArticleLayout({
-  title,
-  slug,
-  date,
-  readingTime,
-  tags,
-  author,
-  description,
-  image,
-  relatedArticles,
-  series,
-  children,
-}: ArticleLayoutProps) {
+export function ArticleLayout({ article, relatedArticles, series, children }: ArticleLayoutProps) {
+  const { title, slug, date, readingTime, tags, author, description, image, inLanguage, permalink } = article;
+  const share: ShareableArticle = {
+    type: 'article',
+    url: permalink,
+    title,
+    description,
+    image,
+    tags,
+    author: author.name,
+    date,
+    readingTime,
+  };
   return (
-    <Main>
-      <div className="space-y-6 sm:space-y-8">
+    <div className="mx-auto w-[90%] max-w-[46rem] py-8 md:py-14">
+      <Link href="/blog" className="folio-link inline-flex items-center gap-2">
+        <ArrowLeft size={16} aria-hidden="true" />
+        All writing
+      </Link>
+      <article aria-labelledby="article-title">
+        <header className="mt-6 mb-8 border-b pb-6">
+          <h1
+            id="article-title"
+            tabIndex={-1}
+            lang={inLanguage}
+            className="scroll-mt-24 font-display text-balance text-[clamp(2rem,4.6vw,3.37rem)] leading-[1.09] font-bold tracking-[-.045em] [overflow-wrap:anywhere]"
+          >
+            {title}
+          </h1>
+          <div className="mt-6 flex items-center gap-3 text-sm text-muted-foreground">
+            <Avatar className="size-10">
+              <AvatarImage src={author.image} alt="" />
+              <AvatarFallback>{author.name[0]}</AvatarFallback>
+            </Avatar>
+            <div className="min-w-0">
+              <p className="font-medium text-foreground">{author.name}</p>
+              <p className="flex flex-wrap gap-x-3">
+                <time dateTime={date} lang={inLanguage}>
+                  {dateForHumans(date, inLanguage)}
+                </time>
+                <span>{readingTime} min read</span>
+              </p>
+            </div>
+            <ShareButton
+              className="ml-auto shrink-0 max-sm:size-11 max-sm:[&_span]:hidden max-sm:[&_svg]:mr-0"
+              content={share}
+              size="sm"
+              showLabel
+              showTooltip={false}
+            />
+          </div>
+        </header>
         {series && (
           <ArticleSeriesNav
             seriesName={series.seriesData.name}
@@ -56,150 +86,54 @@ export function ArticleLayout({
             articles={series.seriesData.articles}
           />
         )}
-
-        {(date || readingTime || tags || slug) && (
-          <div className="flex flex-col gap-4">
-            {(date || readingTime || slug) && (
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-                  {date && (
-                    <time dateTime={date}>
-                      {new Date(date).toLocaleDateString('en-US', {
-                        year: 'numeric',
-                        month: 'long',
-                        day: 'numeric',
-                      })}
-                    </time>
-                  )}
-                  {date && readingTime && <span aria-hidden="true">•</span>}
-                  {readingTime && (
-                    <span>
-                      <span className="sr-only">Estimated reading time:</span>
-                      {readingTime} min read
-                    </span>
-                  )}
-                </div>
-                {slug && (
-                  <ShareButton
-                    content={
-                      {
-                        type: 'article',
-                        url: buildCanonicalUrl('article', slug),
-                        title,
-                        description,
-                        image,
-                        tags,
-                        author: author?.name || 'Mateo Nunez',
-                        date: date || '',
-                        readingTime,
-                      } as ShareableArticle
-                    }
-                    variant="outline"
-                    size="sm"
-                    showLabel
-                    showTooltip={false}
-                  />
-                )}
-              </div>
-            )}
-            {tags &&
-              tags.length > 0 &&
-              (() => {
-                const MAX_VISIBLE_TAGS = 5;
-                const visibleTags = tags.slice(0, MAX_VISIBLE_TAGS);
-                const remainingTagsCount = tags.length - visibleTags.length;
-                return (
-                  <div className="flex flex-wrap gap-2">
-                    {visibleTags.map((tag) => (
-                      <Badge key={tag} variant="secondary" className="font-mono text-xs">
-                        {tag}
-                      </Badge>
-                    ))}
-                    {remainingTagsCount > 0 && (
-                      <Badge key="tags-overflow" variant="secondary" className="font-mono text-xs">
-                        +{remainingTagsCount}
-                      </Badge>
-                    )}
-                  </div>
-                );
-              })()}
-          </div>
+        <div lang={inLanguage} className={reading.className}>
+          {children}
+        </div>
+        {tags.length > 0 && (
+          <p lang={inLanguage} className="folio-label mt-10 text-pretty [overflow-wrap:anywhere]">
+            {tags.join(' · ')}
+          </p>
         )}
-
-        <MDXLayout>{children}</MDXLayout>
-
-        {author && (
-          <>
-            <Separator className="my-6 opacity-70" />
-            <div className="group relative overflow-hidden rounded-2xl border border-border/50 bg-card/40 p-6 backdrop-blur-md transition-all duration-500 hover:border-primary/30 hover:shadow-lg">
-              {/* Animated gradient background */}
-              <div className="absolute inset-0 opacity-60 transition-opacity duration-700 group-hover:opacity-80">
-                <div
-                  className="absolute inset-0 bg-[length:200%_200%]"
-                  style={{
-                    backgroundImage: `linear-gradient(135deg,
-              hsl(var(--primary)) / 0.1,
-              transparent 30%,
-              hsl(var(--primary)) / 0.1,
-              transparent 70%,
-              hsl(var(--primary)) / 0.1)`,
-                    animation: 'gradientAnimation 8s ease infinite',
-                  }}
-                />
-              </div>
-
-              {/* Glowing avatar container */}
-              <div className="relative flex items-center gap-5">
-                <div className="relative">
-                  <div className="absolute -inset-1.5 rounded-full bg-gradient-to-br from-primary/40 to-primary/20 opacity-80 blur-md transition-all duration-500 group-hover:opacity-100 group-hover:blur-lg" />
-                  <Avatar className="relative h-16 w-16 border-2 border-background shadow-lg">
-                    <AvatarImage src={author.image} alt={author.name} />
-                    <AvatarFallback className="bg-gradient-to-br from-primary/10 to-secondary text-foreground font-semibold">
-                      {author.name
-                        .split(' ')
-                        .map((n) => n[0])
-                        .join('')
-                        .toUpperCase()}
-                    </AvatarFallback>
-                  </Avatar>
-                </div>
-
-                <div className="flex-1 space-y-1">
-                  <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground/80 transition-colors group-hover:text-primary">
-                    Written by
-                  </p>
-                  <h3 className="text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-primary/90">
-                    {author.name}
-                  </h3>
-                </div>
-              </div>
-            </div>
-          </>
-        )}
-
-        {relatedArticles && relatedArticles.length > 0 && (
-          <>
-            <Separator className="my-6 opacity-70" />
-            <div className="space-y-4">
-              <h3 className="text-2xl font-bold">Related Articles</h3>
-              <div className="grid gap-4 md:grid-cols-3">
-                {relatedArticles.map((article) => (
-                  <Link
-                    key={article.frontmatter.slug}
-                    href={`/blog/${article.frontmatter.slug}`}
-                    className="flex flex-col gap-2 rounded-lg border p-4 hover:bg-muted/50"
-                  >
-                    <h4 className="font-bold">{article.frontmatter.title}</h4>
-                    <p className="text-sm text-muted-foreground">{article.frontmatter.description}</p>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </>
-        )}
-
-        {slug && <ArticleComments slug={slug} />}
-      </div>
-    </Main>
+      </article>
+      <nav
+        aria-label="After reading"
+        className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t pt-4 text-sm"
+      >
+        <Link href="/blog#archive" className="folio-link inline-flex min-h-11 items-center gap-2">
+          <ArrowLeft size={16} aria-hidden="true" />
+          All writing
+        </Link>
+        <a href="#article-title" className="folio-link inline-flex min-h-11 items-center gap-2">
+          Back to top
+          <ArrowUp size={16} aria-hidden="true" />
+        </a>
+      </nav>
+      {relatedArticles.length > 0 && (
+        <section className="mt-10">
+          <h2 className="folio-title mb-5">Read next</h2>
+          {relatedArticles.map(({ frontmatter }) => (
+            <Link
+              key={frontmatter.slug}
+              href={`/blog/${frontmatter.slug}`}
+              className="group flex items-center justify-between gap-5 border-t py-4"
+            >
+              <span>
+                <span
+                  lang={frontmatter.inLanguage}
+                  className="block text-pretty font-display text-xl font-bold tracking-tight group-hover:underline decoration-amber-500 decoration-2 underline-offset-4"
+                >
+                  {frontmatter.title}
+                </span>
+                <span className="folio-label">
+                  {frontmatter.readingTime} min read · {(frontmatter.inLanguage ?? 'en').split('-')[0].toUpperCase()}
+                </span>
+              </span>
+              <ArrowRight size={18} className="shrink-0" aria-hidden="true" />
+            </Link>
+          ))}
+        </section>
+      )}
+      <ArticleComments slug={slug} />
+    </div>
   );
 }

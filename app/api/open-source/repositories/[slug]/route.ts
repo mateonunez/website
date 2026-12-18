@@ -5,7 +5,7 @@ import type { GitHubRepositoryResponse } from '@/types/github';
 export async function GET(
   _: NextRequest,
   { params }: { params: Promise<{ slug: string }> },
-): Promise<NextResponse<GitHubRepositoryResponse | { error: string; extra?: unknown }>> {
+): Promise<NextResponse<GitHubRepositoryResponse | { error: string }>> {
   try {
     const repository = (await params).slug;
     if (!repository) {
@@ -15,15 +15,14 @@ export async function GET(
     const repositoryFetched = await getRepository(repository);
 
     if (!repositoryFetched) {
-      return NextResponse.json({ error: 'Github not available' }, { status: 500 });
+      return NextResponse.json({ error: 'GitHub not available' }, { status: 503 });
     }
 
     return NextResponse.json({ repository: repositoryFetched });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       {
         error: 'Something went wrong with GitHub.',
-        extra: error,
       },
       { status: 500 },
     );

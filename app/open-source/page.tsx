@@ -1,120 +1,89 @@
-import { Code, GitBranch, Github } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import type { Metadata } from 'next';
-import type { JSX } from 'react';
-import { memo, Suspense } from 'react';
-import { Main } from '@/components/mate/main';
+import Link from 'next/link';
+import { Cover } from '@/components/mate/cover';
 import GitHubCommunityWrapper from '@/components/mate/open-source/github-community.wrapper';
 import LastActivityWrapper from '@/components/mate/open-source/last-activity.wrapper';
-import { RepositoriesShowcaseSkeleton } from '@/components/mate/open-source/repositories-showcase.skeleton';
-import RepositoriesShowcaseWrapper from '@/components/mate/open-source/repositories-showcase.wrapper';
-import { PageHeader } from '@/components/mate/page-header';
+import RepositoriesShowcase from '@/components/mate/open-source/repositories-showcase.wrapper';
+import { ProjectPrint } from '@/components/mate/project-print';
 import { BreadcrumbSchema } from '@/components/seo/breadcrumb-schema';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
 import meta from '@/lib/config/metadata';
+import personal from '@/lib/config/personal';
 import { getPageMetadata } from '@/lib/seo/share-metadata';
 
 export const metadata: Metadata = getPageMetadata('/open-source', {
-  title: 'Open Source Projects & Contributions',
-  description: `What open source projects does ${meta.author.name} work on? Explore TypeScript/JavaScript libraries, Node.js tools, AI projects, and community contributions. Find featured repositories, recent activity, and ways to collaborate.`,
-  keywords: [
-    ...meta.keywords,
-    'open source',
-    'github',
-    'projects',
-    'contributions',
-    'npm packages',
-    'typescript libraries',
-    'node.js tools',
-  ],
+  title: 'Open source',
+  description:
+    'What I use to keep track of coding agents, check their work and step away from my Mac. Try OpenTimeline, Pitwall and my agent skills.',
+  keywords: [...meta.keywords, 'open source', 'GitHub', 'OpenTimeline', 'Pitwall', 'agent skills'],
 });
 
-const Header = memo(() => (
-  <PageHeader
-    title="Open Source"
-    subtitle="Projects, contributions and activity"
-    asHeading
-    icon={<Github className="h-6 w-6 text-amber-500" />}
-    breadcrumbItems={[
-      {
-        label: 'Open Source',
-        href: '/open-source',
-      },
-    ]}
-  />
-));
+const github = `https://github.com/${personal.social.github}`;
+const guides: Record<(typeof personal.projects)[number]['slug'], { label: string; href: string }> = {
+  opentimeline: { label: 'Read the story', href: '/blog/opentimeline' },
+  pitwall: { label: 'Watch the walkthrough', href: `${github}/pitwall/blob/main/preview/pitwall-dashboard.mp4` },
+  skills: { label: 'Try a skill', href: `${github}/skills#try-one` },
+  ait: { label: 'Run it locally', href: `${github}/ait#quick-start` },
+  qwentum: { label: 'Compare two runs', href: `${github}/qwentum#did-the-model-fix-a-mistake-or-finally-finish` },
+  still: { label: 'Read the story', href: '/blog/still-a-little-space-to-step-away' },
+};
 
-const OpenSourceIntro = memo(() => (
-  <Card className="bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border border-border/50">
-    <CardHeader className="p-4 md:p-6">
-      <CardTitle className="text-xl md:text-2xl flex items-center gap-2 font-hanken">
-        <Github className="h-5 w-5 md:h-6 md:w-6 text-amber-500" />
-        Code
-      </CardTitle>
-    </CardHeader>
-    <CardContent className="p-4 md:p-6 pt-0">
-      <div className="prose prose-sm md:prose-base dark:prose-invert max-w-none">
-        <p className="text-base text-muted-foreground leading-relaxed mb-6">
-          Open source isn’t just about code for me—it's about community, creativity, and the pure joy of helping others.
-          I've contributed to and maintained a bunch of projects that scratch my own itch and (hopefully) help others,
-          too. Check out some of my favorite contributions below—feel free to star, fork, or open a PR. 🚀
-        </p>
-      </div>
-    </CardContent>
-  </Card>
-));
-
-const FeaturedRepositories = memo(() => (
-  <div className="space-y-4">
-    <h2 className="text-xl font-semibold flex items-center gap-2 font-hanken">
-      <Code className="h-5 w-5 text-amber-500" />
-      Featured Projects
-    </h2>
-    <Suspense fallback={<RepositoriesShowcaseSkeleton />}>
-      <RepositoriesShowcaseWrapper featured limit={4} />
-    </Suspense>
-  </div>
-));
-
-const GitHubActivity = memo(() => (
-  <div className="space-y-4">
-    <h2 className="text-xl font-semibold flex items-center gap-2 font-hanken">
-      <GitBranch className="h-5 w-5 text-amber-500" />
-      Recent Activity
-    </h2>
-    <LastActivityWrapper />
-  </div>
-));
-
-const GitHubCommunity = memo(() => (
-  <div className="space-y-4">
-    <h2 className="text-xl font-semibold font-bungee">Community 🌟</h2>
-    <Separator className="my-2" />
-    <GitHubCommunityWrapper />
-  </div>
-));
-
-export default function OpenSourcePage(): JSX.Element {
+export default function OpenSourcePage() {
   return (
     <>
-      <BreadcrumbSchema items={[{ name: 'Open Source', href: '/open-source' }]} />
-      <Header />
-      <Main>
-        <div className="space-y-8">
-          <OpenSourceIntro />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-8 space-y-8">
-              <FeaturedRepositories />
-            </div>
-            <div className="lg:col-span-4 space-y-8">
-              <GitHubCommunity />
-            </div>
-            <div className="lg:col-span-12 space-y-8">
-              <GitHubActivity />
-            </div>
-          </div>
+      <BreadcrumbSchema items={[{ name: 'Open source', href: '/open-source' }]} />
+      <Cover
+        title="Open source"
+        image="atelier"
+        alt="Neo inspecting the moving parts of a computer."
+        intro="I used to jump between tmux panes to see which agent needed me. Then I’d go digging through chat logs to find the test results. That’s how I ended up building Pitwall and OpenTimeline."
+      >
+        <Link className="folio-button" href="/blog/opentimeline/story">
+          OpenTimeline demo
+        </Link>
+        <Link className="folio-link" href="/open-source/projects">
+          All projects
+        </Link>
+      </Cover>
+      <section className="folio-section">
+        <h2 className="folio-title">What I work on</h2>
+        <div className="mt-7 grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {personal.projects.map(({ name, slug, art, text }) => (
+            <article key={slug} className="flex flex-col gap-3">
+              <a className="group" href={`${github}/${slug}`}>
+                <ProjectPrint art={art} />
+                <h3 className="mt-4 flex items-center justify-between [overflow-wrap:anywhere] font-display text-2xl font-bold tracking-tight group-hover:underline underline-offset-4">
+                  {name}
+                  <ArrowUpRight aria-hidden size={19} />
+                </h3>
+              </a>
+              <p className="grow text-muted-foreground leading-relaxed">{text}</p>
+              <Link className="folio-link self-start" href={guides[slug].href}>
+                {guides[slug].label}
+              </Link>
+            </article>
+          ))}
         </div>
-      </Main>
+      </section>
+      <section className="folio-section">
+        <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
+          <h2 className="folio-title">Recent pushes</h2>
+          <Link className="folio-link" href="/open-source/projects">
+            Browse repositories
+          </Link>
+        </div>
+        <RepositoriesShowcase limit={4} />
+      </section>
+      <div className="folio-section grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+        <section>
+          <h2 className="folio-title mb-5">GitHub activity</h2>
+          <LastActivityWrapper />
+        </section>
+        <section>
+          <h2 className="folio-title mb-5">Community</h2>
+          <GitHubCommunityWrapper />
+        </section>
+      </div>
     </>
   );
 }

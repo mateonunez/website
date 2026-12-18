@@ -1,22 +1,16 @@
-import { ArrowRight, CalendarDays } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardTitle } from '@/components/ui/card';
 import { ShareButton } from '@/components/ui/share-button';
 import { dateForHumans } from '@/lib/helpers/date';
 import { buildCanonicalUrl } from '@/lib/utils/sharing/url-builder';
 import type { ArticleFrontmatter } from '@/types/article';
 import type { ShareableArticle } from '@/types/sharing';
-import { AnimatedItem } from '../ui/animated-container';
 
 type ArticlePreviewProps = Pick<
   ArticleFrontmatter,
-  'author' | 'date' | 'title' | 'description' | 'image' | 'slug' | 'tags'
+  'author' | 'date' | 'title' | 'description' | 'image' | 'slug' | 'tags' | 'inLanguage' | 'readingTime'
 > & {
-  priority?: boolean;
+  featured: boolean;
 };
 
 export function ArticlePreview({
@@ -27,90 +21,71 @@ export function ArticlePreview({
   image,
   slug,
   tags,
-  priority = false,
+  inLanguage = 'en',
+  readingTime,
+  featured,
 }: ArticlePreviewProps) {
-  const MAX_VISIBLE_TAGS = 5;
-  const visibleTags = (tags ?? []).slice(0, MAX_VISIBLE_TAGS);
-  const remainingTagsCount = (tags?.length ?? 0) - visibleTags.length;
+  const share: ShareableArticle = {
+    type: 'article',
+    url: buildCanonicalUrl('article', slug),
+    title,
+    description,
+    image,
+    tags,
+    author: author.name,
+    date,
+    readingTime,
+  };
+
+  const language = inLanguage.split('-')[0];
+  const headingId = `title-${slug}`;
+
   return (
-    <Card className="w-full bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 card-hover-lift hover:border-amber-500/30 overflow-hidden">
-      <Link href={`/blog/${slug}`} className="block">
-        <div className="relative h-[200px] md:h-[260px] w-full overflow-hidden">
-          <div className="absolute inset-0 z-10 bg-gradient-to-t from-gray-900/80 to-gray-900/20" />
-          <Image
-            src={image}
-            alt={title}
-            fill
-            className="object-cover transition-transform duration-500 hover:scale-105"
-            priority={priority}
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          />
-          <div className="absolute inset-x-0 bottom-0 z-20 p-4 md:p-6">
-            <CardTitle className="line-clamp-2 text-lg md:text-xl text-white">{title}</CardTitle>
+    <article data-language={language} className="@container flex items-start gap-2 border-t py-6 sm:gap-6 sm:py-8">
+      <Link
+        href={`/blog/${slug}`}
+        aria-labelledby={headingId}
+        className="group grid min-w-0 flex-1 items-center gap-2 @xl:grid-cols-[9rem_minmax(0,1fr)] @xl:gap-7 @4xl:grid-cols-[14rem_minmax(0,1fr)]"
+      >
+        <Image
+          src={image}
+          alt=""
+          width={400}
+          height={225}
+          sizes="(max-width: 639px) 1px, (max-width: 1023px) 144px, 224px"
+          className="hidden aspect-video w-full rounded-md object-cover @xl:block"
+        />
+        <div>
+          <div className="folio-label flex flex-wrap items-center gap-x-3 gap-y-1">
+            <time dateTime={date} lang={inLanguage}>
+              {dateForHumans(date, inLanguage)}
+            </time>
+            <span>{readingTime} min read</span>
+            <span className="text-primary">{language.toUpperCase()}</span>
           </div>
+          <h2
+            id={headingId}
+            lang={inLanguage}
+            className="my-2 text-pretty [overflow-wrap:anywhere] font-display text-2xl font-bold leading-tight tracking-tight group-hover:underline decoration-amber-500 decoration-2 underline-offset-4 lg:text-3xl"
+          >
+            {title}
+          </h2>
+          {featured && (
+            <p lang={inLanguage} className="max-w-[65ch] text-pretty text-muted-foreground leading-relaxed mb-3">
+              {description}
+            </p>
+          )}
+          <p className="text-sm text-muted-foreground">
+            {author.name}
+            {tags.length > 0 && (
+              <span lang={inLanguage} className="ml-3 [overflow-wrap:anywhere]">
+                {tags.slice(0, 3).join(' · ')}
+              </span>
+            )}
+          </p>
         </div>
       </Link>
-
-      <CardContent className="flex flex-col gap-6 p-4 md:p-6">
-        <div className="flex items-center gap-4">
-          <Avatar className="h-10 w-10">
-            <AvatarImage src={author.image} alt={author.name} />
-            <AvatarFallback>{author.name[0]}</AvatarFallback>
-          </Avatar>
-          <div className="flex flex-col gap-1">
-            <p className="text-sm font-medium leading-none">{author.name}</p>
-            <div className="flex items-center gap-1 text-xs md:text-sm text-muted-foreground">
-              <CalendarDays className="h-3 w-3" />
-              <time dateTime={date}>{dateForHumans(date)}</time>
-            </div>
-          </div>
-        </div>
-
-        <CardDescription className="line-clamp-2 text-sm md:text-base">{description}</CardDescription>
-
-        {tags && tags.length > 0 && (
-          <div className="flex flex-wrap gap-2">
-            {visibleTags.map((tag) => (
-              <Badge key={tag} variant="secondary" className="font-mono text-xs">
-                {tag}
-              </Badge>
-            ))}
-            {remainingTagsCount > 0 && (
-              <Badge key="tags-overflow" variant="secondary" className="font-mono text-xs">
-                +{remainingTagsCount}
-              </Badge>
-            )}
-          </div>
-        )}
-
-        <AnimatedItem delay={0.3}>
-          <div className="flex justify-center items-center gap-2">
-            <Button variant="outline" asChild>
-              <Link href={`/blog/${slug}`}>
-                Read Full Article <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </Button>
-            <ShareButton
-              content={
-                {
-                  type: 'article',
-                  url: buildCanonicalUrl('article', slug),
-                  title,
-                  description,
-                  image,
-                  tags,
-                  author: author.name,
-                  date,
-                } as ShareableArticle
-              }
-              variant="outline"
-              size="icon"
-              showTooltip
-              tooltipText="Share article"
-            />
-          </div>
-        </AnimatedItem>
-      </CardContent>
-    </Card>
+      <ShareButton content={share} size="icon" tooltipText="Share article" />
+    </article>
   );
 }

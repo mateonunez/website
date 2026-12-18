@@ -15,9 +15,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     {
       url: new URL('/', config.baseUrl).toString(),
-      lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 1,
+      lastModified: listed[0]?.frontmatter.date,
     },
     {
       url: new URL('/blog', config.baseUrl).toString(),
@@ -26,21 +26,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     ...articles,
+    { url: new URL('/about', config.baseUrl).toString(), changeFrequency: 'monthly', priority: 0.7 },
+    { url: new URL('/blog/opentimeline/story', config.baseUrl).toString(), changeFrequency: 'monthly', priority: 0.8 },
     {
       url: new URL('/open-source', config.baseUrl).toString(),
-      lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: new URL('/open-source/projects', config.baseUrl).toString(),
-      lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.7,
     },
     {
       url: new URL('/spotify', config.baseUrl).toString(),
-      lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 0.8,
     },

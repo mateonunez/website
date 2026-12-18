@@ -13,7 +13,7 @@ import type { Article, ArticleFrontmatter } from '@/types/article';
 export const getArticleSlugs = cache(async (): Promise<string[]> => {
   const fullPath = path.join(process.cwd(), './articles');
   const articles = readdirSync(fullPath);
-  const slugs = articles.filter((file) => /\.mdx?$/.test(file)).map((file) => file.replace(/\.mdx?$/, ''));
+  const slugs = articles.filter((file) => /\.mdx$/.test(file)).map((file) => file.replace(/\.mdx$/, ''));
   return slugs;
 });
 
@@ -65,7 +65,7 @@ export const getArticle = cache(async ({ slug }: { slug: string }): Promise<Arti
   return {
     content,
     frontmatter: {
-      title: frontmatter.title as string,
+      title: (frontmatter.title as string).replaceAll('`', ''),
       description: frontmatter.description as string,
       date: frontmatter.date ? new Date(frontmatter.date as string).toISOString() : new Date().toISOString(),
       updated: frontmatter.updated ? new Date(frontmatter.updated as string).toISOString() : undefined,
@@ -76,7 +76,7 @@ export const getArticle = cache(async ({ slug }: { slug: string }): Promise<Arti
       categories: (frontmatter.categories as string[]) || [],
       image: (frontmatter.image as string) || '/card.png',
       inLanguage: (frontmatter.schema as { inLanguage?: string } | undefined)?.inLanguage,
-      author: (frontmatter.author as ArticleFrontmatter['author']) || defaultAuthor,
+      author: { ...defaultAuthor, ...(frontmatter.author as Partial<ArticleFrontmatter['author']>) },
       translated: frontmatter.translated || false,
       unlisted: frontmatter.unlisted === true,
     },

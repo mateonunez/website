@@ -1,40 +1,67 @@
-# Personal Website
+# [mateonunez.co](https://mateonunez.co)
 
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/mateonunez/website)
-[![Vercel deployment](https://img.shields.io/github/deployments/mateonunez/mateonunez-website/production?label=vercel&logo=vercel&logoColor=white)](https://vercel.com/deployments/mateonunez-website)
-[![Next.js version](https://img.shields.io/github/package-json/dependency-version/mateonunez/mateonunez-website/next/main?color=F59E0B&label=next.js&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
-[![React version](https://img.shields.io/github/package-json/dependency-version/mateonunez/mateonunez-website/react/main?color=61dafb&label=react&logo=reactjs&logoColor=white)](https://reactjs.org/)
-[![GitHub repo size](https://img.shields.io/github/repo-size/mateonunez/mateonunez-website?color=f48041&label=repo%20size&logo=git&logoColor=white)](https://github.com/mateonunez/mateonunez-website)
-## Getting Started
+[![Mateo Nunez with Neo and Mio overlooking the mountains in the night theme](docs/home.jpg)](https://mateonunez.co)
 
-Activate corepack:
+Hello stranger! I’m Mateo. I build tools for the moment a coding agent says “done.”
 
-```
+[Review a sample change](https://mateonunez.co/blog/opentimeline/story) · [Browse my projects](https://mateonunez.co/open-source) · [Read the blog](https://mateonunez.co/blog) · [Listen along](https://mateonunez.co/spotify)
+
+## Three tests passed. Would you ship it?
+
+An agent says it fixed a bug that ate your offline edits. Pick what you’d check next in the [OpenTimeline story](https://mateonunez.co/blog/opentimeline/story). Then replay Rowan’s test. Keep an eye on the train time.
+
+The notes app is fictional. [OpenTimeline](https://github.com/mateonunez/opentimeline) is the tool I built to keep the original claim, the evidence and the reply together.
+
+A couple of things you can try while you’re here.
+
+- Type `hjkl` on a QWERTY keyboard in [my Colemak demo](https://mateonunez.co/about#keyboard). You’ll get `hnei`.
+- Pick a spine on [my bookshelf](https://mateonunez.co/about#bookshelf). I tried to pick just one Borges.
+- Choose **Italiano** in [Writing](https://mateonunez.co/blog#archive). [La Soglia Irrevocabile](https://mateonunez.co/blog/la-soglia-irrevocabile) starts with a printing mistake.
+
+## Run it locally
+
+Use Node.js 24 and the pnpm version pinned in [package.json](package.json).
+
+```sh
+git clone https://github.com/mateonunez/website.git
+cd website
 corepack enable
+pnpm install --frozen-lockfile
+NEXT_PUBLIC_BASE_URL=http://localhost:3000 pnpm dev
 ```
 
-Install dependencies:
+Open [localhost:3000](http://localhost:3000). The writing, illustrations and sample review work without credentials. For live GitHub and Spotify data, copy the relevant settings from [.env.local.example](.env.local.example) into `.env.local`. Comments and analytics are optional. Keep tokens server-side. The public base URL controls canonical links, RSS and share URLs.
 
+## Find your way around
+
+| Change | Start here | Check |
+| --- | --- | --- |
+| The homepage and projects | [Personal settings](lib/config/personal.ts) and [home](app/page.tsx) | Switch themes and resize the cover. |
+| A post | [Articles](articles) and [MDX parser](lib/articles/parser.ts) | Follow the archive link, then check [RSS](https://mateonunez.co/api/rss). |
+| The sample review | [Story](app/blog/opentimeline/story) | Try both versions using the keyboard with JavaScript off. |
+| A social preview | [Print renderer](lib/seo/share-print.tsx) and [section artwork](lib/seo/section-cards.ts) | Inspect the [home image](https://mateonunez.co/opengraph-image) and a long article title. |
+| A site skill | [Project skills](.agents/skills) | Run `pnpm sync:skills` to refresh local links. |
+
+The browser tab uses [one cat](public/favicon.svg) on a 16 px grid. The [masthead](public/mark.svg) gets both. Run `pnpm generate:icons` after changing either SVG. The build regenerates the manifest. Geist, Space Grotesk and Source Serif 4 ship with their [licenses](app/fonts).
+
+## Checks
+
+```sh
+pnpm lint
+node --test app/about/keyboard-layout.test.mjs
+pnpm exec tsx scripts/smoke-portfolio.ts
+pnpm exec tsx scripts/smoke-spotify.ts
+pnpm build
 ```
-pnpm install
+
+The two integration checks use fixtures. With the site running, check the actual HTML, sitemap, RSS and image bytes in another terminal. Replace the URL to test a Preview build.
+
+```sh
+pnpm exec tsx scripts/smoke-seo.ts http://localhost:3000
 ```
 
-Open [http://localhost:3000/](http://localhost:3000/). Pages will live-refresh when source files are changed.
-
-> Note: remember to set your environment variables in a `.env.local` file.
-
-## Skills
-
-Claude and Copilot skills live in `.agents/skills/` (tracked in git). They are synced as symlinks into `.claude/skills/` and `.github/prompts/`, and only these synced directories are excluded from git.
-
-Sync runs automatically on `pnpm install`. To sync manually:
-
-```
-pnpm sync:skills
-```
+For a visual change, show the page at phone and desktop widths and say which revision you tested. The [review skill](https://github.com/mateonunez/skills#try-one) is how I ask an agent to do that.
 
 ## License
 
-Site content is licensed under the [CC-BY-4.0](LICENSE), which means that you can copy, redistribute, remix, transform, and build upon the content for any purpose as long as you give appropriate credit.
-
-All other source in this repository is licensed under the [MIT](LICENSE-SOURCE).
+Site content is available under [CC BY 4.0](LICENSE). Source code is available under [MIT](LICENSE-SOURCE).

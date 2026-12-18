@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="#efc377">
+  <defs>
+    <path id="star" d="M0-10Q1-1 6 0 1 1 0 10-1 1-6 0-1-1 0-10"/>
+    <path id="leaf" d="M0 0Q-25-24 0-68 1-46 9-33 20-7 0 0Z"/>
+    <g id="frond">
+      <use href="#leaf"/>
+      <path d="M0 0Q-6-38 0-64M-2-9l-8-12m8 4 11-14m-12 5-7-11m7 4 8-8m-8 1-5-7m5 18 10-8m-9 24 11-13m-10 18L9-20m-11-3-9-8" stroke="#251e19" fill="none" stroke-width="1.6"/>
+    </g>
+    <g id="stem">
+      <path d="M0 0Q-4-78 30-120" fill="none" stroke="#efc377" stroke-width="2"/>
+      <use href="#frond" transform="translate(0 -8) rotate(-44) scale(.88)"/>
+      <use href="#frond" transform="translate(0 -12) rotate(40) scale(.68)"/>
+      <use href="#frond" transform="translate(4 -41) rotate(-24) scale(.76)"/>
+      <use href="#frond" transform="translate(5 -44) rotate(51) scale(.66)"/>
+      <use href="#frond" transform="translate(11 -73) rotate(-8) scale(.64)"/>
+      <use href="#frond" transform="translate(14 -78) rotate(59) scale(.57)"/>
+      <use href="#frond" transform="translate(21 -102) rotate(27) scale(.65)"/>
+    </g>
+    <g id="flower">
+      <path id="petal" d="M0 0Q-12-17-2-21 6-26 7-17 8-11 0 0"/>
+      <use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(120)"/>
+      <use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(240)"/>
+      <use href="#petal" transform="rotate(300)"/>
+      <circle r="8" fill="#251e19"/>
+      <circle r="4"/>
+    </g>
+    <g id="wing">
+      <path d="M0 2C23-39 105-105 135-93Q150-86 130-47C118-20 106-11 117 6Q126 21 112 31Q102 51 84 47L45 31Q22 25 0 2Z"/>
+      <path d="M0 6C19 7 76 24 94 42Q104 55 95 64Q99 81 83 81Q78 96 63 91Q49 103 41 96Q21 99 14 84Q0 75 4 58Z"/>
+      <g fill="#251e19">
+        <path d="M2 3Q40-54 106-78Q71-56 106-50Q90-49 90-36Q98-25 91-16Q79-8 90 2Q98 13 83 20L65 26Q25 23 2 3Z"/>
+        <path d="M9 10Q51 17 89 41L77 42Q64 42 65 56Q61 67 49 64L43 78Q32 86 23 74Q12 67 7 55Z"/>
+        <path d="M12-6Q78-87 134-86Q129-72 118-74L105-69Q82-61 121-64L106-58Q92-60 87-48L74-51Q45-39 12-6Z"/>
+        <path d="M17 76Q50 96 91 61Q80 82 66 81Q47 92 31 88ZM71-67l15 2 10-11ZM33-42l17 4-5-13ZM69-34l38 7-10 1Z"/>
+        <circle cx="114" cy="-47" r="6"/><circle cx="105" cy="-32" r="5"/>
+        <circle cx="101" cy="-18" r="4"/><circle cx="102" cy="-6" r="4"/>
+        <circle cx="106" cy="8" r="5"/><circle cx="78" cy="56" r="6"/>
+        <circle cx="50" cy="74" r="4"/>
+      </g>
+      <path d="M6 3Q24-24 74-48Q57-22 6 3ZM10 3Q63-35 79-47Q87-52 86-42Q81-29 10 3ZM24 0Q90-40 85-28Q81-14 24 0ZM15 5Q83-13 81-8Q95 0 53 3ZM18 8Q79 3 84 7Q94 17 68 19Q46 18 18 8ZM10 14Q50 22 62 35Q63 43 47 36ZM12 19Q51 41 57 50Q65 62 51 60Q40 56 12 19ZM10 22Q40 57 41 66Q41 76 30 72Q23 70 10 22ZM11 33Q26 69 14 59Z"/>
+      <g stroke="#251e19" fill="none" stroke-width="1.5">
+        <path d="M5 8Q71-46 127-77M6 7Q58-12 119-14M10 10Q64 7 117 24M7 6Q66 23 106 39M9 11Q43 30 93 47M6 15Q29 36 76 82M8 15Q30 66 41 95"/>
+        <path d="M71-61Q59-38 63-21Q58-6 71 20M58-45Q46-28 53-19Q49-5 56 9M24 37Q37 39 40 30"/>
+      </g>
+      <path d="M97-77Q124-91 132-84M84-70Q100-78 109-77M5-5Q28-48 91-82M5 1Q0-34 25-43" fill="none" stroke="#efc377" stroke-width="1.6"/>
+      <circle cx="25" cy="-43" r="2.3"/>
+      <g fill="#fff1a9">
+        <circle cx="114" cy="-47" r="2"/><circle cx="78" cy="56" r="2"/>
+        <circle cx="93" cy="31" r="3.5"/><circle cx="101" cy="27" r="3.5"/>
+        <circle cx="107" cy="20" r="3"/><circle cx="72" cy="85" r="2.5"/>
+        <circle cx="62" cy="88" r="2.5"/><circle cx="53" cy="91" r="2.5"/>
+      </g>
+    </g>
+    <g id="butterfly">
+      <use href="#wing"/><use href="#wing" transform="scale(-1 1)"/>
+      <path stroke="#251e19" stroke-width="2.5" d="M0-6Q14 2 0 54Q-14 2 0-6Z"/>
+      <circle cy="-5" r="5"/>
+    </g>
+    <g id="arc">
+      <use href="#stem" transform="translate(195 366) rotate(-72) scale(.95)"/>
+      <use href="#stem" transform="translate(88 342) rotate(-37) scale(.91)"/>
+      <use href="#frond" transform="translate(110 314) rotate(27) scale(.77)"/>
+      <use href="#flower" transform="translate(105 297) rotate(-21) scale(.82)"/>
+      <use href="#flower" transform="translate(42 314) scale(.63)"/>
+      <use href="#flower" transform="translate(65 352) scale(.49)"/>
+      <use href="#frond" transform="translate(68 370) rotate(82) scale(.76)"/>
+      <use href="#frond" transform="translate(48 265) rotate(-18) scale(.76)"/>
+      <use href="#frond" transform="translate(50 266) rotate(14) scale(.65)"/>
+      <path d="M31 278Q8 189 42 117M55 315Q54 278 89 250M193 366Q115 390 31 364" fill="none" stroke="#efc377" stroke-width="1.4"/>
+      <circle cx="89" cy="250" r="3.5"/>
+      <use href="#star" transform="translate(78 240) scale(.6)"/>
+      <use href="#star" transform="translate(48 188)"/>
+      <use href="#star" transform="translate(48 101) scale(.8)"/>
+      <use href="#star" transform="translate(130 63)"/>
+      <use href="#star" transform="translate(161 98) scale(.62)"/>
+      <use href="#star" transform="translate(146 34) scale(.55)"/>
+    </g>
+  </defs>
+
+  <circle cx="200" cy="184" r="126" stroke="#efc377" stroke-width="1.4" fill="none"/>
+  <circle cx="200" cy="184" r="119" stroke="#efc377" stroke-width="2.4" stroke-dasharray="1 5" fill="none"/>
+  <use href="#arc"/><use href="#arc" transform="translate(400) scale(-1 1)"/>
+  <use href="#butterfly" transform="translate(200 169)"/>
+  <use href="#butterfly" transform="translate(90 43) rotate(-22) scale(.21)"/>
+  <use href="#butterfly" transform="translate(311 41) rotate(32) scale(.22)"/>
+  <use href="#butterfly" transform="translate(202 101) rotate(16) scale(.17)"/>
+  <ellipse cx="198" cy="307" rx="33" ry="10" fill="#251e19"/>
+  <use href="#butterfly" transform="translate(194 302) rotate(-18) scale(.24)"/>
+  <path d="M200 40l-9-12 9-15 9 15Z"/>
+  <use href="#star" transform="translate(173 44) scale(.6)"/>
+  <use href="#star" transform="translate(227 44) scale(.6)"/>
+  <use href="#star" transform="translate(200 360) scale(1.7)"/>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <pattern id="salt" width="83" height="13" patternUnits="userSpaceOnUse">
+      <path fill="#fff1cd" d="M0 1h45L14 2H0M51 1h32v1ZM5 6l22-1 48 1-28 .8ZM32 10l18-1 22 1-28 .8ZM0 10h22L0 11M73 10h10v1Z"/>
+    </pattern>
+    <pattern id="stone" width="8" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+      <path fill="#313136" d="M1 0h1v18H1zm3 0 1 11 1-11ZM6 18l1-8 1 8Z"/>
+    </pattern>
+    <pattern id="sand" width="27" height="19" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+      <path stroke="#313136" stroke-linecap="round" d="M1 6h2m4 8h.4m12 1h4m-9-6h.2M12 2h3m8 2h.2"/>
+    </pattern>
+    <path id="ray" d="M200 6l.45 15h-.9Z"/>
+    <g id="rays">
+      <use href="#ray"/><use href="#ray" transform="rotate(3 200 142)"/>
+      <use href="#ray" transform="rotate(6 200 142)"/><use href="#ray" transform="rotate(9 200 142)"/>
+      <use href="#ray" transform="rotate(12 200 142)"/>
+    </g>
+    <g id="quarter">
+      <use href="#rays"/><use href="#rays" transform="rotate(15 200 142)"/>
+      <use href="#rays" transform="rotate(30 200 142)"/><use href="#rays" transform="rotate(45 200 142)"/>
+      <use href="#rays" transform="rotate(60 200 142)"/><use href="#rays" transform="rotate(75 200 142)"/>
+    </g>
+  </defs>
+
+  <g fill="#ff572c">
+    <use href="#quarter"/><use href="#quarter" transform="rotate(-90 200 142)"/>
+    <use href="#rays" transform="rotate(-105 200 142)"/><use href="#rays" transform="rotate(90 200 142)"/>
+    <path d="M107 212a116 116 0 1 1 186 0Z"/>
+  </g>
+  <g fill="#313136">
+    <path d="m105 202 186-1 14 2-172 1Zm13-5 119-1-76 2Zm80-6 81-1-4 1Zm-96 15 199-1v3H105Z"/>
+    <path d="M261 132q10-2 14 4 3-9 12-10-9 4-11 13-6-6-15-7Zm-18 17q6-2 10 1 3-6 9-6-6 2-8 8-5-3-11-3Z"/>
+  </g>
+
+  <path fill="url(#salt)" d="M20 212h360v70H20Z"/>
+  <path fill="#fff1cd" d="M23 212h354l-62 2H43Zm40 13 109 1-67 1ZM293 237l83-1-18 2ZM28 251l66-1 16-2 22 2 28-1-54 4Zm177 12 62-4 24 1 57-3-9 4-26-1-43 4Z"/>
+  <path fill="#ff572c" d="M124 213h151l-37 3 6 1-87 1 29-2Zm34 8 98-1-54 4 6 1-38-1Zm-14 8 103-2-29 3-52 2Zm46 4 57 1-67 3Zm-12 7 42-1-18 3-38 1Zm10 5 31-1-14 3-22 1Zm-7 6 30-2-8 3Z"/>
+  <path fill="#313136" d="M19 157l23 3 10 11 9 2 6 10 14 3 8 11 18 2 6 8 11 1 8 4 14 5-49 2-22-2-56 5ZM307 224l19-7 12-14 8-1 12-11 24-7v40Z"/>
+  <g fill="#fff1cd">
+    <path d="m19 157 23 3 10 11 9 2 6 10 14 3 8 11 18 2 6 8 11 1 8 4 14 5-18-1-10-5-8 1-12-9-16-2-17-12-6 2-13-15-17-10Z"/>
+    <path d="m19 166 20 5 8 12-15-5Zm14 15 16 6 7 11-2 5 23 9-35-8-4-10-18-8Zm30 14 14 9-11-2Zm17 9 18 4 8 7-14-2ZM20 219l43-3 19 3Zm287 5 19-7 12-14 8-1 12-11 24-7-17 9-13 14-7-1-10 10 2 3Zm40-4 16-18 17-6-16 12-6 11Z"/>
+  </g>
+  <path fill="url(#stone)" d="M18 157l44 16 12 16 72 29H18Zm283 67 83-42v45Z"/>
+
+  <path fill="#fff1cd" d="m16 276 35-6 56 1 39-9 41 2 7-3 21 3 39 1 27 5 40-3 25-6 33 4-2 51-40-3-19 12 25 3-62 8 21 6-84 10 38 3-76 10 16 2-78 10-49 3 46-17-44 1 42-13-54 4 46-18-70 2 38-13-46 6Z"/>
+  <path fill="url(#sand)" d="M19 279l83-3 57-9 66 8 138-8v62l-155 22-121 26 33-27-99-9Z"/>
+  <g fill="#313136">
+    <path d="m15 293 42-8 20 2-19 2 52 2-43 4 20 2-53 9 31-2-50 13ZM99 281l72-8-37 8Zm12-9 14-4 62-2-40 3Zm204 39 31-15 35-1v32l-72-6 44-9Z"/>
+    <path fill="#fff1cd" d="m169 258 39-2-9-3 15-3-7-2 9-5-7-3 8-1-5-6 10-3 15 1-7 5 7 2-7 3 2 3-4 3 14 2-9 4 15 3-17 1 11 8-36 4 3-9Z"/>
+    <path d="M219 288l-1-18-3-10-2 12-2-1 1-14 2-6 7-3v-4l-2-1-1-7 2-3 5-1 3 3-1 8-2 2 1 3 7 4 1 8 2 12-2 1-4-14-1 11 2 18 4 3-8-1-4-17-1 17-9 2Z"/>
+    <path d="m222 288-23 23-38 18-21 17-31 13-5 6-35 15-17 1 10-8 11-3 19-11 4-6 23-17-33 10 58-26 10-1 59-29 9-2-67 37 8-1 65-36 8 3-54 31 36-16-61 36 11-10-53 26 38-28 43-21Z"/>
+    <path d="m195 304 31-12-31 15Zm-62 14 51-19-34 11ZM82 361l-35 15 17-8Zm66-1 36-17 2 2Z"/>
+  </g>
+</svg>

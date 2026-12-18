@@ -1,0 +1,11 @@
+/* All links are in the initial document. Only offer filtering where the selection can take effect. */
+@supports not selector(:has(*)) {
+  .archive fieldset {
+    display: none;
+  }
+}
+
+.archive:has(input[value="en"]:checked) article:not([data-language="en"]),
+.archive:has(input[value="it"]:checked) article:not([data-language="it"]) {
+  display: none;
+}

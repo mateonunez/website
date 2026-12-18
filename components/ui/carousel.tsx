@@ -74,15 +74,28 @@ function Carousel({
 
   const handleKeyDown = React.useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
-      if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        scrollPrev();
-      } else if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        scrollNext();
+      if (event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      const target = event.target;
+      if (!api || !(target instanceof HTMLElement) || !event.currentTarget.contains(target)) return;
+      event.preventDefault();
+      const direction = event.key === 'ArrowRight' ? 1 : -1;
+      const slide = target.closest<HTMLElement>('[data-slot="carousel-item"]');
+      if (!slide) {
+        if (direction === 1) scrollNext();
+        else scrollPrev();
+        return;
       }
+
+      // Embla only follows focus after Tab. Keep arrow navigation in view too.
+      const slides = api.slideNodes();
+      const index = slides.indexOf(slide) + direction;
+      const next = slides[index]?.querySelector<HTMLElement>(target.closest('button') ? 'button' : 'a');
+      if (!next) return;
+      api.scrollTo(index, true);
+      next.focus({ preventScroll: true });
     },
-    [scrollPrev, scrollNext],
+    [api, scrollPrev, scrollNext],
   );
 
   React.useEffect(() => {
@@ -97,7 +110,8 @@ function Carousel({
     api.on('select', onSelect);
 
     return () => {
-      api?.off('select', onSelect);
+      api.off('select', onSelect);
+      api.off('reInit', onSelect);
     };
   }, [api, onSelect]);
 
@@ -116,7 +130,7 @@ function Carousel({
     >
       {/** biome-ignore lint/a11y/useSemanticElements: this is a carousel */}
       <div
-        onKeyDownCapture={handleKeyDown}
+        onKeyDown={handleKeyDown}
         className={cn('relative', className)}
         role="region"
         aria-roledescription="carousel"

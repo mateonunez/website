@@ -1,98 +1,82 @@
 'use client';
 
-import { Clock, Music } from 'lucide-react';
-import Link from 'next/link';
+import { Music } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { ShareButton } from '@/components/ui/share-button';
 import { trackContent, trackExternalLink } from '@/lib/analytics';
 import { formatDuration } from '@/lib/helpers/date';
-import { cn } from '@/lib/utils';
 import type { ShareableTrack } from '@/types/sharing';
+import type { NormalizedCurrentlyPlaying } from '@/types/spotify';
 
 interface FullPlayerProps {
-  currentlyPlaying: any;
+  currentlyPlaying: NormalizedCurrentlyPlaying;
   progress: number;
   simulatedTime: number;
 }
 
 export function FullPlayer({ currentlyPlaying, progress, simulatedTime }: FullPlayerProps) {
+  const { title, artist, album, thumbnail, url, duration } = currentlyPlaying;
   return (
-    <Card className="w-full bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border border-border/50 overflow-hidden">
-      <CardHeader className="p-3 sm:p-4 pb-0">
-        <CardTitle className="text-base sm:text-lg flex items-center justify-between gap-2 font-hanken">
-          <div className="flex items-center gap-2">
-            <Music className="h-5 w-5 text-amber-500" />
-            <span>Now Playing</span>
-          </div>
-          <ShareButton
-            content={
-              {
-                type: 'track',
-                url: currentlyPlaying.url,
-                title: currentlyPlaying.title,
-                description: `${currentlyPlaying.artist} • ${currentlyPlaying.album}`,
-                image: currentlyPlaying.thumbnail,
-                artist: currentlyPlaying.artist,
-                album: currentlyPlaying.album,
-                spotifyUrl: currentlyPlaying.url,
-                duration: currentlyPlaying.duration,
-              } as ShareableTrack
+    <section className="@container flex flex-wrap items-center gap-[min(4vw,1rem)] border-t py-6 md:gap-6">
+      <Avatar className="size-[min(18vw,4rem)] rounded-none @xl:size-24">
+        <AvatarImage src={thumbnail} alt={album ?? ''} className="object-cover" />
+        <AvatarFallback className="rounded-none">
+          <Music />
+        </AvatarFallback>
+      </Avatar>
+      <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+        <h2 className="folio-label flex items-center gap-2">
+          <span className="size-2 rounded-full bg-primary" />
+          Now playing
+        </h2>
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-1 block text-lg font-semibold tracking-tight hover:underline @xl:text-2xl"
+          title={title}
+          onClick={() => {
+            if (title && url) {
+              trackContent.nowPlayingViewed(title);
+              trackExternalLink.clicked(url, 'spotify', `track_${title}`);
             }
-            variant="ghost"
-            size="icon"
-            className="h-8 w-8"
-            showTooltip
-            tooltipText="Share what I'm listening to"
-          />
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="p-0">
-        <div className="p-3 sm:p-4 flex flex-col sm:flex-row gap-4 sm:items-center">
-          <div className="relative w-full sm:w-auto">
-            <Avatar className="h-20 w-20 sm:h-24 sm:w-24 rounded-lg mx-auto sm:mx-0">
-              <AvatarImage src={currentlyPlaying.thumbnail} alt={currentlyPlaying.album} className="object-cover" />
-              <AvatarFallback className="rounded-lg">
-                <Music className="h-8 w-8" />
-              </AvatarFallback>
-            </Avatar>
-          </div>
-
-          <div className="flex-1 min-w-0 text-center sm:text-left">
-            <Link
-              href={currentlyPlaying.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(
-                'font-medium sm:text-lg block hover:underline truncate',
-                currentlyPlaying.title.length > 30 ? 'text-base' : '',
-              )}
-              onClick={() => {
-                trackContent.nowPlayingViewed(currentlyPlaying.title);
-                trackExternalLink.clicked(currentlyPlaying.url, 'spotify', `track_${currentlyPlaying.title}`);
-              }}
-            >
-              {currentlyPlaying.title}
-            </Link>
-
-            <p className="text-sm text-muted-foreground truncate mt-1">{currentlyPlaying.artist}</p>
-
-            <p className="text-xs text-muted-foreground mt-1">{currentlyPlaying.album}</p>
-
-            <div className="mt-3">
-              <Progress value={progress} className="h-1.5" />
-              <div className="mt-1.5 flex items-center justify-between text-xs text-muted-foreground">
-                <span>
-                  <Clock className="inline-block h-3 w-3 mr-1" />
-                  {formatDuration(simulatedTime)}
-                </span>
-                <span>{formatDuration(currentlyPlaying.duration)}</span>
-              </div>
-            </div>
+          }}
+        >
+          {title}
+        </a>
+        <p className="text-sm text-muted-foreground" title={album}>
+          {artist}
+          {album && ` · ${album}`}
+        </p>
+      </div>
+      {duration > 0 && (
+        <div className="order-last w-full @xl:order-none @xl:w-1/3">
+          <Progress value={progress} aria-label="Track progress" className="h-1" />
+          <div className="mt-2 flex justify-between font-mono text-sm text-muted-foreground">
+            <span>{formatDuration(simulatedTime)}</span>
+            <span>{formatDuration(duration)}</span>
           </div>
         </div>
-      </CardContent>
-    </Card>
+      )}
+      {title && url && (
+        <ShareButton
+          content={
+            {
+              type: 'track',
+              url,
+              title,
+              description: [artist, album].filter(Boolean).join(' · '),
+              image: thumbnail,
+              artist,
+              album,
+              spotifyUrl: url,
+              duration,
+            } as ShareableTrack
+          }
+          tooltipText={`Share ${title}`}
+        />
+      )}
+    </section>
   );
 }

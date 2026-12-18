@@ -20,12 +20,13 @@ export function useCommandExecutor({ dataSources, tools, actions }: CommandExecu
       const commandName = input.trim().split(' ')[0];
       trackTerminal.commandExecuted(commandName, result.success !== false);
 
+      actions.addToHistory(input);
+      if (!result.output) return;
       const newLines = [
         { text: input, showPrompt: true },
         ...result.output.split('\n').map((text) => ({ text, showPrompt: false })),
       ];
       actions.addCompletedLines(newLines);
-      actions.addToHistory(input);
     },
     [runCommand, actions],
   );

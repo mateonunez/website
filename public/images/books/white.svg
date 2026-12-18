@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 400" fill="#222326" stroke="#222326" stroke-width="1.5" stroke-linejoin="round">
+  <defs>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M1 0V4" stroke-width="2"/>
+    </pattern>
+    <pattern id="mesh" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 10V0H10" fill="none" stroke-width="1"/>
+    </pattern>
+    <pattern id="pins" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect x="2" y="2" width="6" height="6" stroke="none"/>
+    </pattern>
+    <path id="plane" d="M0 -75L150 0L0 75L-150 0Z"/>
+    <g id="layer">
+      <path fill="#f8f6ec" d="M-150 0V13L0 88V75Z"/>
+      <path fill="url(#hatch)" d="M-150 0V13L0 88V75Z"/>
+      <path d="M0 75V88L150 13V0Z"/>
+      <path d="M7 79L144 10" stroke="#f8f6ec" fill="none"/>
+      <use xlink:href="#plane" fill="#f8f6ec"/>
+      <use xlink:href="#plane" transform="scale(.9)" fill="none"/>
+    </g>
+    <g id="comb" stroke-width="4">
+      <path d="M-36 43V68M-28 43V68M-20 43V68M-12 43V68M-4 43V68M4 43V68M12 43V68M20 43V68M28 43V68M36 43V68"/>
+    </g>
+    <path id="axis" d="M-12 0H12M0 -10V10"/>
+    <g id="node" stroke="none">
+      <ellipse cy="3" rx="8" ry="5"/>
+      <ellipse rx="8" ry="5.5" fill="#ae332d"/>
+      <ellipse cy="-1" rx="3" ry="1.8" fill="#f8f6ec"/>
+    </g>
+    <path id="fan" d="M0 0L-44 88M0 0V88M0 0L44 88"/>
+  </defs>
+  <g stroke="#ae332d">
+    <use xlink:href="#axis" x="30" y="36"/>
+    <use xlink:href="#axis" x="370" y="36"/>
+    <use xlink:href="#axis" x="30" y="367"/>
+    <use xlink:href="#axis" x="370" y="367"/>
+  </g>
+  <path d="M50 92V300M350 92V300M94 118V281M306 118V281" stroke-dasharray="4 5" fill="none"/>
+  <g transform="translate(200 292)">
+    <use xlink:href="#plane" y="22" fill="url(#hatch)" stroke="none"/>
+    <use xlink:href="#layer"/>
+    <g transform="matrix(1 .5 -1 .5 0 0)">
+      <rect x="-60" y="-60" width="120" height="120" fill="url(#pins)" stroke="none"/>
+      <rect x="-38" y="-38" width="76" height="76" fill="#ae332d" stroke="#f8f6ec" stroke-width="5"/>
+      <rect x="-29" y="-29" width="58" height="58" stroke="#f8f6ec" fill="none"/>
+      <path d="M-20 -20H20V20H-20Z" fill="#f8f6ec" stroke="none"/>
+    </g>
+  </g>
+  <g transform="translate(200 185)">
+    <path d="M0 77V134M-77 38V107M77 38V107M-120 12V99M120 12V99" stroke="#ae332d" stroke-dasharray="3 4"/>
+    <use xlink:href="#layer"/>
+    <g transform="matrix(1 .5 -1 .5 0 0)">
+      <use xlink:href="#comb"/>
+      <use xlink:href="#comb" transform="rotate(90)"/>
+      <use xlink:href="#comb" transform="rotate(180)"/>
+      <use xlink:href="#comb" transform="rotate(270)"/>
+      <rect x="-46" y="-46" width="92" height="92" fill="#ae332d"/>
+      <path d="M-46 46L-40 40H40L46 46M40 40V-40L46 -46" fill="none" stroke="#f8f6ec"/>
+      <rect x="-40" y="-40" width="79" height="79" fill="url(#mesh)"/>
+    </g>
+    <g>
+      <path d="M-58 -13V1L0 30V16Z" fill="#ae332d"/>
+      <path d="M58 -13V1L0 30V16Z"/>
+      <path d="M-58 -13L0 -42L58 -13L0 16Z"/>
+      <path d="M-44 -13L0 -35L44 -13L0 9Z" fill="#ae332d" stroke="#f8f6ec"/>
+      <path d="M-24 -13L0 -25L24 -13L0 -1Z" stroke="#f8f6ec" fill="none"/>
+    </g>
+  </g>
+  <g transform="translate(200 81)">
+    <path d="M-110 25V108M110 25V108M0 70V105" stroke="#ae332d" stroke-dasharray="3 4"/>
+    <use xlink:href="#layer"/>
+    <g transform="matrix(1 .5 -1 .5 0 0)">
+      <rect x="-60" y="-60" width="120" height="120" fill="url(#mesh)" stroke="none"/>
+      <g fill="none" stroke-width="2">
+        <use xlink:href="#fan" x="0" y="-44"/>
+        <path d="M-44 -44L44 44M-44 -44L0 44M-44 -44V44M44 -44L-44 44M44 -44L0 44M44 -44V44"/>
+      </g>
+    </g>
+    <use xlink:href="#node" x="-88"/>
+    <use xlink:href="#node" x="-44" y="22"/>
+    <use xlink:href="#node" y="-44"/>
+    <use xlink:href="#node" y="44"/>
+    <use xlink:href="#node" x="44" y="-22"/>
+    <use xlink:href="#node" x="88"/>
+  </g>
+  <g fill="none" stroke-width="1.3">
+    <path d="M200 81L304 34H340M114 211L42 247H11M233 311L318 354H333"/>
+    <circle cx="200" cy="81" r="3" fill="#222326"/>
+    <circle cx="114" cy="211" r="3" fill="#222326"/>
+    <circle cx="233" cy="311" r="3" fill="#222326"/>
+    <path d="M338 27H302M338 21H312M338 15H330M11 254H42M11 260H33M11 266H19M333 347H323M333 341H328"/>
+  </g>
+</svg>

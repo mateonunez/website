@@ -12,11 +12,10 @@ const author = {
 
 const siteName = personal.site.name;
 const defaultTitle = siteName;
-const defaultDescription = `Who is ${personal.name}? A ${personal.jobTitle} at ${personal.company}, building web & AI systems with TypeScript/Next.js. Discover open source projects, technical blog posts, and a digital playground featuring an interactive terminal, music integration, and real-time GitHub activity. ${personal.location.display}.`;
+const defaultDescription = personal.site.description;
 
 const assets = {
   ogImage: personal.assets.ogImage,
-  logo: personal.assets.logo,
   favicons: personal.assets.favicons,
   manifest: personal.assets.manifest,
 };
@@ -39,7 +38,7 @@ const socialImage = {
   url: assets.ogImage,
   width: 1200,
   height: 630,
-  alt: `${personal.name} - ${personal.jobTitle} at ${personal.company}. ${personal.location.display}. Building web & AI systems with TypeScript/Next.js.`,
+  alt: `${personal.name}. ${personal.bio.short}`,
   type: 'image/png',
 };
 
@@ -56,11 +55,11 @@ const metadata = {
   creator: author.name,
   publisher: author.name,
 
-  'color-scheme': 'light dark',
-
   metadataBase: new URL(config.baseUrl),
 
-  robots: robotSettings,
+  robots: ['localhost', '127.0.0.1', '[::1]'].includes(new URL(config.baseUrl).hostname)
+    ? { index: false, follow: false }
+    : robotSettings,
 
   openGraph: {
     type: 'website',
@@ -70,28 +69,16 @@ const metadata = {
     siteName,
     images: [socialImage],
     locale: 'en_US',
-    logo: assets.logo,
-  },
-
-  other: {
-    'og:logo': assets.logo,
   },
 
   icons: {
     icon: [
       { url: assets.favicons.favicon16, sizes: '16x16', type: 'image/png' },
       { url: assets.favicons.favicon32, sizes: '32x32', type: 'image/png' },
+      { url: assets.favicons.svg, sizes: 'any', type: 'image/svg+xml' },
     ],
     shortcut: assets.favicons.ico,
-    apple: assets.favicons.apple,
-    other: [
-      {
-        rel: 'icon',
-        url: assets.favicons.favicon192,
-        sizes: '192x192',
-        type: 'image/png',
-      },
-    ],
+    apple: { url: assets.favicons.apple, sizes: '180x180', type: 'image/png' },
   },
   manifest: assets.manifest,
 
@@ -101,10 +88,7 @@ const metadata = {
     creator: author.twitter,
     title: defaultTitle,
     description: defaultDescription,
-    images: {
-      url: assets.ogImage,
-      alt: `${personal.name} - ${personal.jobTitle} at ${personal.company}`,
-    },
+    images: [socialImage],
   },
 };
 

@@ -76,12 +76,12 @@ export function PageHeader({
               {asHeading ? (
                 <h1 className="flex items-center gap-2">
                   {displayIcon}
-                  <span className="text-xl font-bold font-prompt truncate">{title}</span>
+                  <span className="text-xl font-bold font-display truncate">{title}</span>
                 </h1>
               ) : (
                 <Link href="/" className="flex items-center gap-2">
                   {displayIcon}
-                  <span className="text-xl font-bold font-prompt transition-colors hover:text-primary truncate">
+                  <span className="text-xl font-bold font-display transition-colors hover:text-primary truncate">
                     {title}
                   </span>
                 </Link>

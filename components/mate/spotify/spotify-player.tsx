@@ -1,7 +1,6 @@
 'use client';
 
 import { AlertCircle } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
 import { CompactPlayer } from './compact-player-spotify';
 import { FullPlayer } from './full-player-spotify';
 import { useSpotifyPlayer } from './hooks/use-spotify-player';
@@ -12,22 +11,26 @@ type SpotifyPlayerProps = {
 };
 
 export function SpotifyPlayer({ variant = 'full' }: SpotifyPlayerProps) {
-  const { mounted, currentlyPlaying, progress, simulatedTime, url, isError } = useSpotifyPlayer();
+  const { mounted, currentlyPlaying, progress, simulatedTime, url, isError, isLoading } = useSpotifyPlayer();
 
-  if (!mounted) return null;
+  if (!mounted || (isLoading && !currentlyPlaying?.isPlaying)) {
+    return (
+      <p className="border-t py-6 text-muted-foreground" aria-busy="true">
+        Checking Spotify…
+      </p>
+    );
+  }
 
   const trackAnnouncement = currentlyPlaying?.isPlaying
     ? `Now playing: ${currentlyPlaying.title} by ${currentlyPlaying.artist}`
     : 'Spotify: Not playing';
 
-  if (isError) {
+  if (isError && !currentlyPlaying?.isPlaying) {
     return (
-      <Card className="relative overflow-hidden bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-0 rounded-none max-w-dvw">
-        <CardContent className="flex items-center gap-2 p-4 text-sm text-muted-foreground">
-          <AlertCircle className="h-4 w-4 shrink-0" />
-          <span>Unable to connect to Spotify</span>
-        </CardContent>
-      </Card>
+      <p className="flex items-center gap-2 border-t py-6 text-muted-foreground">
+        <AlertCircle className="size-4 shrink-0" />
+        Spotify couldn’t load the current track.
+      </p>
     );
   }
 

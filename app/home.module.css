@@ -1,0 +1,125 @@
+.page {
+  container-type: inline-size;
+}
+.cover {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: max(430px, 39cqw);
+}
+.cover + section {
+  border-top: 0;
+}
+.intro {
+  position: relative;
+  z-index: 1;
+  width: 47%;
+  padding-block: 3rem;
+}
+.greeting {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font:
+    500 1.06rem / 1.5 var(--font-geist),
+    sans-serif;
+}
+.greeting::before {
+  content: "";
+  width: 1.75rem;
+  height: 3px;
+  background: var(--amber-500);
+}
+.cover h1 {
+  font-family: var(--font-space), sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.75rem, 5.95vw, 5.08rem);
+  line-height: 1.02;
+  letter-spacing: -0.056em;
+  margin: 0.7rem 0 1.2rem;
+}
+.cover h1 span {
+  color: var(--amber-500);
+}
+.pitch {
+  font-size: clamp(1.125rem, 1.68vw, 1.45rem);
+  max-width: 31ch;
+  line-height: 1.42;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.65rem;
+  text-wrap: balance;
+  color: var(--muted-foreground);
+}
+.art {
+  position: absolute;
+  /* The page spans the viewport, while the text stays aligned to the folio. */
+  width: 100cqw;
+  right: calc(50% - 50cqw);
+  inset-block: 0;
+  background: url("/images/home/summit-day.webp") center 40% / cover no-repeat;
+  mix-blend-mode: multiply;
+  --fade: linear-gradient(to top, transparent 3px, rgb(0 0 0 / 12%) 2%, rgb(0 0 0 / 85%) 8%, #000 11%);
+  mask-image: var(--fade), radial-gradient(ellipse 33% 64% at 20% 50%, transparent 70%, rgb(0 0 0 / 9%) 78%, #000);
+  mask-composite: intersect;
+}
+html[class~="dark"] .art {
+  background-image: url("/images/home/summit-night.webp");
+  mix-blend-mode: screen;
+}
+.heading,
+.heading a {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 550;
+  font-size: 0.93rem;
+}
+.heading {
+  justify-content: space-between;
+  margin-bottom: 1.6rem;
+  flex-wrap: wrap;
+}
+.heading a:hover,
+.article:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.article {
+  display: grid;
+  grid-template-columns: 7rem 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.25rem 0;
+  font-size: 1.17rem;
+  letter-spacing: -0.025em;
+  font-weight: 550;
+}
+.article:first-child {
+  padding-top: 0;
+}
+@media (max-width: 860px) {
+  .cover {
+    display: block;
+    min-height: 0;
+  }
+  .intro {
+    width: 100%;
+    padding: 2rem 0 1rem;
+  }
+  .cover h1 {
+    font-size: clamp(2.15rem, 13vw, 4.5rem);
+  }
+  .art {
+    position: static;
+    aspect-ratio: 3 / 2;
+    mask-image: var(--fade);
+    margin: -1rem calc(50% - 50cqw) 0;
+  }
+  .article {
+    grid-template-columns: 1fr auto;
+    gap: 0.4rem;
+  }
+  .article time {
+    grid-column: 1 / -1;
+  }
+}
