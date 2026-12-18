@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ProjectPrint } from '@/components/mate/project-print';
-import { BreadcrumbSchema } from '@/components/seo/breadcrumb-schema';
 import { JsonLdScript } from '@/components/seo/json-ld-script';
 import { fetchLatestArticles } from '@/lib/articles/fetcher';
 import personal from '@/lib/config/personal';
@@ -18,7 +17,6 @@ export default async function HomePage() {
   const articles = await fetchLatestArticles(4);
   return (
     <>
-      <BreadcrumbSchema items={[{ name: 'Home', href: '/' }]} />
       <JsonLdScript data={getProfilePageSchema()} />
       <div className={styles.page}>
         <div className="folio">

@@ -7,7 +7,7 @@ export async function GET(): Promise<NextResponse> {
     const activitiesData = await getLastActivities();
 
     if (!activitiesData) {
-      return NextResponse.json({ error: 'GitHub activities not available' }, { status: 500 });
+      return NextResponse.json({ error: 'GitHub activities not available' }, { status: 503 });
     }
 
     const normalizedActivities = normalizeGitHubActivities(activitiesData);

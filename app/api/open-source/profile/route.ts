@@ -3,9 +3,9 @@ import { getProfile } from '@/lib/github';
 import { normalizeGitHubProfile } from '@/lib/utils/normalizers/normalizeGithub';
 
 export async function GET(): Promise<NextResponse> {
-  const profile = await getProfile();
+  const profile = await getProfile().catch(() => null);
   if (!profile) {
-    return NextResponse.json({ error: 'Github not available' }, { status: 500 });
+    return NextResponse.json({ error: 'GitHub not available' }, { status: 503 });
   }
   const profileNormalized = normalizeGitHubProfile(profile);
 

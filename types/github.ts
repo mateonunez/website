@@ -99,6 +99,7 @@ export interface GitHubUser {
 
 export interface GitHubReadmeResponse {
   repository: {
+    isPrivate: boolean;
     readme: {
       text: string;
     };
