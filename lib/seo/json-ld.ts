@@ -34,7 +34,8 @@ export function getBlogPostingSchema(frontmatter: ArticleFrontmatter): WithConte
     dateModified: updated ?? date,
     author: {
       '@type': 'Person',
-      name: author.name,
+      '@id': author.url === personal.website ? `${personal.website}/#person` : undefined,
+      name: author.url === personal.website ? personal.name : author.name,
       url: author.url,
     },
     publisher: {
@@ -93,6 +94,7 @@ export function getPersonSchema(): WithContext<Person> {
     '@id': `${website}/#person`,
     name,
     givenName: personal.shortName,
+    alternateName: personal.displayName,
     email,
     url: website,
     image: new URL(personal.assets.avatar, website).toString(),
@@ -125,8 +127,8 @@ export function getPersonSchema(): WithContext<Person> {
     knowsLanguage: personal.languagesSpoken,
     sameAs: [
       `https://github.com/${social.github}`,
-      `https://twitter.com/${social.twitter}`,
-      `https://linkedin.com/in/${social.linkedin}`,
+      `https://x.com/${social.twitter}`,
+      `https://www.linkedin.com/in/${social.linkedin}/`,
       `https://open.spotify.com/user/${social.spotify}`,
     ],
   };
@@ -145,15 +147,15 @@ export function getOrganizationSchema(): WithContext<Organization> {
 }
 
 export function getProfilePageSchema(): WithContext<ProfilePage> {
-  const { website, name, bio } = personal;
+  const { website, site } = personal;
 
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
     '@id': `${website}/#profilepage`,
     url: website,
-    name: `${name} - Personal Website`,
-    description: bio.full,
+    name: site.name,
+    description: site.description,
     inLanguage: 'en-US',
     mainEntity: {
       '@type': 'Person',

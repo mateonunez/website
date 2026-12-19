@@ -13,12 +13,15 @@ import type { NormalizedGitHubRepository } from '@/types/github';
 import type { ShareableRepository } from '@/types/sharing';
 import { RepositoriesShowcaseSkeleton } from './repositories-showcase.skeleton';
 
+const featured = new Map<string, string>(personal.projects.slice(0, 3).map(({ slug, text }) => [slug, text]));
+
 function Repository({ repo }: { repo: NormalizedGitHubRepository }) {
+  const description = featured.get(repo.name) ?? repo.description;
   const content: ShareableRepository = {
     type: 'repository',
     url: repo.url,
     title: repo.name,
-    description: repo.description ?? undefined,
+    description: description ?? undefined,
     tags: repo.language ? [repo.language] : undefined,
     stars: repo.stars,
     forks: repo.forks,
@@ -42,9 +45,7 @@ function Repository({ repo }: { repo: NormalizedGitHubRepository }) {
           {repo.name}
           <ArrowUpRight aria-hidden size={17} className="ml-1 inline align-baseline text-primary" />
         </a>
-        {repo.description && (
-          <p className="mt-1 max-w-prose leading-relaxed text-muted-foreground">{repo.description}</p>
-        )}
+        {description && <p className="mt-1 max-w-prose leading-relaxed text-muted-foreground">{description}</p>}
       </div>
       <div className="col-span-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground tabular-nums md:col-span-1 md:justify-end">
         {repo.language && (
@@ -103,7 +104,9 @@ export function RepositoriesShowcase({ limit }: { limit?: number }) {
     .filter(
       (repo) =>
         (language === 'all' || repo.language === language) &&
-        (repo.name.toLowerCase().includes(term) || repo.description?.toLowerCase().includes(term)),
+        (repo.name.toLowerCase().includes(term) ||
+          repo.description?.toLowerCase().includes(term) ||
+          featured.get(repo.name)?.toLowerCase().includes(term)),
     )
     .sort((a, b) => {
       switch (sort) {

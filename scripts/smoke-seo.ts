@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
+import personal, { shareImageVersion } from '@/lib/config/personal';
 import { sectionCards } from '@/lib/seo/section-cards';
 
 // Read the built site, including on Preview where the canonical host points to production.
@@ -52,11 +53,26 @@ async function main() {
     assert(meta['og:image:alt'] && meta['twitter:image:alt'], page.pathname);
     const image = new URL(meta['og:image']);
     assert.equal(image.origin, page.origin);
+    assert.equal(image.searchParams.get('v'), String(shareImageVersion));
     assert.equal(articles.has(page.href), meta['og:type'] === 'article', page.pathname);
+    const schemas = Array.from(html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g), ([, json]) =>
+      JSON.parse(json),
+    );
+    if (page.pathname === '/') {
+      const profile = schemas.find((schema) => schema['@type'] === 'ProfilePage');
+      const person = schemas.find((schema) => schema['@type'] === 'Person');
+      assert.equal(profile?.mainEntity?.['@id'], person['@id']);
+      assert.equal(person.name, personal.name);
+      assert.equal(person.alternateName, personal.displayName);
+      assert.equal(new URL(person.image).pathname, personal.assets.avatar);
+      assert.equal(meta['og:title'], personal.site.name);
+      assert.equal(meta['twitter:title'], meta['og:title']);
+      assert.equal(meta['og:description'], personal.site.description);
+      assert.equal(profile.description, meta.description);
+      assert.equal(image.pathname + image.search, personal.assets.ogImage);
+      await read(personal.assets.avatar);
+    }
     if (articles.has(page.href)) {
-      const schemas = Array.from(html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g), ([, json]) =>
-        JSON.parse(json),
-      );
       const post = schemas.find((schema) => schema['@type'] === 'BlogPosting');
       assert.equal(post?.url, page.href);
       assert.equal(post.image, image.href);

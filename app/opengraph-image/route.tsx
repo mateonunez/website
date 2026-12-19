@@ -7,7 +7,12 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-static';
 
 export async function GET() {
-  const landscape = await embedImage(sharp(path.join(process.cwd(), 'public/images/home/summit-day.webp')).resize(945));
+  const keyboard = await embedImage(
+    sharp(path.join(process.cwd(), 'public/images/home/invio-day.webp'))
+      .extract({ left: 560, top: 90, width: 960, height: 240 })
+      .linear(1.06)
+      .resize(600),
+  );
   return renderPrint(
     <div
       style={{
@@ -20,7 +25,7 @@ export async function GET() {
       }}
     >
       {/* biome-ignore lint/performance/noImgElement: ImageResponse requires an embedded image. */}
-      <img alt="" src={landscape} width={945} height={630} style={{ position: 'absolute', right: -115, bottom: 0 }} />
+      <img alt="" src={keyboard} width={600} height={150} style={{ position: 'absolute', right: 40 }} />
       <div
         style={{
           display: 'flex',
@@ -29,11 +34,10 @@ export async function GET() {
           width: 732,
           height: '100%',
           justifyContent: 'center',
-          background: 'linear-gradient(to right, white 77%, rgba(255,255,255,0))',
         }}
       >
         <div style={{ display: 'flex', fontFamily: 'Space Grotesk', fontSize: 82, letterSpacing: -4, fontWeight: 700 }}>
-          {personal.name}
+          {personal.intro}
           <span style={{ color: personal.amber }}>.</span>
         </div>
         <div
@@ -41,7 +45,7 @@ export async function GET() {
             fontFamily: 'Geist',
             fontWeight: 500,
             fontSize: 32,
-            width: 420,
+            width: 480,
             whiteSpace: 'pre-wrap',
             marginTop: 20,
           }}

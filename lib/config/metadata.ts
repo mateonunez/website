@@ -38,13 +38,13 @@ const socialImage = {
   url: assets.ogImage,
   width: 1200,
   height: 630,
-  alt: `${personal.name}. ${personal.bio.short.replace('\n', ' ')}`,
+  alt: `${personal.intro}. ${personal.bio.short}`,
   type: 'image/png',
 };
 
 const metadata = {
   title: {
-    template: `%s | ${personal.name}`,
+    template: `%s | ${personal.displayName}`,
     default: defaultTitle,
   },
   description: defaultDescription,

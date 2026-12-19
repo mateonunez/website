@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
+import { inkForPrint } from '@/lib/config/print-ink';
 
 interface CoverProps {
   title: string;
@@ -25,6 +26,7 @@ export function Cover({ title, image, alt, intro, children }: CoverProps) {
         width={1536}
         height={1024}
         alt={alt}
+        style={{ filter: `url(#${inkForPrint(image)})` }}
         preload
         sizes="(max-width: 760px) 90vw, (max-width: 1280px) 44vw, 560px"
       />

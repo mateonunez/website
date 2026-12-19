@@ -1,4 +1,4 @@
-import { ArrowUpRight, Github } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -22,27 +22,21 @@ export default async function HomePage() {
         <div className="folio">
           <section className={styles.cover}>
             <div className={styles.intro}>
-              <p className={styles.greeting}>Hello stranger!</p>
               <h1>
-                {personal.name}
+                {personal.intro}
                 <span aria-hidden="true">.</span>
               </h1>
               <p className={styles.pitch}>{personal.bio.short}</p>
-              <p className="mb-3">Three tests passed. Would you ship it?</p>
               <div className="flex items-center flex-wrap gap-x-6 gap-y-3">
-                <Link href="/blog/opentimeline/story" className="folio-button">
-                  Review a sample change <ArrowUpRight size={17} aria-hidden />
-                </Link>
-                <a className="flex items-center gap-2 font-medium hover:underline underline-offset-4" href={github}>
-                  <Github size={18} aria-hidden /> GitHub
+                <a href="#work" className="folio-button">
+                  Explore projects <ArrowDown size={17} aria-hidden />
+                </a>
+                <a className="folio-link" href="#writing">
+                  Read the blog
                 </a>
               </div>
             </div>
-            <div
-              className={styles.art}
-              role="img"
-              aria-label="Mateo with Neo and Mio, looking out over a sea of clouds."
-            />
+            <div className={styles.art} role="img" aria-label="Mio asleep across the keyboard. Neo sitting on Enter." />
           </section>
           <section id="work" className="folio-section">
             <div className={styles.heading}>
@@ -63,12 +57,25 @@ export default async function HomePage() {
                 </a>
               ))}
             </div>
+            <aside className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t pt-6">
+              <p>
+                An AI agent says it fixed a bug. Three tests passed.
+                <strong className="block font-display text-2xl tracking-tight">Would you ship it?</strong>
+              </p>
+              <Link href="/blog/opentimeline/story" className="folio-link inline-flex items-center gap-2">
+                Review the change <ArrowUpRight size={17} aria-hidden />
+              </Link>
+            </aside>
           </section>
           <section id="writing" className="folio-section grid gap-8 md:grid-cols-[1fr_2fr]">
             <div>
               <h2 className="folio-title mb-4">Writing</h2>
               <p className="mb-5 text-muted-foreground max-w-[28ch] leading-relaxed">
-                From <code>node:test</code> to <em>Rerum Novarum</em>, in English and Italian.
+                I sat down to write about AI and started with{' '}
+                <Link href="/blog/rerum-novarum" className="folio-link">
+                  an encyclical from 1891
+                </Link>
+                .
               </p>
               <Link href="/blog" className="folio-link">
                 All articles
@@ -88,8 +95,8 @@ export default async function HomePage() {
           </section>
           <section className="folio-section grid gap-8 sm:grid-cols-2" aria-label="More about me">
             {[
-              ['/spotify', 'music', 'What’s playing', 'My playlists and the tracks I keep coming back to.'],
-              ['/about', 'about', 'About me', 'Meet Neo and Mio, see my bookshelf and try typing on Colemak.'],
+              ['/spotify', 'music', 'What’s playing', 'The songs I keep coming back to, according to Spotify.'],
+              ['/about', 'about', 'About me', 'Mio and Neo, my books and a keyboard you can try.'],
             ].map(([href, art, title, description]) => (
               <Link key={href} href={href} className="group">
                 <Image

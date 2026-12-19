@@ -5,9 +5,9 @@
   "id": "/",
   "scope": "/",
   "start_url": "/",
-  "name": "Mateo Nunez — Software, writing and music",
-  "short_name": "Mateo Nunez",
-  "description": "Open-source tools and field notes for people who review the work of coding agents.",
+  "name": "Mate — AI agents, mobile games and open source",
+  "short_name": "Mate",
+  "description": "AI agents, mobile games, open source and writing.",
   "icons": [
     {
       "src": "/icon-192x192.png",

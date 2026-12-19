@@ -4,6 +4,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { ArrowLeft, Eraser, List, SquareTerminal, X } from 'lucide-react';
 import Image from 'next/image';
 import { useEffect, useRef } from 'react';
+import personal from '@/lib/config/personal';
 import { CommandBrowser } from './command-browser';
 import { commands } from './commands';
 import { useTerminalInput } from './hooks/use-terminal-input';
@@ -89,8 +90,8 @@ export function Terminal({ close }: { close: () => void }) {
                 <div className="flex gap-4 items-center border-b border-white/10 pb-5 mb-3">
                   <Image src="/mark.svg" alt="Neo and Mio" width={52} height={52} unoptimized />
                   <div>
-                    <p className="font-display font-bold text-xl tracking-tight">Hey, I’m Mateo.</p>
-                    <p className="text-stone-300 font-mono text-sm">I create MIT bugs.</p>
+                    <p className="font-display font-bold text-xl tracking-tight">{personal.intro}.</p>
+                    <p className="text-stone-300 font-mono text-sm">Try whoami.</p>
                   </div>
                 </div>
                 <div className="-mx-2">

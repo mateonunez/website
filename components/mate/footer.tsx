@@ -8,7 +8,7 @@ export function Footer() {
       <div className="folio">
         <div className="flex flex-wrap gap-6 justify-between items-end py-10">
           <div className="min-w-0">
-            <p className="mb-2">Got a test that changed your mind?</p>
+            <p className="mb-2">Send me a song.</p>
             <a href={`mailto:${personal.email}`} className="folio-title hover:underline underline-offset-4">
               {personal.email}
             </a>

@@ -59,9 +59,9 @@ export const getArticle = cache(async ({ slug }: { slug: string }): Promise<Arti
   const timeToRead = readingTime(rawArticle);
 
   const defaultAuthor = {
-    name: personal.name,
-    url: `https://github.com/${personal.social.github}`,
-    image: new URL(personal.assets.avatar, personal.website).toString(),
+    name: personal.displayName,
+    url: personal.website,
+    image: personal.assets.avatar,
   };
 
   return {

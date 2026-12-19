@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import sharp from 'sharp';
+import { CatMark } from '../components/mate/cat-mark';
 
 const paper = '#fbfaf6';
 
@@ -26,7 +29,8 @@ function favicon(images: Buffer[]) {
 }
 
 async function generateIcons() {
-  const mark = await readFile('public/mark.svg');
+  const mark = Buffer.from(renderToStaticMarkup(createElement(CatMark)));
+  await writeFile('public/mark.svg', mark);
   const render = (size: number) => sharp(mark, { density: 1152 }).resize(size);
   const tab = await readFile('public/favicon.svg');
   const small = await Promise.all(

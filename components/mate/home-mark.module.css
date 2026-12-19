@@ -1,0 +1,88 @@
+@media (prefers-reduced-motion: no-preference) {
+  .home [data-gaze] {
+    transform: translate(var(--look-x, 0), var(--look-y, 0));
+    transition: transform 110ms steps(2);
+  }
+  .home [data-eyes] {
+    transform-origin: 0 13px;
+    animation: blink 140ms steps(1) 6s;
+  }
+  .home:is(:hover, :focus-visible) [data-neo] {
+    transform: translateY(-1px);
+  }
+  .home:is(:hover, :focus-visible) [data-mio] {
+    animation: stir 400ms steps(2);
+  }
+  .home[data-tap] [data-neo] {
+    animation: pounce 440ms steps(3);
+  }
+  .home[data-tap] [data-enter] {
+    animation: press 440ms steps(2);
+  }
+  .home[data-tap] [data-eyes] {
+    animation: blink 120ms steps(1) 105ms;
+  }
+  .home[data-tap] [data-peek] {
+    animation: peek 950ms steps(1);
+  }
+  .home[data-tap] [data-spark] {
+    animation: spark 550ms steps(4) 190ms;
+  }
+}
+@keyframes blink {
+  from {
+    transform: scaleY(0.34);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes stir {
+  50% {
+    transform: translateY(-1px);
+  }
+}
+@keyframes pounce {
+  15% {
+    transform: translateY(-2px);
+  }
+  40%,
+  57% {
+    transform: translateY(3px);
+  }
+  80% {
+    transform: translateY(-1px);
+  }
+}
+@keyframes press {
+  0%,
+  23%,
+  80% {
+    transform: translateY(0);
+  }
+  40%,
+  57% {
+    transform: translateY(2px);
+  }
+}
+@keyframes peek {
+  22% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0;
+  }
+}
+@keyframes spark {
+  from {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
