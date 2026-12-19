@@ -4,6 +4,7 @@ import { ImageResponse } from 'next/og';
 import type { ReactElement } from 'react';
 import sharp, { type Sharp } from 'sharp';
 import personal from '@/lib/config/personal';
+import { inkForPrint, printInk } from '@/lib/config/print-ink';
 import { shareImageSize } from './share-metadata';
 
 export async function embedImage(source: Sharp) {
@@ -36,12 +37,7 @@ export async function renderPrint(content: ReactElement, format: 'png' | 'jpeg')
 export function printArt(name: string, row?: number) {
   const image = sharp(path.join(process.cwd(), 'public/images/home', `${name}.webp`));
   if (row !== undefined) image.extract({ left: 0, top: row * 512, width: 1024, height: 512 });
-  // Shift the vermilion ink towards the site's amber while keeping the paper and black ink neutral.
-  return image.recomb([
-    [1, 0, 0],
-    [0.53, 0.47, 0],
-    [0, 0, 1],
-  ]);
+  return image.recomb([[1, 0, 0], printInk[inkForPrint(name, row)], [0, 0, 1]]);
 }
 
 export async function sharePrint(title: string, art: Sharp, caption: string) {
@@ -76,7 +72,7 @@ export async function sharePrint(title: string, art: Sharp, caption: string) {
         <div style={{ display: 'flex', alignItems: 'center', fontSize: 36, letterSpacing: -1.6 }}>
           {/* biome-ignore lint/performance/noImgElement: ImageResponse requires embedded images. */}
           <img alt="" width={80} height={80} src={mark} style={{ marginRight: 16 }} />
-          {personal.name}
+          {personal.displayName}
           <span style={{ color: personal.amber }}>.</span>
         </div>
         <div style={{ fontSize, letterSpacing: -fontSize * 0.05, lineHeight: 1.03, textWrap: 'balance' }}>{title}</div>

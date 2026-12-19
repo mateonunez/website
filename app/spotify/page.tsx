@@ -19,7 +19,8 @@ const PlaylistsCarousel = dynamic(
 
 export const metadata: Metadata = getPageMetadata('/spotify', {
   title: 'Music',
-  description: `What ${meta.author.name} is listening to on Spotify. Browse playlists, recent plays and the artists and tracks on repeat this month.`,
+  description:
+    'Listen along on Spotify. Explore my playlists, the last song I played and the artists I keep coming back to.',
   keywords: [...meta.keywords, 'spotify', 'music', 'playlists', 'artists', 'tracks'],
 });
 
@@ -31,11 +32,11 @@ export default function SpotifyPage() {
         title="Music"
         image="music"
         alt="A white paw reaches for the turntable as a vinyl record spins above the rooftops of Milan."
-        intro="I could tell you I listen to a bit of everything. In 2022 I hooked this site up to Spotify, so you can check."
+        intro="I could tell you I listen to a bit of everything. Or you could put on the last song I played."
       >
         <SpotifyProfileCard />
         <Link href="/blog/consuming-spotify-apis" className="folio-link">
-          How I built this
+          How I connected Spotify to this site
         </Link>
       </Cover>
       <SpotifyPlayer />

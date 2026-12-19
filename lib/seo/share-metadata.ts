@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import meta from '@/lib/config/metadata';
-import personal from '@/lib/config/personal';
+import personal, { shareImageVersion } from '@/lib/config/personal';
 import { sectionCards } from './section-cards';
 
 export const shareImageSize = { width: 1200, height: 630, type: 'image/jpeg' };
@@ -12,8 +12,8 @@ export function getPageMetadata(
 ): Metadata {
   const { title, description } = page;
   const image = {
-    url: `/share/${sectionCards[path].id}`,
-    alt: `${title} — ${personal.name}`,
+    url: `/share/${sectionCards[path].id}?v=${shareImageVersion}`,
+    alt: `${title} — ${personal.displayName}`,
     ...shareImageSize,
   };
   return {

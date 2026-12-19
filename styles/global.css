@@ -471,10 +471,12 @@ nav a[aria-current="page"] {
   line-height: 1.55;
   text-wrap: pretty;
 }
+.folio-ink {
+  filter: url("#amber-ink");
+}
 .folio-ink,
 .folio-cover img,
 .folio-print {
-  filter: url("#amber-ink");
   border-radius: 0.32rem;
 }
 .folio-print {

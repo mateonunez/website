@@ -50,7 +50,7 @@ export const booksCommand: Command = {
 
 export const writingCommand: Command = {
   name: 'writing',
-  description: 'Read posts in English and Italian',
+  description: 'Find posts by topic or language',
   aliases: ['blog', 'posts', 'articles'],
   queryExamples: [
     { name: 'writing it', description: 'Posts in Italian' },

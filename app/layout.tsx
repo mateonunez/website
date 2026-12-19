@@ -14,6 +14,7 @@ import { JsonLdScript } from '@/components/seo/json-ld-script';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import meta from '@/lib/config/metadata';
 import personal from '@/lib/config/personal';
+import { printInk } from '@/lib/config/print-ink';
 import { getOrganizationSchema, getPersonSchema, getWebSiteSchema } from '@/lib/seo/json-ld';
 import { cn } from '@/lib/utils';
 
@@ -50,7 +51,7 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://i.scdn.co" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://avatars.githubusercontent.com" crossOrigin="anonymous" />
-        <link rel="alternate" type="application/rss+xml" title="Mateo Nunez's Blog" href="/api/rss" />
+        <link rel="alternate" type="application/rss+xml" title={`${personal.displayName}’s writing`} href="/api/rss" />
       </head>
       <body className={cn(sans.variable, display.variable, 'font-sans', 'antialiased')}>
         {/* GTM noscript fallback: required immediately after opening body */}
@@ -80,9 +81,11 @@ export default function RootLayout({
                     </a>
                     <svg aria-hidden="true" width="0" height="0" className="absolute">
                       <defs>
-                        <filter id="amber-ink" colorInterpolationFilters="sRGB">
-                          <feColorMatrix values="1 0 0 0 0   0.53 0.47 0 0 0   0 0 1 0 0   0 0 0 1 0" />
-                        </filter>
+                        {Object.entries(printInk).map(([id, green]) => (
+                          <filter key={id} id={id} colorInterpolationFilters="sRGB">
+                            <feColorMatrix values={`1 0 0 0 0   ${green.join(' ')} 0 0   0 0 1 0 0   0 0 0 1 0`} />
+                          </filter>
+                        ))}
                       </defs>
                     </svg>
                     <TopNavbar />

@@ -1,14 +1,15 @@
 'use client';
 
 import { Menu } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { CatMark } from '@/components/mate/cat-mark';
 import { ModeToggle } from '@/components/mate/nav-mode-toggle';
 import TerminalWrapper from '@/components/mate/terminal/terminal.wrapper';
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import personal from '@/lib/config/personal';
+import styles from './home-mark.module.css';
 
 const sections = [
   ['/open-source', 'Open source'],
@@ -39,13 +40,26 @@ export function TopNavbar() {
       <div className="folio flex items-center gap-1 min-[430px]:gap-3">
         <Link
           href="/"
-          className="mr-auto grid size-11 shrink-0 place-items-center"
-          aria-label={`${personal.name} home`}
+          className={`${styles.home} mr-auto grid size-11 shrink-0 place-items-center`}
+          onPointerMove={({ currentTarget: link, clientX, clientY, pointerType }) => {
+            if (pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const { left, top, width, height } = link.getBoundingClientRect();
+            link.style.setProperty('--look-x', `${Math.round(((clientX - left) / width) * 2 - 1)}px`);
+            link.style.setProperty('--look-y', `${Math.round(((clientY - top) / height) * 2 - 1)}px`);
+          }}
+          onPointerLeave={({ currentTarget: link }) => {
+            link.style.removeProperty('--look-x');
+            link.style.removeProperty('--look-y');
+          }}
+          onClick={({ currentTarget: link }) => {
+            if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) link.dataset.tap = '';
+          }}
+          onAnimationEnd={({ currentTarget: link, target }) => {
+            if (target instanceof Element && target.hasAttribute('data-peek')) delete link.dataset.tap;
+          }}
+          aria-label={`${personal.displayName} home`}
         >
-          <picture>
-            <source media="(prefers-reduced-motion: no-preference)" srcSet="/mark.svg#hello" />
-            <Image src="/mark.svg" alt="" width={44} height={44} unoptimized />
-          </picture>
+          <CatMark />
         </Link>
         <nav className="hidden items-center gap-7 md:flex mr-5 text-[0.94rem] font-medium" aria-label="Main">
           {sections.map(([path, label]) => (
@@ -72,7 +86,7 @@ export function TopNavbar() {
             aria-describedby={undefined}
             className="min-w-[min(100%,16rem)] px-6 py-10 overflow-y-auto [overflow-wrap:anywhere]"
           >
-            <SheetTitle className="folio-label">{personal.name}</SheetTitle>
+            <SheetTitle className="folio-label">{personal.displayName}</SheetTitle>
             <nav aria-label="Sections" className="grid gap-1">
               {[
                 ['/', 'Home'],

@@ -1,10 +1,10 @@
 # [mateonunez.co](https://mateonunez.co)
 
-[![Mateo Nunez with Neo and Mio overlooking the mountains in the night theme](docs/home.jpg)](https://mateonunez.co)
+[![Mio sleeping across the keyboard and Neo sitting on Enter in the night theme](docs/home.jpg)](https://mateonunez.co)
 
-Hello stranger! I’m Mateo. I create MIT bugs. Two cats review my code.
+I’m Mate. I build AI agents and make mobile games.
 
-[Review a sample change](https://mateonunez.co/blog/opentimeline/story) · [Browse my projects](https://mateonunez.co/open-source) · [Read the blog](https://mateonunez.co/blog) · [Listen along](https://mateonunez.co/spotify)
+[Explore projects](https://mateonunez.co/open-source) · [Read the blog](https://mateonunez.co/blog) · [Listen along](https://mateonunez.co/spotify) · [About me](https://mateonunez.co/about)
 
 ## Three tests passed. Would you ship it?
 
@@ -12,11 +12,11 @@ An agent says it fixed a bug that ate your offline edits. Pick what you’d chec
 
 The notes app is fictional. [OpenTimeline](https://github.com/mateonunez/opentimeline) is the tool I built to keep the original claim, the evidence and the reply together.
 
-A couple of things you can try while you’re here.
+## While you’re here
 
 - Type `hjkl` on a QWERTY keyboard in [my Colemak demo](https://mateonunez.co/about#keyboard). You’ll get `hnei`.
 - Pick a spine on [my bookshelf](https://mateonunez.co/about#bookshelf). I tried to pick just one Borges.
-- Choose **Italiano** in [Writing](https://mateonunez.co/blog#archive). [La Soglia Irrevocabile](https://mateonunez.co/blog/la-soglia-irrevocabile) starts with a printing mistake.
+- Choose **Italiano** in [Writing](https://mateonunez.co/blog#archive). [La Soglia Irrevocabile](https://mateonunez.co/blog/la-soglia-irrevocabile) is about a medieval notary who counted love letters.
 
 ## Run it locally
 
@@ -42,7 +42,7 @@ Open [localhost:3000](http://localhost:3000). The writing, illustrations and sam
 | A social preview | [Print renderer](lib/seo/share-print.tsx) and [section artwork](lib/seo/section-cards.ts) | Inspect the [home image](https://mateonunez.co/opengraph-image) and a long article title. |
 | A site skill | [Project skills](.agents/skills) | Run `pnpm sync:skills` to refresh local links. |
 
-The browser tab uses [one cat](public/favicon.svg) on a 16 px grid. The [masthead](public/mark.svg) gets both. Run `pnpm generate:icons` after changing either SVG. The build regenerates the manifest. Geist, Space Grotesk and Source Serif 4 ship with their [licenses](app/fonts).
+The browser tab uses [one cat](public/favicon.svg) on a 16 px grid. The [masthead](components/mate/cat-mark.tsx) gets both. Move the pointer over the logo, or tab to it and press Enter. Reduced motion keeps the drawing still. Run `pnpm generate:icons` after changing the cat mark or favicon to refresh the static SVG and app icons. The build regenerates the manifest. Geist, Space Grotesk and Source Serif 4 ship with their [licenses](app/fonts).
 
 ## Checks
 

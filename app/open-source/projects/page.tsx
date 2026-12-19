@@ -11,7 +11,7 @@ import { getPageMetadata } from '@/lib/seo/share-metadata';
 export const metadata: Metadata = getPageMetadata('/open-source/projects', {
   title: 'Repositories',
   description:
-    'Search my public GitHub repositories by name, description or language. Sort by recent pushes, stars or forks.',
+    'Search my public GitHub repositories by name or description. Filter by language or sort by recent pushes, stars or forks.',
   keywords: [...meta.keywords, 'open source', 'github', 'projects', 'repositories', 'code'],
 });
 
@@ -41,7 +41,7 @@ export default function ProjectsPage() {
             <a className="folio-link" href={`https://github.com/${personal.social.github}?tab=repositories`}>
               GitHub
             </a>
-            , from the tools I use every day to the experiments I keep coming back to.
+            . Try searching for <code>tmux</code> to find Pitwall.
           </p>
         </div>
         <div aria-hidden className="hidden w-[28%] rotate-3 md:block">

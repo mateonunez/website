@@ -1,4 +1,10 @@
+export const shareImageVersion = 6;
+const displayName = 'Mate';
+const intro = `I’m ${displayName}`;
+
 export const personal = {
+  displayName,
+  intro,
   name: 'Mateo Nunez',
   fullName: 'Mateo Nunez',
   shortName: 'Mateo',
@@ -28,9 +34,9 @@ export const personal = {
   amber: '#F59E0B',
 
   assets: {
-    avatar: '/images/profile.jpeg',
+    avatar: '/images/mate-carta.webp',
     logo: '/logo.png',
-    ogImage: '/opengraph-image?v=2',
+    ogImage: `/opengraph-image?v=${shareImageVersion}`,
     favicons: {
       ico: '/favicon.ico',
       apple: '/apple-touch-icon.png',
@@ -42,11 +48,11 @@ export const personal = {
   },
 
   site: {
-    name: 'Mateo Nunez — Software, writing and music',
-    shortName: 'Mateo Nunez',
+    name: `${displayName} — AI agents, mobile games and open source`,
+    shortName: displayName,
     description:
-      'Explore my open-source tools for coding agents, read my essays in English and Italian, or see what I’m listening to while I code.',
-    shortDescription: 'Open-source tools and field notes for people who review the work of coding agents.',
+      'I’m Mate. I build AI agents and make mobile games. Explore my open source projects, read my writing and see what I’m listening to.',
+    shortDescription: 'AI agents, mobile games, open source and writing.',
     keywords: [
       'mateo nunez',
       'mmateonunez',
@@ -64,8 +70,7 @@ export const personal = {
       'Pitwall',
       'coding agents',
       'developer',
-      'AIt',
-      'digital alter ego',
+      'mobile games',
       'ethics and technology',
     ],
   },
@@ -81,13 +86,13 @@ export const personal = {
       name: 'Pitwall',
       slug: 'pitwall',
       art: 'pitwall',
-      text: 'I run a few agents in tmux. Pitwall tells me which one is waiting for me.',
+      text: 'Follow your coding agents in tmux, even from your phone via Tailscale.',
     },
     {
       name: 'Skills',
       slug: 'skills',
       art: 'skills',
-      text: '“Show me what changed. Which revision did you test?” I turned those questions into skills for coding agents.',
+      text: 'Borrow my workflows for Codex and Claude Code.',
     },
     {
       name: 'AIt',
@@ -105,23 +110,22 @@ export const personal = {
       name: 'Still',
       slug: 'still',
       art: 'still',
-      text: 'I wanted to step away from my Mac while a build ran. So I made a curtain for the screen.',
+      text: 'Hide your Mac screen while a build runs.',
     },
   ] as const,
 
   bio: {
-    full: 'I’m Mateo, a software engineer. I build OpenTimeline and Pitwall, write in English and Italian, and make open-source tools for people who work with coding agents.',
-    short: 'I create MIT bugs.\nTwo cats review my code.',
+    full: 'Born in Colombia, based in Italy. I build AI agents, make mobile games and write.',
+    short: 'I build AI agents and make mobile games.',
   },
 
   terminal: {
-    prompt: 'mateo >',
+    prompt: `${displayName.toLowerCase()} >`,
     about: [
-      "Hey, I'm Mateo.",
+      `${intro}.`,
       'I create MIT bugs.',
       '',
-      'I build OpenTimeline and Pitwall. I write about what I check before I ship.',
-      'I type on Colemak, usually with music on. Try “music” or “site”.',
+      'I use the Colemak layout. The cats use Enter.',
       'https://github.com/mateonunez',
     ],
   },

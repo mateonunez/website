@@ -13,8 +13,7 @@ import { getPageMetadata } from '@/lib/seo/share-metadata';
 
 export const metadata: Metadata = getPageMetadata('/open-source', {
   title: 'Open source',
-  description:
-    'What I use to keep track of coding agents, check their work and step away from my Mac. Try OpenTimeline, Pitwall and my agent skills.',
+  description: 'OpenTimeline, Pitwall and the skills I use with coding agents.',
   keywords: [...meta.keywords, 'open source', 'GitHub', 'OpenTimeline', 'Pitwall', 'agent skills'],
 });
 
@@ -36,17 +35,17 @@ export default function OpenSourcePage() {
         title="Open source"
         image="atelier"
         alt="Neo inspecting the moving parts of a computer."
-        intro="I used to jump between tmux panes to see which agent needed me. Then I’d go digging through chat logs to find the test results. That’s how I ended up building Pitwall and OpenTimeline."
+        intro="A week after an AI agent fixes a bug, I still want to know what we tested. That’s why I built OpenTimeline."
       >
         <Link className="folio-button" href="/blog/opentimeline/story">
-          OpenTimeline demo
+          Try the OpenTimeline demo
         </Link>
         <Link className="folio-link" href="/open-source/projects">
           All projects
         </Link>
       </Cover>
       <section className="folio-section">
-        <h2 className="folio-title">What I work on</h2>
+        <h2 className="folio-title">Selected projects</h2>
         <div className="mt-7 grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {personal.projects.map(({ name, slug, art, text }) => (
             <article key={slug} className="flex flex-col gap-3">

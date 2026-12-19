@@ -1,34 +1,19 @@
 .page {
   container-type: inline-size;
+  isolation: isolate;
+  background: var(--background);
 }
 .cover {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: max(430px, 39cqw);
-}
-.cover + section {
-  border-top: 0;
+  min-height: clamp(370px, 32vw, 528px);
 }
 .intro {
   position: relative;
   z-index: 1;
-  width: 47%;
+  width: 45%;
   padding-block: 3rem;
-}
-.greeting {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  font:
-    500 1.06rem / 1.5 var(--font-geist),
-    sans-serif;
-}
-.greeting::before {
-  content: "";
-  width: 1.75rem;
-  height: 3px;
-  background: var(--amber-500);
 }
 .cover h1 {
   font-family: var(--font-space), sans-serif;
@@ -47,24 +32,24 @@
   line-height: 1.42;
   letter-spacing: -0.025em;
   margin-bottom: 1.65rem;
-  white-space: pre-line;
+  text-wrap: pretty;
   color: var(--muted-foreground);
 }
 .art {
   position: absolute;
-  /* The page spans the viewport, while the text stays aligned to the folio. */
-  width: 100cqw;
-  right: calc(50% - 50cqw);
-  inset-block: 0;
-  background: url("/images/home/summit-day.webp") center 40% / cover no-repeat;
-  mix-blend-mode: multiply;
-  --fade: linear-gradient(to top, transparent 3px, rgb(0 0 0 / 12%) 2%, rgb(0 0 0 / 85%) 8%, #000 11%);
-  mask-image: var(--fade), radial-gradient(ellipse 33% 64% at 20% 50%, transparent 70%, rgb(0 0 0 / 9%) 78%, #000);
-  mask-composite: intersect;
+  right: -2%;
+  width: 57%;
+  aspect-ratio: 2.6;
+  /* Only the keys occupy the right side of the original banner. */
+  background: url("/images/home/invio-day.webp") right center / 154% auto no-repeat;
+  /* Clamp the paper grain to the page color so the rectangle disappears. */
+  filter: brightness(1.025);
+  mix-blend-mode: darken;
 }
 html[class~="dark"] .art {
-  background-image: url("/images/home/summit-night.webp");
-  mix-blend-mode: screen;
+  background-image: url("/images/home/invio-night.webp");
+  filter: none;
+  mix-blend-mode: lighten;
 }
 .heading,
 .heading a {
@@ -104,16 +89,18 @@ html[class~="dark"] .art {
   }
   .intro {
     width: 100%;
-    padding: 2rem 0 1rem;
+    padding: 2rem 0 0.65rem;
   }
   .cover h1 {
     font-size: clamp(2.15rem, 13vw, 4.5rem);
   }
   .art {
     position: static;
-    aspect-ratio: 3 / 2;
-    mask-image: var(--fade);
-    margin: -1rem calc(50% - 50cqw) 0;
+    width: 100cqw;
+    aspect-ratio: 3.65;
+    background-position: 92% center;
+    background-size: 157% auto;
+    margin-inline: calc(50% - 50cqw);
   }
   .article {
     grid-template-columns: 1fr auto;
@@ -121,5 +108,12 @@ html[class~="dark"] .art {
   }
   .article time {
     grid-column: 1 / -1;
+  }
+}
+@media (max-width: 600px) {
+  .art {
+    aspect-ratio: 2.33;
+    background-size: 230% auto;
+    background-position: 77.7% center;
   }
 }
