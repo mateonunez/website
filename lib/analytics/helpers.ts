@@ -195,7 +195,3 @@ export const trackExternalLink = {
     analytics.track(event);
   },
 };
-
-export const trackPageView = (page: string, title?: string) => {
-  analytics.trackPageView(page, title);
-};

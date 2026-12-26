@@ -8,6 +8,7 @@ import { CatMark } from '@/components/mate/cat-mark';
 import { ModeToggle } from '@/components/mate/nav-mode-toggle';
 import TerminalWrapper from '@/components/mate/terminal/terminal.wrapper';
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { analytics } from '@/lib/analytics';
 import personal from '@/lib/config/personal';
 import styles from './home-mark.module.css';
 
@@ -52,6 +53,7 @@ export function TopNavbar() {
             link.style.removeProperty('--look-y');
           }}
           onClick={({ currentTarget: link }) => {
+            analytics.track({ category: 'navigation', action: 'home_mark_clicked', label: 'cat' });
             if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) link.dataset.tap = '';
           }}
           onAnimationEnd={({ currentTarget: link, target }) => {

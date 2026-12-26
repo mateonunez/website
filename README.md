@@ -65,3 +65,9 @@ For a visual change, show the page at phone and desktop widths and say which rev
 ## License
 
 Site content is available under [CC BY 4.0](LICENSE). Source code is available under [MIT](LICENSE-SOURCE).
+
+### Optional analytics
+
+Use a direct GA4 measurement ID in `NEXT_PUBLIC_GA_ID`. During migration only the existing personal GTM ID maps to the original GA4 stream. The site does not load the old container. Keep GA4 history-based page views enabled for App Router navigation. Avoid adding a second page-view listener.
+
+Analytics requires an explicit choice on mateonunez.co. Visitors can reopen Privacy & analytics in the footer. The tag skips initial URLs with unrecognized query parameters. Application events omit terminal input, full URLs, personal session IDs and clipboard contents. Scroll events measure the article body reaching the viewport, not proof of reading. Run `NEXT_PUBLIC_GTM_ID=GTM-K6HX6PK pnpm exec tsx scripts/smoke-analytics.ts` with no GA override to check the migration.

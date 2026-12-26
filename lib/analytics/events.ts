@@ -54,7 +54,7 @@ export interface ContentEvent {
 
 export interface NavigationEvent {
   category: 'navigation';
-  action: 'page_view' | 'section_viewed' | 'tab_changed' | 'external_link_clicked';
+  action: 'home_mark_clicked' | 'section_viewed' | 'tab_changed' | 'external_link_clicked';
   label: string;
   destination?: string;
   from_page?: string;
@@ -83,11 +83,3 @@ export type AnalyticsEvent =
   | NavigationEvent
   | ExternalLinkEvent
   | ApiInteractionEvent;
-
-export interface EventMetadata {
-  user_agent?: string;
-  screen_resolution?: string;
-  viewport_size?: string;
-  timestamp: number;
-  session_id?: string;
-}

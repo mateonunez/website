@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { AnalyticsSettings } from '@/components/providers/analytics-provider';
 import personal from '@/lib/config/personal';
 import { getFooterSocialLinks } from '@/lib/config/social';
 
@@ -28,6 +29,7 @@ export function Footer() {
           <span>
             © {new Date().getFullYear()} {personal.name}
           </span>
+          <AnalyticsSettings />
           <Link className="hover:underline" href={`https://github.com/${personal.social.github}/website`}>
             Source on GitHub
           </Link>
