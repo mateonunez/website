@@ -1,31 +1,113 @@
 'use client';
 
 import { Analytics } from '@vercel/analytics/react';
-import Script from 'next/script';
-import type { JSX, ReactNode } from 'react';
-import { useId } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
+import { lifetime, preference, preferenceKey, startAnalytics, stopAnalytics } from '@/lib/analytics/tracker';
 
-interface AnalyticsWrapperProps {
-  children: ReactNode;
-}
+export function AnalyticsProvider({ children }: { children: ReactNode }) {
+  const [allowed, setAllowed] = useState<boolean | null>(null);
+  const [open, setOpen] = useState(false);
+  const [ready, setReady] = useState(false);
 
-const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
+  useEffect(() => {
+    function sync() {
+      const current = preference();
+      setAllowed(current);
+      setOpen(current === null);
+      if (current) startAnalytics();
+      else stopAnalytics();
+    }
+    function edit() {
+      setOpen(true);
+      requestAnimationFrame(() => document.getElementById('decline-analytics')?.focus());
+    }
+    function storage(event: StorageEvent) {
+      if (!event.key || event.key === preferenceKey) sync();
+    }
+    setReady(location.origin === 'https://mateonunez.co' && !navigator.webdriver);
+    sync();
+    window.addEventListener('storage', storage);
+    window.addEventListener('pageshow', sync);
+    window.addEventListener('edit-analytics', edit);
+    return () => {
+      window.removeEventListener('storage', storage);
+      window.removeEventListener('pageshow', sync);
+      window.removeEventListener('edit-analytics', edit);
+    };
+  }, []);
 
-export function AnalyticsProvider({ children }: AnalyticsWrapperProps): JSX.Element {
-  const gtmScriptId = useId();
+  function save(allow: boolean) {
+    try {
+      localStorage.setItem(preferenceKey, JSON.stringify({ allow, until: Date.now() + lifetime * 1000 }));
+    } catch {
+      allow = false;
+    }
+    setAllowed(allow);
+    setOpen(false);
+    if (allow) startAnalytics();
+    else stopAnalytics();
+  }
+
   return (
     <>
-      {gtmId && (
-        <Script id={`gtm-init-${gtmScriptId}`} strategy="afterInteractive">
-          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','${gtmId}');`}
-        </Script>
-      )}
       {children}
-      <Analytics />
+      {ready && allowed && <Analytics beforeSend={(event) => ({ ...event, url: event.url.split(/[?#]/)[0] })} />}
+      {open && (
+        <aside
+          aria-label="Analytics preferences"
+          className="fixed bottom-3 inset-x-3 z-50 mx-auto max-w-lg max-h-[60svh] overflow-auto rounded-xl border bg-background p-4 text-sm text-foreground shadow-lg"
+        >
+          <p>
+            May I use Google Analytics cookies and Vercel Analytics to see which pages and features people use? All
+            features work either way.
+          </p>
+          <details className="mt-2">
+            <summary className="cursor-pointer underline">Privacy and your choice</summary>
+            <p className="mt-2">
+              With permission, Google and Vercel receive visit, device and referral data. Google also measures
+              interactions such as article progress, outgoing links, shares and terminal usage. My events omit typed
+              commands and clipboard contents. This browser remembers your choice for 184 days. Google cookies last up
+              to 184 days. You can withdraw consent in the footer.
+            </p>
+            <p className="mt-2">
+              Vercel still processes requests to serve the site. See{' '}
+              <a className="underline" href="https://policies.google.com/technologies/partner-sites">
+                Google
+              </a>{' '}
+              and{' '}
+              <a className="underline" href="https://vercel.com/docs/analytics/privacy-policy">
+                Vercel
+              </a>{' '}
+              for details. Contact{' '}
+              <a className="underline" href="mailto:me@mateonunez.co">
+                Mateo Nunez
+              </a>{' '}
+              about your data.
+            </p>
+          </details>
+          <div className="mt-3 flex gap-3">
+            <button
+              type="button"
+              className="flex-1 rounded-full border p-2 hover:bg-muted"
+              id="decline-analytics"
+              onClick={() => save(false)}
+            >
+              Decline
+            </button>
+            <button type="button" className="flex-1 rounded-full border p-2 hover:bg-muted" onClick={() => save(true)}>
+              Accept
+            </button>
+          </div>
+        </aside>
+      )}
     </>
+  );
+}
+
+export function AnalyticsSettings() {
+  return (
+    <button type="button" className="hover:underline" onClick={() => window.dispatchEvent(new Event('edit-analytics'))}>
+      Privacy &amp; analytics
+    </button>
   );
 }

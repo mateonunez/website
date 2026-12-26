@@ -7,7 +7,6 @@ import './../styles/global.css';
 import { Footer } from '@/components/mate/footer';
 import { TopNavbar } from '@/components/mate/top-navbar';
 import { AnalyticsProvider } from '@/components/providers/analytics-provider';
-import { AnalyticsTracker } from '@/components/providers/analytics-tracker';
 import { ThemeProvider } from '@/components/providers/theme-provider';
 import { UIProvider } from '@/components/providers/ui-provider';
 import { JsonLdScript } from '@/components/seo/json-ld-script';
@@ -39,8 +38,6 @@ const display = localFont({
 export const metadata: Metadata = meta;
 export const viewport: Viewport = { themeColor: personal.amber, colorScheme: 'light dark' };
 
-const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -54,22 +51,9 @@ export default function RootLayout({
         <link rel="alternate" type="application/rss+xml" title={`${personal.displayName}’s writing`} href="/api/rss" />
       </head>
       <body className={cn(sans.variable, display.variable, 'font-sans', 'antialiased')}>
-        {/* GTM noscript fallback: required immediately after opening body */}
-        {gtmId ? (
-          <noscript>
-            <iframe
-              src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
-              height="0"
-              width="0"
-              title="Google Tag Manager"
-              style={{ display: 'none', visibility: 'hidden' }}
-            />
-          </noscript>
-        ) : null}
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <MotionProvider>
             <AnalyticsProvider>
-              <AnalyticsTracker />
               <TooltipProvider delayDuration={0}>
                 <UIProvider>
                   <div className="flex min-h-svh flex-col">
